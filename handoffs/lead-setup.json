@@ -1,0 +1,97 @@
+{
+  "goal": "Tariff Trail: US tariff classification for clothing (Ch 61/62, footwear Ch 64 stretch) as typed decisions with provenance, permissions, confidence gates, escalation, undo and evaluation, for the StudentChakra hackathon (submit by Mon 30 Nov 16:00 ET).",
+  "status": "Setup done: contracts locked, shared textile rules, tariff tables downloaded, 1,792 clothing ruling numbers collected, ruling-text download running in background, briefs written, git repo initialised (main @ first commit).",
+  "role": "Claude Code = lead/integrator (contracts, engine, safety layer, API, docs, merges).",
+  "scope": "Next for lead: engine/pipeline.py, engine/llm.py, extractor, gates, register+audit (SQLite, hash chain), FastAPI per PLAN.md API table; merge agent branches.",
+  "capabilityGaps": "Lead cannot launch Codex/Antigravity; user pastes briefs. CROSS search is reCAPTCHA-protected and rate-limits; footwear ruling numbers still uncollected. Product LLM needs an API key in env vars.",
+  "constraints": [
+    "Never bypass CROSS protections or enumerate ruling numbers",
+    "Agents edit only owned folders",
+    "contracts/ changes only by lead",
+    "Plain-language wording for the user"
+  ],
+  "decisions": [
+    "Python 3.14 venv (3.15 too new)",
+    "Canonical HTS format XXXX.XX.XXXX via normalize_hts",
+    "Packs never call LLMs; one extractor in engine",
+    "Eval split: test = rulings dated 2025-01-01 or later",
+    "Chapters 54+55 summed as man_made when compared with other fibres (verify vs Section XI text)"
+  ],
+  "skills": [
+    "delegate",
+    "karpathy-guidelines"
+  ],
+  "sources": [
+    "https://hts.usitc.gov/reststop/exportList",
+    "https://rulings.cbp.gov/api/ruling/<no>",
+    "https://www.studentchakra.com/hackathons/2"
+  ],
+  "files": [
+    {
+      "path": "../PLAN.md",
+      "sha256": "269e73ff9116a651ecd6bb67139ee8e60df44b2d9b96aa9d5afa9c9cb63fb81b"
+    },
+    {
+      "path": "../contracts/models.py",
+      "sha256": "fe8a77e6a75ab2e869c30802c2105f48508acfb887d83a301ab9793ab93f011a"
+    },
+    {
+      "path": "../contracts/pack_api.py",
+      "sha256": "8042299ffceb49b2664c891a5b0139e6a2f96dd6aa2d1cc33380622fddd6b593"
+    },
+    {
+      "path": "../contracts/__init__.py",
+      "sha256": "c66933b405fef6bc82daefba0f8e475254a76ab20eaa5122345f5d73106f0683"
+    },
+    {
+      "path": "../packs/_textile_common/rules.py",
+      "sha256": "a6d13881473a40031e070ce28845e9beea56e9d04922caec29c04b09a64348ce"
+    },
+    {
+      "path": "../data/scripts/fetch_rulings.py",
+      "sha256": "477541b2bb79ab5faca76659bf27e4d029e367be35f6c9baaa7db6c559d5eb87"
+    },
+    {
+      "path": "../briefs/codex-01-data.md",
+      "sha256": "829283bdfd21f3f527971073f6b6d16b2ec7f0ce4c36f708d608f507f3fbfa04"
+    },
+    {
+      "path": "../briefs/codex-02-pack-knit-61.md",
+      "sha256": "af34f729f161cf47c522b62fca829da5b41e6ea659a47a0a2f375b0d6777e230"
+    },
+    {
+      "path": "../briefs/codex-03-pack-woven-62.md",
+      "sha256": "e5472c10a2592a377ae798e70f23b31225c2607990aaeda986820d4d2dc5c480"
+    },
+    {
+      "path": "../briefs/codex-04-pack-footwear-64.md",
+      "sha256": "506228f4d9a78801dbfef085dd20bb74049e2c7120b5a0a6debea90c5b0b0723"
+    },
+    {
+      "path": "../briefs/codex-05-eval.md",
+      "sha256": "fe6225b432441a6cdcb67d03e43a17c9b275de3899128e20951f8fd78a91033b"
+    },
+    {
+      "path": "../briefs/antigravity-01-web.md",
+      "sha256": "2f593293d30a39a6dcf2f24c1c92a2ac2ae6bcdd6b6e15b38391253fb5f74e1b"
+    }
+  ],
+  "checks": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest -q",
+      "result": "17 passed"
+    }
+  ],
+  "remaining": [
+    "Commit data/raw/cross when download finishes",
+    "Collect footwear ruling numbers by hand (6401-6406), spaced out",
+    "Build engine + API",
+    "Merge agent branches",
+    "22:00 Sun scope checkpoint"
+  ],
+  "qualityGates": [
+    "tests/test_contracts.py green",
+    "leakage test green before any eval numbers are reported",
+    "every rule decision cites a LegalRef"
+  ]
+}
