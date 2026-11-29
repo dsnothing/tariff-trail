@@ -8,6 +8,7 @@ from contracts import normalize_hts
 from contracts.models import (ClassificationResult, DecisionStatus as S, DocKind,
     DutyEstimate, FactSet, Gate, Method, SourceDocument)
 from data.hts_table import load_table
+from engine.provenance import apply
 from engine.extractor import (PACKS, ExtractionUnavailable, boolean_support, extract_documents, fact_specs, grounded,
                               suspicious_spans, valid_span, valid_value)
 
@@ -58,6 +59,9 @@ def classify_facts(docs: list[SourceDocument], facts: FactSet, *, case_id: str) 
         spec = specs.get(name)
         valid = spec is not None and name == fact.name and valid_value(fact.value, spec)
         if fact.method != Method.HUMAN:
+            if fact.sources and all(valid_span(s, docs) for s in fact.sources) and not apply(fact, docs):
+                facts.facts.pop(name)
+                continue
             valid = valid and bool(fact.sources) and all(valid_span(s, docs) and not any(
                 s.doc_id == a.doc_id and s.start < a.end and s.end > a.start for a in attacks)
                 for s in fact.sources) and grounded(fact, spec)

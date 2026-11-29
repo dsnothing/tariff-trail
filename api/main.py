@@ -1,4 +1,6 @@
 """Demo-role HTTP API. No filing, sending, or payment integrations exist."""
+import base64
+import binascii
 import hashlib
 import json
 import os
@@ -8,6 +10,9 @@ from typing import Annotated, Any
 from uuid import uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.responses import Response, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
 
@@ -35,6 +40,15 @@ class CreateCase(Body):
     filename: str | None = None
     sku: str | None = None
 
+
+class URLCase(Body):
+    url: str
+    sku: str | None = None
+
+class FileCase(Body):
+    filename: str
+    content_base64: str
+    sku: str | None = None
 
 class Override(Body):
     # Keep raw JSON types until FactSpec validation; do not coerce strings/bools into composition numbers.
@@ -182,17 +196,88 @@ def create_app(db_path=None):
     Write = Annotated[Actor, Depends(permission('analyst', 'broker'))]
     Broker = Annotated[Actor, Depends(permission('broker'))]
 
+    @app.exception_handler(RequestValidationError)
+    async def ingestion_validation(request, error):
+        if request.url.path in ('/cases/file', '/cases/url'):
+            if request.headers.get('X-Actor','').strip() and request.headers.get('X-Role') in ('analyst','broker'):
+                with store.transaction() as db:
+                    store.audit(db, Actor(name='request', role=Role.SYSTEM), 'ingestion_failed', category='invalid_request')
+            return JSONResponse(status_code=422, content={'detail':'Invalid ingestion request.'})
+        return await request_validation_exception_handler(request, error)
+
+    @app.middleware('http')
+    async def body_limit(request, call_next):
+        if request.method == 'POST' and request.url.path in ('/cases/file','/cases/url'):
+            size = 0
+            chunks = []
+            async for chunk in request.stream():
+                size += len(chunk)
+                if size > 12*1024*1024:
+                    if request.headers.get('X-Actor','').strip() and request.headers.get('X-Role') in ('analyst','broker'):
+                        with store.transaction() as db:
+                            store.audit(db, Actor(name='request', role=Role.SYSTEM), 'ingestion_failed', category='body_limit')
+                    return JSONResponse(status_code=413, content={'detail':'Request body exceeds 12 MB.'})
+                chunks.append(chunk)
+            request._body = b''.join(chunks)
+        return await call_next(request)
+
+    def persist_ingested(doc, raw, sku, actor):
+        from urllib.parse import urlsplit
+        case_id = uuid4().hex
+        bundle = dict(documents=[doc.model_dump(mode='json')], facts=FactSet(case_id=case_id).model_dump(mode='json'), result=None, drafts=[], overrides={}, sku=sku)
+        with store.transaction() as db:
+            db.execute('INSERT OR IGNORE INTO blobs VALUES (?, ?)', (doc.sha256, raw))
+            db.execute('INSERT INTO cases VALUES (?, 0, ?)', (case_id, encode(bundle)))
+            store.audit(db, actor, 'case_created', case_id, origin=doc.origin, sha256=doc.sha256, source_url_host=urlsplit(doc.source_url).hostname if doc.source_url else None)
+        return dict(case_id=case_id, origin=doc.origin, limitations=doc.limitations)
+
+    def ingestion_failed(actor, error):
+        with store.transaction() as db:
+            store.audit(db, actor, 'ingestion_failed', category=str(error.status))
+        raise HTTPException(error.status, error.message)
+
+    @app.post('/cases/url')
+    def create_url(body: URLCase, actor: Write):
+        from engine.ingest import IngestError
+        from engine.ingest.urlfetch import fetch
+        from engine.ingest.document import ingest
+        try:
+            raw, media, final = fetch(body.url)
+            doc = ingest(raw, media=media, requested_url=body.url, source_url=final)
+        except IngestError as error: return ingestion_failed(actor, error)
+        return persist_ingested(doc, raw, body.sku, actor)
+
+    @app.post('/cases/file')
+    def create_file(body: FileCase, actor: Write):
+        from engine.ingest import IngestError
+        from engine.ingest.document import ingest
+        try:
+            try: raw = base64.b64decode(body.content_base64, validate=True)
+            except (ValueError, binascii.Error): raise IngestError(400, 'Invalid base64 source.') from None
+            doc = ingest(raw, filename=body.filename)
+        except IngestError as error: return ingestion_failed(actor, error)
+        return persist_ingested(doc, raw, body.sku, actor)
+
+    @app.get('/cases/{case_id}/documents/{doc_id}/original')
+    def original(case_id: str, doc_id: str, actor: Read):
+        with store.transaction() as db:
+            _, body = load_case(db, case_id)
+            doc = next((d for d in body['documents'] if d['doc_id']==doc_id and d.get('has_original')), None)
+            row = db.execute('SELECT data FROM blobs WHERE sha256=?', (doc['sha256'],)).fetchone() if doc else None
+        if row is None: raise HTTPException(404, 'Original source not found.')
+        return Response(content=row['data'], media_type=doc['media_type'], headers={'X-Content-Type-Options':'nosniff','Content-Security-Policy':'sandbox','Content-Disposition':'attachment; filename="original"'})
+
     @app.post('/cases')
     def create(body: CreateCase, actor: Write):
         case_id = uuid4().hex
         doc = SourceDocument(doc_id=uuid4().hex, kind=DocKind.SUPPLIER_SPEC,
                              filename=body.filename, sha256=hashlib.sha256(body.text.encode()).hexdigest(),
-                             received_at=now(), text=body.text, trusted=False)
+                             received_at=now(), text=body.text, trusted=False, origin="uploaded_text" if body.filename else "pasted_text")
         bundle = dict(documents=[doc.model_dump(mode='json')], facts=FactSet(case_id=case_id).model_dump(mode='json'),
                       result=None, drafts=[], overrides={}, sku=body.sku)
         with store.transaction() as db:
             db.execute('INSERT INTO cases VALUES (?, 0, ?)', (case_id, encode(bundle)))
-            store.audit(db, actor, 'case_created', case_id, doc_id=doc.doc_id, sha256=doc.sha256)
+            store.audit(db, actor, 'case_created', case_id, doc_id=doc.doc_id, sha256=doc.sha256, origin=doc.origin)
         return {'case_id': case_id}
 
     @app.get('/cases/{case_id}')

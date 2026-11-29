@@ -1,10 +1,10 @@
-# Provisional backend integration checkpoint — 2026-11-29
-- GPT takeover authorized; Claude review required at first checkpoint completed after 04:10 Toronto today.
-- Added data pipeline, official notes, deterministic knit/woven packs, extraction/provider adapters, FastAPI/SQLite accountability and evaluation harness.
-- Added fixture-mode UI and generated Draft schema; fixed structured corrections and stale mock approval.
-- Repair checkpoint: parent verified424 Python tests, UI build, six mock E2E tests and one actual API browser test (LLM transport fake).
-- All model calls mocked. No live accuracy or provider compatibility claim; four held-out cases only.
-- Woven DEV samples all abstain; footwear absent. Legal coverage is partial and needs broker review.
-- Raw CBP downloads remain local-only, excluded from Git because metadata includes signed URLs.
-- Claude recheck's A/B acceptance conditions satisfied in1947d05:34 targeted tests + actual API browser regression pass. Clean clone:424 passed; one CRLF fixture failure fixed in968d6b3 and all3 loader tests rerun green; fresh web build passes. Code checkpoint accepted; hackathon readiness pending. No deployment/submission.
-- Details: handoffs/CODEX-EXECUTION.md, engine/HANDOFF.md, api/HANDOFF.md, data/REPORT.md.
+# Wave 08 ingestion checkpoint — 2026-11-29 (Overseer Claude Opus 5.5)
+- New inputs: product URL (SSRF-safe: public IPs only, pinned connect, re-validated redirects, 10 s total deadline, 2 MB cap), file upload (UTF-8 text, PDF text layer per page, scanned pages via provider OCR up to 5 pages, product photos via provider vision), original-file download.
+- Provenance: per-page/segment kinds (text, ocr, visible_text, observation, limitation). Photo observations can only support visible facts; fibre, weight, value, origin abstain. Machine-read facts are capped at 0.75 so a broker must review. Fetched/OCR/photo text is untrusted and goes through the instruction detector.
+- Tariff logic, gates, approvals, corrections, audit/revert and result identity unchanged; POST /cases is backward compatible; old stored cases load.
+- UI: Paste text / Upload file / Product URL modes, provenance-aware source viewer, demo mode refuses PDF/photo/URL honestly.
+- Verified: 476 Python tests; web build; 8 mock E2E + 3 real-API E2E (PDF provenance, blocked loopback URL) re-run by Overseer. Sonnet security review: 1 blocker + 6 should-fix found, all fixed, recheck accepted.
+- Live (Google Gemini, user key via private secret file, never stored in repo): photo reading verified twice (gemini-3.5-flash, gemini-3.8-flash). Text extraction and OCR NOT yet verified live: provider returned 503 "high demand" / timeouts. OpenAI and Anthropic adapters not live-tested (no keys). See handoffs/LIVE-SMOKE-08.md.
+- Configure: TT_LLM_PROVIDER, TT_LLM_MODEL, provider key env var, optional TT_VISION_MODEL, TT_LLM_TIMEOUT_S (vision can take 45-75 s).
+- Unchanged limits: 4 held-out cases only; woven samples all abstain; footwear absent. No deployment or submission.
+- Details: briefs/ingestion-08-plan.md, handoffs/{CODEX-08,ANTIGRAVITY-08,LIVE-SMOKE-08}.md, prior history in handoffs/CODEX-EXECUTION.md.

@@ -5,6 +5,7 @@ import re
 from pydantic import BaseModel, ConfigDict, Field
 from contracts.models import Fact, FactConflict, FactSet, FactValue, Method, SourceDocument, SourceSpan
 from engine.llm import get_llm
+from engine.provenance import segment, apply
 from packs.apparel_knit_61 import PACK as KNIT
 from packs.apparel_woven_62 import PACK as WOVEN
 
@@ -54,7 +55,7 @@ def suspicious_spans(docs):
 def valid_span(span, docs):
     doc = next((d for d in docs if d.doc_id == span.doc_id), None)
     return bool(doc and 0 <= span.start < span.end <= len(doc.text)
-                and doc.text[span.start:span.end] == span.quote and span.quote.strip())
+                and doc.text[span.start:span.end] == span.quote and span.quote.strip() and segment(span, docs))
 
 
 def valid_value(value, spec):
@@ -185,6 +186,8 @@ def extract_documents(docs: list[SourceDocument], *, case_id: str) -> FactSet:
                 if spec is None or not valid_value(fact.value, spec) or bad_source or not grounded(fact, spec):
                     result.conflicts.append(FactConflict(name=item.name, values=[fact], explanation='Rejected undeclared, invalid, ungrounded or instruction-derived extraction.'))
                     continue
+                if not apply(fact, docs):
+                    continue
                 support = boolean_support(fact) if spec.type == 'bool' else 0
                 if support:
                     fact.confidence = min(fact.confidence, support)
@@ -199,6 +202,8 @@ def extract_documents(docs: list[SourceDocument], *, case_id: str) -> FactSet:
                 elif previous:
                     previous.sources.extend(fact.sources)
                     previous.confidence = min(previous.confidence, fact.confidence)
+                    if fact.note and fact.note not in (previous.note or ""):
+                        previous.note = ((previous.note + " ") if previous.note else "") + fact.note
                 else:
                     result.facts[item.name] = fact
         except Exception:

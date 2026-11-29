@@ -3,3 +3,6 @@ pytest>=8
 fastapi>=0.115
 uvicorn>=0.30
 httpx>=0.28
+pypdf>=5
+pypdfium2>=4.30
+Pillow>=11

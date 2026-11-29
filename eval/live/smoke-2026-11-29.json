@@ -1,0 +1,38 @@
+{
+  "provider": "google",
+  "model": "gemini-3.8-flash",
+  "vision_model": "gemini-3.8-flash",
+  "date": "2026-11-29T19:17:20.274660+00:00",
+  "calls": [
+    {
+      "mode": "text",
+      "status": "failed",
+      "facts": {},
+      "rejected": [],
+      "abstained": [],
+      "gate": null,
+      "error": "ValueError",
+      "latency_s": 170.12
+    },
+    {
+      "mode": "photo",
+      "status": "failed",
+      "facts": {},
+      "rejected": [],
+      "abstained": [],
+      "gate": null,
+      "error": "IngestError: Photo reading unavailable.",
+      "latency_s": 2.147
+    },
+    {
+      "mode": "scan",
+      "status": "failed",
+      "facts": {},
+      "rejected": [],
+      "abstained": [],
+      "gate": null,
+      "error": "IngestError: PDF OCR unavailable.",
+      "latency_s": 2.841
+    }
+  ]
+}
