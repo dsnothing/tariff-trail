@@ -107,16 +107,61 @@ class ActionStatus(StrEnum):
 # ---------------------------------------------------------------------------
 
 
+class SourceOrigin(StrEnum):
+    """How SourceDocument.text was obtained. Older stored documents default to PASTED_TEXT."""
+
+    PASTED_TEXT = "pasted_text"
+    UPLOADED_TEXT = "uploaded_text"  # UTF-8 text file
+    URL_PAGE = "url_page"  # HTML/plain text fetched from a validated public URL
+    PDF = "pdf"  # PDF; per-page segments say text layer vs OCR
+    IMAGE_OBSERVATION = "image_observation"  # vision-model description of a product photo
+
+
+class SegmentKind(StrEnum):
+    TEXT = "text"  # document text as written (pasted, uploaded, fetched, PDF text layer)
+    OCR = "ocr"  # machine-read text of a scanned PDF page
+    VISIBLE_TEXT = "visible_text"  # printed text visible in a photo, transcribed by a model
+    OBSERVATION = "observation"  # model description of visible features; not a supplier statement
+    LIMITATION = "limitation"  # system-written headings/limits; never evidence for a fact
+
+
+class TextSegment(_Model):
+    """A half-open character range [start, end) of SourceDocument.text."""
+
+    start: int = Field(ge=0)
+    end: int = Field(ge=0)
+    kind: SegmentKind
+    page: int | None = Field(default=None, ge=1)  # 1-based PDF page, if any
+
+
+class Derivation(_Model):
+    method: Literal["none", "html_to_text", "pdf_text_layer", "provider_ocr", "provider_vision", "mixed"]
+    provider: str | None = None  # e.g. "google"; set whenever a model produced text
+    model: str | None = None
+    at: datetime | None = None
+
+
 class SourceDocument(_Model):
     doc_id: str
     kind: DocKind
     filename: str | None = None
-    sha256: str  # hash of the raw content as received
+    sha256: str  # hash of the raw content as received (raw bytes for files/URLs)
     received_at: datetime
     text: str  # extracted plain text the facts point into
     # Supplier/customer content is DATA, never instructions. Always False for
     # anything that came from outside the organisation.
     trusted: bool = False
+    # Ingestion provenance (additive; defaults keep older stored cases valid).
+    origin: SourceOrigin = SourceOrigin.PASTED_TEXT
+    media_type: str | None = None  # sniffed type of the raw content, e.g. application/pdf
+    byte_size: int | None = Field(default=None, ge=0)
+    requested_url: str | None = None  # URL the user submitted
+    source_url: str | None = None  # final URL after validated redirects
+    page_count: int | None = Field(default=None, ge=0)
+    segments: list[TextSegment] = Field(default_factory=list)  # empty => whole text is TEXT
+    derivation: Derivation | None = None
+    limitations: list[str] = Field(default_factory=list)  # what could not be read or known
+    has_original: bool = False  # raw bytes retrievable via GET /cases/{id}/documents/{doc_id}/original
 
 
 class SourceSpan(_Model):

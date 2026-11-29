@@ -1,5 +1,64 @@
 {
   "$defs": {
+    "Derivation": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "none",
+            "html_to_text",
+            "pdf_text_layer",
+            "provider_ocr",
+            "provider_vision",
+            "mixed"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "title": "Derivation",
+      "type": "object"
+    },
     "DocKind": {
       "enum": [
         "supplier_spec",
@@ -11,6 +70,68 @@
       ],
       "title": "DocKind",
       "type": "string"
+    },
+    "SegmentKind": {
+      "enum": [
+        "text",
+        "ocr",
+        "visible_text",
+        "observation",
+        "limitation"
+      ],
+      "title": "SegmentKind",
+      "type": "string"
+    },
+    "SourceOrigin": {
+      "description": "How SourceDocument.text was obtained. Older stored documents default to PASTED_TEXT.",
+      "enum": [
+        "pasted_text",
+        "uploaded_text",
+        "url_page",
+        "pdf",
+        "image_observation"
+      ],
+      "title": "SourceOrigin",
+      "type": "string"
+    },
+    "TextSegment": {
+      "additionalProperties": false,
+      "description": "A half-open character range [start, end) of SourceDocument.text.",
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "$ref": "#/$defs/SegmentKind"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "kind"
+      ],
+      "title": "TextSegment",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -50,6 +171,102 @@
     "trusted": {
       "default": false,
       "title": "Trusted",
+      "type": "boolean"
+    },
+    "origin": {
+      "$ref": "#/$defs/SourceOrigin",
+      "default": "pasted_text"
+    },
+    "media_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Media Type"
+    },
+    "byte_size": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Byte Size"
+    },
+    "requested_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requested Url"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    },
+    "page_count": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Page Count"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/TextSegment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "derivation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Derivation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "has_original": {
+      "default": false,
+      "title": "Has Original",
       "type": "boolean"
     }
   },

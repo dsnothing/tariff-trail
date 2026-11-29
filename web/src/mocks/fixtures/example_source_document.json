@@ -5,5 +5,15 @@
   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
   "received_at": "2026-11-29T07:00:00Z",
   "text": "Style TS-204 Men's crew neck tee. 100% cotton single jersey, 180 gsm. Short hemmed sleeves, hemmed bottom, no pockets. Colour: heather navy. Sizes S-XXL. Made in Vietnam. FOB value USD 4.10 per piece.",
-  "trusted": false
+  "trusted": false,
+  "origin": "pasted_text",
+  "media_type": null,
+  "byte_size": null,
+  "requested_url": null,
+  "source_url": null,
+  "page_count": null,
+  "segments": [],
+  "derivation": null,
+  "limitations": [],
+  "has_original": false
 }
