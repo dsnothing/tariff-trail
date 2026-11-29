@@ -78,8 +78,9 @@
   ],
   "checks": [
     {
-      "command": ".venv/Scripts/python.exe -m pytest -q",
-      "result": "17 passed"
+      "name": "all tests",
+      "status": "pass",
+      "evidence": ".venv/Scripts/python.exe -m pytest -q -> 17 passed"
     }
   ],
   "remaining": [
