@@ -1,15 +1,15 @@
-# ENGINE checkpoint, 2026-11-29 (review pending)
-- Role L3; skill: karpathy-guidelines (full instructions read); gap: no live provider verification authorized.
-- Owned edits only engine/** and tests/engine/**; no staging, commits, status, contracts, packs, evals or API changes.
-- Seam: synchronous extract_documents(docs, *, case_id), classify_facts(docs, facts, *, case_id), classify_documents, classify_text; LLMClient/get_llm retained.
-- Extraction wire: {"facts":[{"name":...,"value":...,"confidence":...,"sources":[{"doc_id":...,"start":...,"end":...,"quote":...}]}]}.
-- Invalid/unavailable extraction is a FactConflict (__extraction__ for provider/schema failure); no inferred fallback facts.
-- Real knit/woven PACK nodes, thresholds, exact spans, conflict/instruction holds, official codes and safe USD percentage duty checked; no persistence or approval.
-- Verified: .venv/Scripts/python.exe -m pytest tests/engine tests/test_contracts.py tests/packs -q; 254 passed in 54.49s, Python 3.14.7; test network blocked/mocked.
-- Limitations: lexical grounding intentionally rejects unrecognized paraphrases; instruction scanning is heuristic, not a complete security boundary. Live compatibility unverified.
-- Parent gates: integration/clean clone and required Claude review after 2026-11-29 09:10 UTC; NOT final acceptance. No heldout labels/reports read.
-- SHA256 engine/__init__.py: 451665CA976CB84F373BE2E8EFA66931FADB5446A74B01558BC94E6F002B0F12
-- SHA256 engine/extractor.py: 6278E73DE1D9D4ABB8AB28C2D4500A6B6DEC1FA0CDD6A04D9542684540CC75B2
-- SHA256 engine/llm.py: A3FC55A4FD9B00665D81DA5EEB7853DED2F5A3F882DEBB705A502E729676576E
-- SHA256 engine/pipeline.py: 8922D96F2F15A4DF91AE3AA3F6563CE7F17C048DC116D5E9D06168565DAD5868
-- SHA256 tests/engine/test_engine.py: D805D11121D0628D63300388D4570C950F5ADF8D425E176E2489C54E84F69107
+# Engine Claude findings 3/6/9 checkpoint ? 2026-11-29; independent review pending
+- Role: L3 backend reliability; full skills read: karpathy-guidelines, systematic-debugging; gap: live provider compatibility not authorized or verified.
+- Owned changes: extractor/pipeline, engine tests, new integration/test_review_engine.py; no contracts/packs/data/eval/API/web/shared status/Git mutations.
+- Safe ExtractionUnavailable(RuntimeError); classify_text(..., strict_extraction=False) preserves default behavior; strict provider/schema/document failures raise, genuine missing facts return normally.
+- Ordinary provider/schema/duplicate-document failures carry specific safe gate reasons rather than generic supplier-data disagreement; no exception messages or keys exposed.
+- Explicit navy/no tightening/non-thermal/thermal-undershirt prose works with real PACKs. Thermal construction alone retains exact quote, explanatory note and confidence .6, requiring review.
+- Hem alone and no lining never prove absent tightening or non-thermal; invented negatives, invalid spans, conflicting claims and supplier instruction evidence remain rejected.
+- Gate routing uses explicit boolean review state and typed decision status, never message searches. Missing lists use actual required branch reasons, not inherited facts_used.
+- Verified Python 3.14.7: pytest tests/engine tests/packs tests/test_contracts.py tests/integration/test_review_engine.py -q --basetemp=.pytest-engine-c07-final2: 278 passed / 80.91s; one existing Starlette/httpx warning; diff --check clean.
+- Parent: wire eval caller to strict_extraction=True and never cache ExtractionUnavailable; API draft owner filters internal markers. No PACK delta required for reproduced cases; prose coverage remains bounded and instruction scan heuristic. No live/paid/heldout calls or reads; no final acceptance.
+- SHA256 engine/extractor.py: d0ba9081e2de5c32949df2553347de00d2012196df92665f311c8aa65b90375b
+- SHA256 engine/pipeline.py: f2e3bd29b86f576b3beb8143129ba091f8ac8b08220511feb7a5fa1458278d8e
+- SHA256 tests/engine/test_engine.py: d5504b47213d63e2082bfb748757aa1a26e2860510778b21d5912412b06401cc
+- SHA256 tests/engine/test_checkpoint_engine.py: 5e6fc95e3c7ccaf07dbfa84bc5bf90176d4ecc6fea97906b504dcbb1950fb077
+- SHA256 tests/integration/test_review_engine.py: 3e46a8283bb469b0a96fed20fc1ac9e85d03650d8789185a332a1a39ff7b1858

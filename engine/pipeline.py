@@ -8,7 +8,7 @@ from contracts import normalize_hts
 from contracts.models import (ClassificationResult, DecisionStatus as S, DocKind,
     DutyEstimate, FactSet, Gate, Method, SourceDocument)
 from data.hts_table import load_table
-from engine.extractor import (PACKS, extract_documents, fact_specs, grounded,
+from engine.extractor import (PACKS, ExtractionUnavailable, boolean_support, extract_documents, fact_specs, grounded,
                               suspicious_spans, valid_span, valid_value)
 
 
@@ -35,6 +35,7 @@ def estimate_duty(code, table, facts):
 def classify_facts(docs: list[SourceDocument], facts: FactSet, *, case_id: str) -> ClassificationResult:
     now = datetime.now(timezone.utc)
     decisions, issues, missing = [], [], set()
+    requires_review: bool = False
     pack_id, code, description, duty = None, None, None, None
     edition = 'Unavailable'
     gate = Gate.NEEDS_BROKER_REVIEW
@@ -42,12 +43,17 @@ def classify_facts(docs: list[SourceDocument], facts: FactSet, *, case_id: str) 
     # Copy caller-owned state: API overlays HUMAN facts before calling this seam.
     facts = facts.model_copy(deep=True)
     if facts.case_id != case_id or len({d.doc_id for d in docs}) != len(docs):
+        requires_review = True
         issues.append('Case or document identifiers are inconsistent.')
     attacks = [*facts.suspicious_instructions, *suspicious_spans(docs)]
     if attacks:
+        requires_review = True
         issues.append('Supplier instructions detected; broker review required.')
     if facts.conflicts:
-        issues.append('Unresolved conflicting or rejected facts require broker review.')
+        requires_review = True
+        issues.extend(c.explanation for c in facts.conflicts if c.name in ('__extraction__', '__documents__'))
+        if any(c.name not in ('__extraction__', '__documents__') for c in facts.conflicts):
+            issues.append('Unresolved conflicting or rejected facts require broker review.')
     for name, fact in list(facts.facts.items()):
         spec = specs.get(name)
         valid = spec is not None and name == fact.name and valid_value(fact.value, spec)
@@ -58,8 +64,13 @@ def classify_facts(docs: list[SourceDocument], facts: FactSet, *, case_id: str) 
         elif fact.sources:
             valid = valid and all(valid_span(s, docs) for s in fact.sources)
         if not valid:
+            requires_review = True
             issues.append('Invalid fact or provenance: ' + name)
             facts.facts.pop(name)
+        elif fact.method != Method.HUMAN and spec.type == 'bool':
+            support = boolean_support(fact)
+            if support:
+                fact.confidence = min(fact.confidence, support)
     # Stored missing lists may predate HUMAN corrections; derive required names afresh.
     missing.update(s.name for s in specs.values() if s.required and s.name not in facts.facts)
     try:
@@ -101,20 +112,24 @@ def classify_facts(docs: list[SourceDocument], facts: FactSet, *, case_id: str) 
                     raise ValueError('Invalid typed node answer')
                 if decision.status == S.DECIDED:
                     if decision.answer == 'UNKNOWN' or any(prior[n].status != S.DECIDED for n in spec.depends_on_nodes):
+                        requires_review = True
                         issues.append('Incomplete decision: ' + spec.node_id)
                     if decision.confidence < spec.min_confidence:
+                        requires_review = True
                         issues.append('Low decision confidence: ' + spec.node_id)
                     if decision.method == Method.RULE and (not decision.legal_refs or any(
                         not r.excerpt.strip() or 'TODO' in r.excerpt for r in decision.legal_refs)):
+                        requires_review = True
                         issues.append('Unverified legal basis: ' + spec.node_id)
                     for name in decision.facts_used:
                         fact = facts.facts.get(name)
                         if fact is not None and fact.confidence < spec.min_confidence:
+                            requires_review = True
                             issues.append('Low fact confidence: ' + name)
                 elif decision.status == S.CONFLICT:
+                    requires_review = True
                     issues.append('Conflicting decision: ' + spec.node_id)
                 elif decision.status == S.NEEDS_INFO:
-                    missing.update(n for n in decision.facts_used if n not in facts.facts)
                     for reason in decision.reasons:
                         if reason.startswith('Required fact: '):
                             missing.add(reason.removeprefix('Required fact: '))
@@ -124,13 +139,11 @@ def classify_facts(docs: list[SourceDocument], facts: FactSet, *, case_id: str) 
                 decisions.append(decision)
             code, final_reasons = pack.final_code(facts, prior, table)
             issues.extend(final_reasons if code is None else [])
-            review = bool(issues)
             incomplete = any(d.status != S.DECIDED or d.answer == 'UNKNOWN' for d in decisions)
             # Missing facts are supplier holds unless a conflict/validation problem needs review.
-            if missing and not any('conflict' in i.lower() or 'invalid' in i.lower() or 'instructions' in i.lower()
-                                   or 'extraction' in i.lower() for i in issues):
+            if missing and not requires_review:
                 gate = Gate.NEEDS_SUPPLIER_INFO
-            elif review or incomplete:
+            elif requires_review or incomplete or code is None:
                 gate = Gate.NEEDS_BROKER_REVIEW
             else:
                 gate = Gate.READY_FOR_APPROVAL
@@ -163,7 +176,18 @@ def classify_documents(docs: list[SourceDocument], *, case_id: str) -> Classific
     return classify_facts(docs, extract_documents(docs, case_id=case_id), case_id=case_id)
 
 
-def classify_text(text: str, *, case_id: str) -> ClassificationResult:
-    doc = SourceDocument(doc_id=case_id + ':text', kind=DocKind.SUPPLIER_SPEC,
-        text=text, sha256=hashlib.sha256(text.encode()).hexdigest(), received_at=datetime.now(timezone.utc))
-    return classify_documents([doc], case_id=case_id)
+def classify_text(text: str, *, case_id: str, strict_extraction: bool = False) -> ClassificationResult:
+    try:
+        doc = SourceDocument(doc_id=case_id + ':text', kind=DocKind.SUPPLIER_SPEC,
+            text=text, sha256=hashlib.sha256(text.encode()).hexdigest(), received_at=datetime.now(timezone.utc))
+    except Exception:
+        if strict_extraction:
+            raise ExtractionUnavailable('Source document could not be prepared for extraction.') from None
+        raise
+    if not strict_extraction:
+        return classify_documents([doc], case_id=case_id)
+    facts = extract_documents([doc], case_id=case_id)
+    failures = [c.explanation for c in facts.conflicts if c.name in ('__extraction__', '__documents__')]
+    if failures:
+        raise ExtractionUnavailable(' '.join(failures)) from None
+    return classify_facts([doc], facts, case_id=case_id)

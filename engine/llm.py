@@ -36,7 +36,7 @@ class ProviderClient:
                             'name': 'extraction', 'schema': json_schema, 'strict': False}})
         elif self.provider == 'anthropic':
             url = 'https://api.anthropic.com/v1/messages'
-            headers.update({'Authorization': 'Bearer ' + self._key, 'anthropic-version': '2026-10-21'})
+            headers.update({'x-api-key': self._key, 'anthropic-version': '2026-10-21'})
             body = dict(model=self.model, max_tokens=max_tokens,
                         system=system + '\nReturn only JSON matching: ' + json.dumps(json_schema),
                         messages=[{'role': 'user', 'content': user}])

@@ -51,16 +51,20 @@ def test_actual_engine_approval_correction_reclassification_revert(client):
     assert classified.json()['gate'] == 'ready_for_approval'
     assert classified.json()['hts_code'] == '6109.10.0012'
     assert classified.json()['duty']['estimated_amount'] == 16.5
-    assert client.post(case + '/approve', json={'sku': 'TEE-1'}, headers=ANALYST).status_code == 403
-    assert client.post(case + '/approve', json={'sku': 'TEE-1'}, headers=BROKER).json()['version'] == 1
+    approval = {'sku': 'TEE-1', 'expected_result_created_at': classified.json()['created_at']}
+    assert client.post(case + '/approve', json=approval, headers=ANALYST).status_code == 403
+    assert client.post(case + '/approve', json=approval, headers=BROKER).json()['version'] == 1
     changed = client.post(case + '/facts/fibre_composition', headers=ANALYST,
         json={'value': {'cotton': 80, 'polyester': 20}, 'note': 'Care label checked'})
     assert changed.status_code == 200
     assert changed.json()['facts']['fibre_composition']['value'] == {'cotton': 80, 'polyester': 20}
     assert client.get(case, headers=ANALYST).json()['result'] is None
-    assert client.post(case + '/approve', json={'sku': 'TEE-1'}, headers=BROKER).status_code == 409
-    assert client.post(case + '/classify', headers=ANALYST).json()['gate'] == 'ready_for_approval'
-    assert client.post(case + '/approve', json={'sku': 'TEE-1'}, headers=BROKER).json()['version'] == 2
+    assert client.post(case + '/approve', json=approval, headers=BROKER).status_code == 409
+    updated = client.post(case + '/classify', headers=ANALYST).json()
+    assert updated['gate'] == 'ready_for_approval'
+    assert client.post(case + '/approve', json=approval, headers=BROKER).status_code == 409
+    approval['expected_result_created_at'] = updated['created_at']
+    assert client.post(case + '/approve', json=approval, headers=BROKER).json()['version'] == 2
     restored = client.post('/register/TEE-1/revert', headers=BROKER,
         json={'to_version': 1, 'note': 'Restore reviewed version'})
     assert restored.status_code == 200 and restored.json()['version'] == 3
@@ -75,4 +79,5 @@ def test_provider_failure_cannot_be_approved(client, monkeypatch):
     assert result.status_code == 200
     assert result.json()['gate'] == 'needs_broker_review'
     assert result.json()['hts_code'] is None
-    assert client.post(f'/cases/{case_id}/approve', json={'sku': 'BAD'}, headers=BROKER).status_code == 409
+    assert client.post(f'/cases/{case_id}/approve', json={
+        'sku': 'BAD', 'expected_result_created_at': result.json()['created_at']}, headers=BROKER).status_code == 409

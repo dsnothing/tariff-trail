@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": "https://hts.usitc.gov/",
+  "chapters": [
+    "61",
+    "62",
+    "64"
+  ],
+  "release": {
+    "status": "not_verified",
+    "identifier": null,
+    "reason": "The retained chapter exports contain no verified release identifier. Legal notes marked 2026 HTS Revision 23 do not establish the release of these separate downloads."
+  },
+  "files_sha256": {
+    "hts_ch61.json": "47d793de0128eab7358caa2a2094d9164370a51d3595bae1b42aec42a5a571cb",
+    "hts_ch62.json": "27f1d38549f6b1d0c17eb3bfa8fddcbb1651c4203add50649a10fcc2a5426b8c",
+    "hts_ch64.json": "07d583112ee28c7efcae4dc27d3e8a8e1a65da2545c55332daa5498f32b67bef"
+  },
+  "hash_method": "Each files_sha256 hashes UTF-8 export bytes with CRLF normalized to LF for Git checkout stability. Edition hashes UTF-8 JSON files_sha256 with sorted keys and compact separators; full supported set, independent of requested rows or filesystem timestamps."
+}

@@ -158,7 +158,9 @@ export function App() {
   }
 
   async function handleApprove(caseId: string, sku: string, note?: string) {
-    const entry = await apiClient.approveCase(caseId, { sku, note }, auth);
+    const expected = displayedCaseBundle?.result?.created_at;
+    if (!expected) throw new Error('Refresh the case and classify again before approving.');
+    const entry = await apiClient.approveCase(caseId, { sku, note, expected_result_created_at: expected }, auth);
     await Promise.all([refreshCase(caseId), refreshRegister(), refreshAudit()]);
     return entry;
   }
@@ -285,6 +287,7 @@ export function App() {
           <CaseViewScreen
             bundle={displayedCaseBundle}
             role={role}
+            onRefresh={refreshCase}
             onApprove={handleApprove}
             onOverrideFact={handleOverrideFact}
             onNavigate={(next) => setTab(next)}

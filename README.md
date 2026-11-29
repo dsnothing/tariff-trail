@@ -50,6 +50,13 @@ and versioned local register entries; nothing is sent or filed externally.
 
 ## Current evidence limits
 
+The tariff exports are identified by the tracked, content-addressed snapshot in
+`data/raw/hts/manifest.json`, independent of file timestamps or chapter selection.
+Their named USITC release is not verified. The separately downloaded legal notes
+identify themselves as 2026 HTS Revision 23; that does not establish the release
+of the tariff exports. Earlier dated export labels in historical evidence are
+superseded by this snapshot identity.
+
 See `data/REPORT.md` for the filtering counts. The finalized time split contains
 556 development cases and only four held-out cases; it cannot support broad
 accuracy claims. Woven development samples currently abstain on every case.

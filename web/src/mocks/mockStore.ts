@@ -401,10 +401,6 @@ class MockTariffTrailStore {
 
   approveCase(caseId: string, req: ApproveCaseRequest, auth: ApiAuthContext): RegisterEntry {
     const bundle = this.cases.get(caseId);
-    if (!bundle || !bundle.result || !bundle.result.hts_code) {
-      throw new ApiError(400, 'This case does not have a complete 10-digit tariff code to approve.');
-    }
-
     if (auth.role !== 'broker') {
       const detail = 'Only a broker can approve. This attempt was recorded in the audit log.';
       this.appendAudit(
@@ -416,8 +412,21 @@ class MockTariffTrailStore {
       throw new ApiError(403, detail);
     }
 
-    const sku = req.sku.trim();
-    if (!sku) throw new ApiError(400, 'A SKU code is required before approving.');
+    if (typeof req.expected_result_created_at !== 'string' || !/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(req.expected_result_created_at) || !Number.isFinite(Date.parse(req.expected_result_created_at))) {
+      throw new ApiError(422, 'The visible classification timestamp is required.');
+    }
+    if (!bundle) throw new ApiError(404, 'Case not found.');
+    if (!bundle.result || bundle.result.gate !== 'ready_for_approval' || !bundle.result.hts_code) {
+      throw new ApiError(409, 'A current ready classification is required. Refresh the case and classify again.');
+    }
+    if (bundle.result.created_at !== req.expected_result_created_at) {
+      throw new ApiError(409, 'Classification changed. Refresh the case and review the new result before approving.');
+    }
+    if (bundle.sku != null && bundle.sku !== req.sku) {
+      throw new ApiError(409, 'SKU does not match this case. Refresh the case and use its assigned SKU.');
+    }
+    const sku = req.sku;
+    if (typeof sku !== 'string' || !sku.trim()) throw new ApiError(422, 'A SKU code is required before approving.');
 
     const history = this.register.get(sku) ?? [];
     const prevActive = history.find((e) => e.status === 'active');

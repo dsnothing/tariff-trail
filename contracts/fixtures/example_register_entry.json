@@ -3,7 +3,7 @@
   "version": 1,
   "hts_code": "6109.10.0012",
   "case_id": "case_example_1",
-  "tariff_edition": "HTSUS export 2026-11-29 (hts.usitc.gov)",
+  "tariff_edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
   "approved_by": {
     "name": "demo-broker",
     "role": "broker"

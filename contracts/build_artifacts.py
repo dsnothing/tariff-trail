@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from contracts import normalize_hts
+from data.hts_table import load_table
 from contracts.models import (
     Actor,
     AuditEvent,
@@ -40,7 +41,7 @@ from contracts.models import (
 )
 
 ROOT = Path(__file__).resolve().parent
-EDITION = "HTSUS export 2026-11-29 (hts.usitc.gov)"
+EDITION = load_table().edition
 NOW = datetime(2026, 11, 29, 7, 0, tzinfo=timezone.utc)
 
 SCHEMA_MODELS = [

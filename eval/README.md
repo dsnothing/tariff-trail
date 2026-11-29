@@ -36,12 +36,17 @@ scope or change storage. Case order is retained with concurrent execution.
 Exceptions stop the run rather than silently dropping failures or claiming
 an incomplete benchmark succeeded. Completed predictions are cached for retry.
 
-Cache keys include requested system, case ID, text SHA-256, harness version,
-prompt, provider and model. Cache payloads contain only raw EvalPrediction
-values; labels are rescored on every run. **Use a fresh `--cache-dir` after
-engine, pack or tariff-table changes.** This manual invalidation is required;
-the cache does not discover those dependencies. Latency in a cached result is
-the original uncached latency. No API keys are read or stored by the harness.
+Cache keys include requested system, case ID, input-text SHA-256, provider,
+model, baseline prompt/schema, the full supported tariff snapshot edition,
+and content fingerprints for engine, pack, contract, legal-note and harness
+sources. Source changes invalidate cache entries automatically. Labels are
+rescored on every run and never enter the prediction cache. Metadata records
+the same provenance used for cache keys. Old v1 keys are not reused.
+Latency in a cached result is the original uncached latency. No API keys are
+read or stored by the harness. Strict extraction failures (including provider,
+configuration or schema errors) raise before a cache write and stop reporting;
+retrying after recovery can succeed without deleting the cache. Successful
+extraction with missing product facts remains a valid, cacheable abstention.
 
 Each run writes contract-valid predictions and report, a readable summary,
 and metadata with dataset hash, source counts and expected-gate check totals.
@@ -65,9 +70,14 @@ Locked-contract limitations (no contracts changed):
 - EvalCase has no declared-value or expected-duty fields. `duty_error_usd`
   can compute an absolute error from explicit reference amounts and value,
   but runner duty errors remain null. Do not infer reference duty from text.
-- The report tariff edition remains `unknown`; the locked prediction/cache
-  format has no edition field. Do not claim edition-matched live results
-  until the lead resolves edition provenance.
+- Reports use `load_table().edition`: a content-addressed snapshot of all
+  supported chapters (61, 62, 64), checked against `data/raw/hts/manifest.json`.
+  This identity survives timestamp changes, copies and clones, and is the same
+  for every requested chapter subset. Changed raw bytes require a reviewed
+  manifest update before loading. The retained exports do not establish a
+  verified USITC release; the separately downloaded Revision 23 legal notes
+  do not prove that these tables share that release. The edition deliberately
+  claims a snapshot identity rather than a named release.
 
 These tools verify the harness, not live model quality. No real evaluation
 counts or model-performance claims follow from dummy or synthetic runs.

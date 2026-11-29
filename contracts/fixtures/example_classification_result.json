@@ -4,7 +4,7 @@
   "pack_id": "apparel_knit_61",
   "hts_code": "6109.10.0012",
   "hts_description": "T-shirts, knitted, of cotton, men's, other T-shirts",
-  "tariff_edition": "HTSUS export 2026-11-29 (hts.usitc.gov)",
+  "tariff_edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
   "decisions": [
     {
       "node_id": "scope",
@@ -66,7 +66,7 @@
       "legal_refs": [
         {
           "source": "HTSUS Chapter 61, Note on men's/women's garments",
-          "edition": "HTSUS export 2026-11-29 (hts.usitc.gov)",
+          "edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
           "excerpt": "Garments which cannot be identified as either men's or boys' garments or as women's or girls' garments are to be classified in the headings covering women's or girls' garments.",
           "url": "https://hts.usitc.gov/"
         }
@@ -89,7 +89,7 @@
       "legal_refs": [
         {
           "source": "Section XI, Subheading Note 2(A)",
-          "edition": "HTSUS export 2026-11-29 (hts.usitc.gov)",
+          "edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
           "excerpt": "Products ... consisting of two or more textile materials are to be classified as if consisting wholly of that one textile material which is selected under Note 2 to this section ...",
           "url": "https://hts.usitc.gov/"
         }
@@ -129,7 +129,7 @@
       "Rate inherited from parent line 6109.10.00.",
       "Trade-agreement rates are never claimed automatically."
     ],
-    "tariff_edition": "HTSUS export 2026-11-29 (hts.usitc.gov)"
+    "tariff_edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)"
   },
   "overall_confidence": 0.9,
   "gate": "ready_for_approval",

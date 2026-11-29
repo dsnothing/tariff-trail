@@ -1,6 +1,6 @@
 ﻿"""Read the official USITC export without discarding unnumbered ancestors."""
 from dataclasses import dataclass
-from datetime import datetime, timezone
+import hashlib
 from pathlib import Path
 from typing import Iterable
 import json
@@ -8,6 +8,7 @@ import re
 from contracts import normalize_hts
 
 RAW = Path(__file__).parent / 'raw' / 'hts'
+SUPPORTED_CHAPTERS = ('61', '62', '64')
 
 @dataclass
 class HtsRow:
@@ -69,13 +70,32 @@ class HtsTable:
 
 
 def load_table(chapters: Iterable[str] = ('61', '62', '64')) -> HtsTable:
+    """Load selected rows, retaining the identity of the full tracked snapshot.
+
+    The exports carry no verified release identifier. The manifest explicitly
+    records that limit; notes from a named release cannot date these tables.
+    Fail closed if downloaded bytes no longer match the reviewed manifest.
+    """
+    manifest = json.loads((RAW / 'manifest.json').read_text(encoding='utf-8'))
+    if manifest['chapters'] != list(SUPPORTED_CHAPTERS):
+        raise ValueError('HTS manifest must cover all supported chapters')
+    # Git may check text out as CRLF on Windows. Hash canonical LF bytes so a
+    # platform's checkout convention does not change the snapshot identity.
+    contents = {chapter: (RAW / f'hts_ch{chapter}.json').read_bytes().replace(b'\r\n', b'\n')
+                for chapter in SUPPORTED_CHAPTERS}
+    hashes = {f'hts_ch{chapter}.json': hashlib.sha256(content).hexdigest()
+              for chapter, content in contents.items()}
+    if hashes != manifest['files_sha256']:
+        raise ValueError('HTS content differs from tracked manifest; review snapshot provenance')
+    digest = hashlib.sha256(json.dumps(hashes, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    release = manifest['release']
+    if release['status'] != 'not_verified' or release['identifier'] is not None:
+        raise ValueError('Named HTS release requires separate verification before use')
+    edition = f'HTSUS content-addressed snapshot sha256:{digest} (hts.usitc.gov)'
     rows = []
-    dates = []
     for chapter in chapters:
-        path = RAW / f'hts_ch{chapter}.json'
-        dates.append(datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).date().isoformat())
-        for i, raw in enumerate(json.loads(path.read_text(encoding='utf-8'))):
+        for i, raw in enumerate(json.loads(contents[chapter])):
             code = normalize_hts(raw['htsno']) if raw['htsno'] else ''
             rows.append(HtsRow(code, int(raw['indent']), raw['description'],
                                raw.get('general') or '', raw.get('units') or [], f'{chapter}:{i}'))
-    return HtsTable(rows, f"HTSUS export {', '.join(sorted(set(dates)))} (hts.usitc.gov)")
+    return HtsTable(rows, edition)

@@ -4,15 +4,15 @@ import json
 import os
 from pathlib import Path
 import re
-from typing import Annotated
+from typing import Annotated, Any
 from uuid import uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
 
 from contracts.models import (Actor, ClassificationResult, DocKind, Draft, EvalReport,
-                              Fact, FactSet, FactValue, Gate, Method, RegisterEntry,
+                              Fact, FactConflict, FactSet, Gate, Method, RegisterEntry,
                               Role, SourceDocument)
 from api.store import Store, encode, now
 
@@ -37,13 +37,22 @@ class CreateCase(Body):
 
 
 class Override(Body):
-    value: FactValue
+    # Keep raw JSON types until FactSpec validation; do not coerce strings/bools into composition numbers.
+    value: Any
     note: str = Field(min_length=1)
 
 
 class Approve(Body):
+    expected_result_created_at: AwareDatetime
     sku: str = Field(min_length=1)
     note: str | None = None
+
+    @field_validator('expected_result_created_at', mode='before')
+    @classmethod
+    def iso_identity(cls, value):
+        if not isinstance(value, str) or 'T' not in value:
+            raise ValueError('Expected an ISO result timestamp with timezone')
+        return value
 
 
 class Revert(Body):
@@ -69,8 +78,21 @@ def official_code(code, edition):
 
 
 def overlay(facts, overrides):
+    from engine.extractor import fact_specs, valid_value
+    specs = fact_specs()
+    invalid = {name for name, raw in overrides.items()
+               if name not in specs or (raw['value'] is not None and not valid_value(raw['value'], specs[name]))}
+    for name in invalid:
+        facts.facts.pop(name, None)
+    if invalid:
+        facts.conflicts.append(FactConflict(name='__overrides__', values=[],
+            explanation='Invalid saved corrections require review; correct or clear: ' + ', '.join(sorted(invalid))))
+    overrides = {name: raw for name, raw in overrides.items() if name not in invalid}
     for name, raw in overrides.items():
-        facts.facts[name] = Fact.model_validate(raw)
+        if raw['value'] is None:
+            facts.facts.pop(name, None)
+        else:
+            facts.facts[name] = Fact.model_validate(raw)
     resolved = {name for name, raw in overrides.items() if raw['value'] is not None}
     facts.conflicts = [c for c in facts.conflicts if c.name not in resolved]
     facts.missing = sorted((set(facts.missing) - resolved) | {name for name, raw in overrides.items() if raw['value'] is None})
@@ -131,7 +153,7 @@ def create_app(db_path=None):
     app = FastAPI(title='Tariff Trail', description='Demo authentication; broker approval only.')
     app.add_middleware(CORSMiddleware,
                        allow_origins=[origin.strip() for origin in os.environ.get(
-                           'TT_CORS_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',') if origin.strip()],
+                           'TT_CORS_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173').split(',') if origin.strip()],
                        allow_methods=['GET', 'POST'], allow_headers=['Content-Type', 'X-Actor', 'X-Role'])
     store = Store(db_path or os.environ.get('TT_DB_PATH', str(ROOT / 'api' / 'tariff_trail.sqlite3')))
     app.state.store = store
@@ -147,10 +169,11 @@ def create_app(db_path=None):
             valid = name and raw_role in ('analyst', 'broker', 'admin')
             actor = Actor(name=name or 'anonymous', role=raw_role if valid else Role.SYSTEM)
             if not valid or raw_role not in roles:
-                with store.transaction() as db:
-                    store.audit(db, actor, 'action_denied', request.path_params.get('case_id'),
-                                path=request.url.path, method=request.method,
-                                reason='Missing/invalid demo headers or role not permitted')
+                if name or raw_role:
+                    with store.transaction() as db:
+                        store.audit(db, actor, 'action_denied', request.path_params.get('case_id'),
+                                    path=request.url.path, method=request.method,
+                                    reason='Missing/invalid demo headers or role not permitted')
                 raise HTTPException(403, 'Required demo headers missing/invalid, or role not permitted')
             return actor
         return check
@@ -211,13 +234,27 @@ def create_app(db_path=None):
 
     @app.post('/cases/{case_id}/facts/{name}')
     def correct(case_id: str, name: str, body: Override, actor: Write):
-        if not re.fullmatch(r'[a-z][a-z0-9_]{0,99}', name):
-            raise HTTPException(422, 'Fact name must be snake_case')
+        from engine.extractor import fact_specs, valid_value
+        spec = fact_specs().get(name)
+        if spec is not None and body.value is not None and not valid_value(body.value, spec):
+            raise HTTPException(422, 'Unknown fact name or invalid value for the declared fact type')
         with store.transaction() as db:
             revision, case = load_case(db, case_id)
+            if spec is None:
+                if body.value is not None or name not in case['overrides']:
+                    raise HTTPException(422, 'Unknown fact name')
+                # Recovery for pre-validation states: only an existing legacy override may be cleared.
+                del case['overrides'][name]
+                case['facts']['facts'].pop(name, None)
+                case['facts']['missing'] = [n for n in case['facts']['missing'] if n != name]
+                case['facts']['conflicts'] = [c for c in case['facts']['conflicts'] if c['name'] != name]
+                case.update(result=None, drafts=[])
+                save_case(db, case_id, revision + 1, case)
+                store.audit(db, actor, 'fact_override', case_id, name=name, cleared_legacy=True, note=body.note)
+                return FactSet.model_validate(case['facts'])
             previous = case['facts']['facts'].get(name)
             fact = Fact(name=name, value=body.value, confidence=1, method=Method.HUMAN,
-                        sources=previous['sources'] if previous else [], note=body.note)
+                        unit=spec.unit, sources=previous['sources'] if previous else [], note=body.note)
             case['overrides'][name] = fact.model_dump(mode='json')
             facts = overlay(FactSet.model_validate(case['facts']), case['overrides'])
             case.update(facts=facts.model_dump(mode='json'), result=None, drafts=[])
@@ -229,13 +266,19 @@ def create_app(db_path=None):
     @app.post('/cases/{case_id}/approve')
     def approve(case_id: str, body: Approve, actor: Broker):
         with store.transaction() as db:
-            _, case = load_case(db, case_id)
+            revision, case = load_case(db, case_id)
             result = case['result']
             if not result or result['gate'] != Gate.READY_FOR_APPROVAL:
-                raise HTTPException(409, 'A current ready classification is required')
+                raise HTTPException(409, 'A current ready classification is required. Refresh the case and classify again.')
+            if ClassificationResult.model_validate(result).created_at != body.expected_result_created_at:
+                raise HTTPException(409, 'Classification changed. Refresh the case and review the new result before approving.')
+            if case.get('sku') is not None and case['sku'] != body.sku:
+                raise HTTPException(409, 'SKU does not match this case. Refresh the case and use its assigned SKU.')
             if not app.state.official_code(result['hts_code'], result['tariff_edition']):
                 raise HTTPException(409, 'Code or tariff edition is not in the official table')
             entry = append_register(db, body.sku, result, actor, body.note)
+            case['sku'] = body.sku
+            save_case(db, case_id, revision, case)
             store.audit(db, actor, 'register_approve', case_id, entry=entry)
         return entry
 
@@ -244,7 +287,7 @@ def create_app(db_path=None):
             revision, case = load_case(db, case_id)
             if kind == 'supplier_email':
                 facts = FactSet.model_validate(case['facts'])
-                missing = sorted(set(facts.missing + [c.name for c in facts.conflicts]))
+                missing = sorted(n for n in set(facts.missing + [c.name for c in facts.conflicts]) if not n.startswith('__'))
                 message = 'Please confirm these product facts: ' + (', '.join(missing) or 'construction, fibre composition, intended wearer and product features') + '.'
             else:
                 message = 'Broker review required before submitting any ruling request.\nProduct documents:\n' + '\n'.join(d['text'] for d in case['documents'])

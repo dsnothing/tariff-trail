@@ -80,6 +80,7 @@ const NODE_QUESTIONS: Record<string, string> = {
   garment_heading: 'What is the 4-digit garment heading?',
   wearer: 'Who is this garment made for (men/boys or women/girls)?',
   fibre: 'Which textile fibre controls classification by weight?',
+  subheading: 'Which six-digit subheading applies?',
   statistical_line: 'Which 10-digit US import tariff code applies?',
   knit_or_woven: 'Is the main fabric knitted or woven?',
   upper_material: 'What material makes up the outer surface of the upper?',

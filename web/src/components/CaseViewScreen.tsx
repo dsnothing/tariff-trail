@@ -17,6 +17,7 @@ import { SourceDocumentViewer } from './SourceDocumentViewer';
 interface CaseViewScreenProps {
   bundle: CaseBundle | null;
   role: Role;
+  onRefresh: (caseId: string) => Promise<void>;
   onApprove: (caseId: string, sku: string, note?: string) => Promise<RegisterEntry>;
   onOverrideFact: (caseId: string, factName: string, value: unknown, note: string) => Promise<void>;
   onNavigate: (tab: 'new' | 'drafts' | 'register' | 'audit') => void;
@@ -26,6 +27,7 @@ export function CaseViewScreen({
   bundle,
   role,
   onApprove,
+  onRefresh,
   onOverrideFact,
   onNavigate,
 }: CaseViewScreenProps) {
@@ -306,6 +308,13 @@ export function CaseViewScreen({
             {approveError && (
               <div className="alert alert-danger" role="alert" data-testid="approve-error">
                 {approveError}
+                {approveError.includes('Refresh') && (
+                  <button type="button" className="btn btn-sm" onClick={async () => {
+                    await onRefresh(bundle.case_id);
+                    setApproveError(null);
+                    setApprovedEntry(null);
+                  }}>Refresh case</button>
+                )}
               </div>
             )}
 

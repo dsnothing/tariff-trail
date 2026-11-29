@@ -30,6 +30,7 @@ export interface CreateCaseResponse {
 }
 
 export interface ApproveCaseRequest {
+  expected_result_created_at: string;
   sku: string;
   note?: string;
 }

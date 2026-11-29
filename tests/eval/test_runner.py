@@ -67,7 +67,8 @@ def test_baseline_prompt_no_labels_and_cache(monkeypatch, tmp_path):
 
 def test_engine_exact_signature(monkeypatch):
     module = ModuleType('engine.pipeline')
-    def classify_text(text, *, case_id):
+    def classify_text(text, *, case_id, strict_extraction=False):
+        assert strict_extraction is True
         assert text == 'Supplier shirt text only' and case_id == 'opaque-id'
         return ClassificationResult(case_id=case_id, pack_id='apparel_knit_61', hts_code=None,
                                     tariff_edition='fixture', decisions=[], overall_confidence=0,

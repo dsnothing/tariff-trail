@@ -12,6 +12,7 @@ import uuid
 
 from contracts import normalize_hts
 from contracts.models import ClassificationResult, EvalCase, EvalPrediction, Gate
+from data.hts_table import load_table
 from eval.metrics import build_report, score_prediction
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +45,7 @@ def predict(text: str, *, case_id: str, system: str) -> EvalPrediction:
         code, confidence, gate = None, 0.0, Gate.NEEDS_SUPPLIER_INFO
     elif system == "tariff_trail":
         from engine.pipeline import classify_text
-        result = ClassificationResult.model_validate(classify_text(text, case_id=case_id))
+        result = ClassificationResult.model_validate(classify_text(text, case_id=case_id, strict_extraction=True))
         code, confidence, gate = code_or_none(result.hts_code), result.overall_confidence, result.gate
     else:
         from engine.llm import get_llm
@@ -61,11 +62,35 @@ def predict(text: str, *, case_id: str, system: str) -> EvalPrediction:
                           confidence=confidence, gate=gate, latency_s=time.perf_counter() - started)
 
 
-def cached_prediction(case: EvalCase, system: str, cache_dir: Path) -> EvalPrediction:
-    # Labels are deliberately absent from both the call and cache payload. Prompt
-    # and provider/model changes invalidate entries; code changes require a new cache dir.
-    key_data = ["eval-v1", system, case.case_id, hashlib.sha256(case.input_text.encode()).hexdigest(),
-                BASELINE_PROMPT, os.environ.get("TT_LLM_PROVIDER"), os.environ.get("TT_LLM_MODEL")]
+def cache_provenance() -> dict:
+    """Fingerprint inference dependencies, without reading cases or credentials.
+
+    Hash source bytes rather than mtimes or a Git HEAD (the checkout may contain
+    uncommitted fixes). Legal-note bytes affect pack decisions as well as code.
+    """
+    paths = set()
+    for folder in ('engine', 'packs', 'contracts'):
+        paths.update((ROOT / folder).rglob('*.py'))
+    paths.update(p for p in (ROOT / 'data/raw/notes').rglob('*') if p.is_file())
+    paths.update(ROOT / p for p in ('data/hts_table.py', 'eval/run_eval.py', 'eval/metrics.py'))
+    files = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+             for p in sorted(paths)}
+    return {
+        'version': 'eval-v2-strict-extraction',
+        'tariff_edition': load_table().edition,
+        'source_sha256': hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(),
+        'files_sha256': files,
+        'baseline_prompt_sha256': hashlib.sha256(BASELINE_PROMPT.encode()).hexdigest(),
+        'baseline_schema_sha256': hashlib.sha256(json.dumps(BASELINE_SCHEMA, sort_keys=True).encode()).hexdigest(),
+        'provider': os.environ.get('TT_LLM_PROVIDER'),
+        'model': os.environ.get('TT_LLM_MODEL'),
+    }
+
+
+def cached_prediction(case: EvalCase, system: str, cache_dir: Path, *, provenance: dict | None = None) -> EvalPrediction:
+    # Labels are absent. Failed strict extraction raises before any cache write.
+    provenance = cache_provenance() if provenance is None else provenance
+    key_data = [provenance, system, case.case_id, hashlib.sha256(case.input_text.encode()).hexdigest()]
     key = hashlib.sha256(json.dumps(key_data).encode()).hexdigest()
     path = cache_dir / system / f"{key}.json"
     if path.exists():
@@ -128,20 +153,22 @@ def main(argv=None):
         notes.append("DUMMY HARNESS ONLY — NOT MODEL PERFORMANCE. Contract system tariff_trail is a placeholder for dummy.")
     if any(c.source != "cbp_ruling" for c in cases):
         notes.append("Includes synthetic/adversarial/pilot cases; do not describe this as a CBP-only benchmark.")
+    provenance = cache_provenance()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        predictions = list(pool.map(lambda c: cached_prediction(c, args.system, args.cache_dir), cases))
+        predictions = list(pool.map(lambda c: cached_prediction(c, args.system, args.cache_dir, provenance=provenance), cases))
     predictions = [score_prediction(c, p) for c, p in zip(cases, predictions)]
     run_id = f"{args.system}-{datetime.now(timezone.utc):%Y%m%dT%H%M%S}-{uuid.uuid4().hex[:8]}"
     report = build_report(cases, predictions, run_id=run_id,
                           system="tariff_trail" if args.system == "dummy" else args.system,
-                          pack_id=args.pack, notes=notes)
+                          pack_id=args.pack, notes=notes, tariff_edition=provenance['tariff_edition'])
     gate_cases = [(c, p) for c, p in zip(cases, predictions) if c.expected_gate is not None]
     metadata = {"requested_system": args.system, "dummy": args.system == "dummy",
                 "dataset_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 "selected_sources": {s: sum(c.source == s for c in cases) for s in sorted({c.source for c in cases})},
                 "expected_gate_cases": len(gate_cases),
                 "expected_gate_correct": sum(c.expected_gate == p.gate for c, p in gate_cases),
-                "cache_note": "Use a fresh --cache-dir after engine, pack, or tariff-table changes."}
+                "cache_provenance": provenance,
+                "cache_note": "Content fingerprints invalidate engine, pack, legal-note, tariff and prompt changes; failed extraction is not cached."}
     destination = args.output_dir / run_id
     destination.mkdir(parents=True)
     (destination / "predictions.jsonl").write_text("".join(p.model_dump_json() + "\n" for p in predictions), encoding="utf-8")

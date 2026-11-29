@@ -246,6 +246,9 @@ def test_adapter_wire_and_safe_errors(monkeypatch,provider,keyvar):
     client=llm.get_llm()
     assert client.complete_json(system='extract',user='data',json_schema={'type':'object'}) == {'facts':[]}
     req=transport.call_args.args[0]
+    if provider == 'anthropic':
+        assert req.get_header('X-api-key') == 'test-key'
+        assert req.get_header('Authorization') is None
     assert 'test-key' not in req.full_url
     assert transport.call_args.kwargs['timeout']==30
     transport.side_effect=TimeoutError('test-key')

@@ -50,6 +50,11 @@ def ready(client):
     return cid
 
 
+def approval(client, cid):
+    result = client.get(f'/cases/{cid}', headers=headers()).json()['result']
+    return {'sku': 'SKU', 'expected_result_created_at': result['created_at'] if result else '2000-01-01T00:00:00Z'}
+
+
 def test_workflow_persistence_drafts_and_provenance(setup):
     app, client = setup
     cid = ready(client)
@@ -84,7 +89,7 @@ def test_write_denials_are_audited(setup, role, action):
     path, body = routes[action]
     response = client.post(path, headers=headers(role) if role else {}, json=body)
     assert response.status_code == 403
-    assert client.get('/audit', headers=headers()).json()[-1]['event_type'] == 'action_denied'
+    assert client.get('/audit', headers=headers()).json()[-1]['event_type'] == ('action_denied' if role else 'case_created')
     assert client.get('/audit/verify', headers=headers()).json()['ok']
 
 
@@ -105,7 +110,7 @@ def test_broker_actions_and_versioned_revert(setup):
                        ('/register/SKU/revert', {'to_version': 1, 'note': 'fix'})]:
         assert client.post(path, headers=headers(), json=body).status_code == 403
     for version in [1, 2]:
-        response = client.post(f'/cases/{cid}/approve', headers=headers('broker'), json={'sku': 'SKU'})
+        response = client.post(f'/cases/{cid}/approve', headers=headers('broker'), json=approval(client, cid))
         assert RegisterEntry.model_validate(response.json()).version == version
     entry = client.post('/register/SKU/revert', headers=headers('broker'),
                         json={'to_version': 1, 'note': 'Return to checked version'}).json()
@@ -127,7 +132,7 @@ def test_corrections_survive_extraction_and_invalidate(setup):
     assert [c['name'] for c in facts['conflicts']] == ['other']
     bundle = client.get(f'/cases/{cid}', headers=headers()).json()
     assert bundle['result'] is None and bundle['drafts'] == []
-    assert client.post(f'/cases/{cid}/approve', headers=headers('broker'), json={'sku': 'SKU'}).status_code == 409
+    assert client.post(f'/cases/{cid}/approve', headers=headers('broker'), json=approval(client, cid)).status_code == 409
     old = app.state.classify_facts
     def inspect(docs, facts, *, case_id):
         assert facts.facts['fabric_construction'].value == 'woven'
@@ -135,7 +140,7 @@ def test_corrections_survive_extraction_and_invalidate(setup):
         return old(docs, facts, case_id=case_id)
     app.state.classify_facts = inspect
     assert client.post(f'/cases/{cid}/classify', headers=headers()).status_code == 200
-    assert client.post(f'/cases/{cid}/approve', headers=headers('broker'), json={'sku': 'SKU'}).status_code == 200
+    assert client.post(f'/cases/{cid}/approve', headers=headers('broker'), json=approval(client, cid)).status_code == 200
 
 
 def test_slow_classification_cannot_overwrite_correction(setup):
@@ -165,7 +170,7 @@ def test_concurrent_versions_and_audit(setup):
     _, client = setup
     cid = ready(client)
     with ThreadPoolExecutor(max_workers=6) as pool:
-        responses = list(pool.map(lambda _: client.post(f'/cases/{cid}/approve', headers=headers('broker'), json={'sku': 'SKU'}), range(12)))
+        responses = list(pool.map(lambda _: client.post(f'/cases/{cid}/approve', headers=headers('broker'), json=approval(client, cid)), range(12)))
     assert all(r.status_code == 200 for r in responses)
     assert sorted(r.json()['version'] for r in responses) == list(range(1, 13))
     assert len(client.get('/register', headers=headers()).json()) == 1
@@ -193,7 +198,7 @@ def test_transaction_rolls_back_register_and_case_if_audit_fails(setup, monkeypa
         raise RuntimeError('simulated audit failure')
     monkeypatch.setattr(app.state.store, 'audit', fail)
     with pytest.raises(RuntimeError):
-        client.post(f'/cases/{cid}/approve', headers=headers('broker'), json={'sku': 'SKU'})
+        client.post(f'/cases/{cid}/approve', headers=headers('broker'), json=approval(client, cid))
     assert client.get('/register', headers=headers()).json() == []
     with pytest.raises(RuntimeError):
         client.post(f'/cases/{cid}/facts/fabric_construction', headers=headers(), json={'value': 'woven', 'note': 'x'})
@@ -209,7 +214,7 @@ def test_nonready_and_unofficial_approval_refused(setup, gate, code):
         return old(docs, facts, case_id=case_id).model_copy(update={'gate': gate, 'hts_code': code})
     app.state.classify_facts = result
     cid = ready(client)
-    assert client.post(f'/cases/{cid}/approve', headers=headers('broker'), json={'sku': 'SKU'}).status_code == 409
+    assert client.post(f'/cases/{cid}/approve', headers=headers('broker'), json=approval(client, cid)).status_code == 409
 
 
 def test_failures_are_honest_and_input_validated(setup):
@@ -278,9 +283,10 @@ def test_raw_document_text_is_not_trimmed(setup):
     assert doc['text'] == text and doc['sha256'] == hashlib.sha256(text.encode()).hexdigest()
 
 
-def test_local_frontend_cors(setup):
+@pytest.mark.parametrize('origin', ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:4173', 'http://127.0.0.1:4173'])
+def test_local_frontend_cors(setup, origin):
     _, client = setup
-    preflight = {'Origin': 'http://localhost:5173', 'Access-Control-Request-Method': 'POST',
+    preflight = {'Origin': origin, 'Access-Control-Request-Method': 'POST',
                  'Access-Control-Request-Headers': 'content-type,x-actor,x-role'}
     response = client.options('/cases', headers=preflight)
     assert response.status_code == 200
@@ -304,3 +310,11 @@ def test_eval_reports_filtering(setup):
         (directory / 'metadata.json').write_text(json.dumps(meta))
     reports = client.get('/eval/latest', headers=headers()).json()
     assert [r['run_id'] for r in reports] == ['real']
+
+
+@pytest.mark.parametrize('timestamp', [None, 0, '0', '2026-11-29T12:00:00', 'bad'])
+def test_approval_requires_iso_timezone_identity(setup, timestamp):
+    _, client = setup
+    cid = ready(client)
+    assert client.post(f'/cases/{cid}/approve', headers=headers('broker'),
+        json={'sku': 'SKU', 'expected_result_created_at': timestamp}).status_code == 422
