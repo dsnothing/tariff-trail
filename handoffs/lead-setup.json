@@ -79,7 +79,7 @@
   "checks": [
     {
       "name": "all tests",
-      "status": "pass",
+      "status": "passed",
       "evidence": ".venv/Scripts/python.exe -m pytest -q -> 17 passed"
     }
   ],
