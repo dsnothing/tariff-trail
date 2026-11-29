@@ -6,5 +6,5 @@
 - All model calls mocked. No live accuracy or provider compatibility claim; four held-out cases only.
 - Woven DEV samples all abstain; footwear absent. Legal coverage is partial and needs broker review.
 - Raw CBP downloads remain local-only, excluded from Git because metadata includes signed URLs.
-- Clean-clone verification and Claude review remain pending. No deployment or submission.
+- Clean clone: 361 Python tests, UI build, five mock E2E tests and API startup passed; Claude review remains pending. No deployment or submission.
 - Details: handoffs/CODEX-EXECUTION.md, engine/HANDOFF.md, api/HANDOFF.md, data/REPORT.md.
