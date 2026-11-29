@@ -26,7 +26,7 @@ def test_snapshot_identity_survives_timestamps_and_copy(monkeypatch, tmp_path):
     for path in hts_table.RAW.glob('*.json'):
         shutil.copyfile(path, tmp_path / path.name)
     for path in tmp_path.glob('hts_ch*.json'):
-        path.write_bytes(path.read_bytes().replace(b'\n', b'\r\n'))
+        path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
     monkeypatch.setattr(hts_table, 'RAW', tmp_path)
     os.utime(tmp_path / 'hts_ch64.json', (1704067200, 1704067200))
     assert load_table().edition == original
