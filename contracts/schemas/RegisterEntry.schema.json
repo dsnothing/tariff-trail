@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/Role"
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "Role": {
+      "enum": [
+        "system",
+        "analyst",
+        "broker",
+        "admin"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "sku": {
+      "title": "Sku",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "hts_code": {
+      "title": "Hts Code",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "tariff_edition": {
+      "title": "Tariff Edition",
+      "type": "string"
+    },
+    "approved_by": {
+      "$ref": "#/$defs/Actor"
+    },
+    "approved_at": {
+      "format": "date-time",
+      "title": "Approved At",
+      "type": "string"
+    },
+    "supersedes_version": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes Version"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "superseded",
+        "reverted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    }
+  },
+  "required": [
+    "sku",
+    "version",
+    "hts_code",
+    "case_id",
+    "tariff_edition",
+    "approved_by",
+    "approved_at",
+    "status"
+  ],
+  "title": "RegisterEntry",
+  "type": "object"
+}

@@ -1,0 +1,438 @@
+{
+  "$defs": {
+    "DecisionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "title": "Node Id",
+          "type": "string"
+        },
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "method": {
+          "$ref": "#/$defs/Method"
+        },
+        "status": {
+          "$ref": "#/$defs/DecisionStatus"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "facts_used": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Facts Used",
+          "type": "array"
+        },
+        "legal_refs": {
+          "items": {
+            "$ref": "#/$defs/LegalRef"
+          },
+          "title": "Legal Refs",
+          "type": "array"
+        },
+        "similar_rulings": {
+          "items": {
+            "$ref": "#/$defs/RulingRef"
+          },
+          "title": "Similar Rulings",
+          "type": "array"
+        },
+        "alternatives": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Alternatives",
+          "type": "object"
+        }
+      },
+      "required": [
+        "node_id",
+        "answer",
+        "confidence",
+        "method",
+        "status",
+        "reasons"
+      ],
+      "title": "DecisionResult",
+      "type": "object"
+    },
+    "DecisionStatus": {
+      "enum": [
+        "decided",
+        "needs_info",
+        "conflict",
+        "out_of_scope",
+        "skipped"
+      ],
+      "title": "DecisionStatus",
+      "type": "string"
+    },
+    "DutyEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "hts_code": {
+          "title": "Hts Code",
+          "type": "string"
+        },
+        "general_rate_text": {
+          "title": "General Rate Text",
+          "type": "string"
+        },
+        "ad_valorem_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ad Valorem Pct"
+        },
+        "specific_rate_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Specific Rate Text"
+        },
+        "declared_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared Value"
+        },
+        "currency": {
+          "const": "USD",
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "estimated_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Amount"
+        },
+        "extra_duties": {
+          "items": {
+            "$ref": "#/$defs/ExtraDuty"
+          },
+          "title": "Extra Duties",
+          "type": "array"
+        },
+        "trade_agreement_claimed": {
+          "const": false,
+          "default": false,
+          "title": "Trade Agreement Claimed",
+          "type": "boolean"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "tariff_edition": {
+          "title": "Tariff Edition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hts_code",
+        "general_rate_text",
+        "tariff_edition"
+      ],
+      "title": "DutyEstimate",
+      "type": "object"
+    },
+    "ExtraDuty": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "hts_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hts Reference"
+        },
+        "rate_text": {
+          "title": "Rate Text",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "as_of": {
+          "title": "As Of",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "rate_text",
+        "source",
+        "as_of"
+      ],
+      "title": "ExtraDuty",
+      "type": "object"
+    },
+    "Gate": {
+      "description": "Final routing for a classification. Nothing is ever filed automatically.",
+      "enum": [
+        "ready_for_approval",
+        "needs_broker_review",
+        "needs_supplier_info",
+        "out_of_scope"
+      ],
+      "title": "Gate",
+      "type": "string"
+    },
+    "LegalRef": {
+      "additionalProperties": false,
+      "description": "A citation to the legal text a rule relies on.",
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "edition": {
+          "title": "Edition",
+          "type": "string"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "source",
+        "edition",
+        "excerpt"
+      ],
+      "title": "LegalRef",
+      "type": "object"
+    },
+    "Method": {
+      "description": "How a fact or decision was produced.",
+      "enum": [
+        "rule",
+        "model",
+        "llm",
+        "human"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "RulingRef": {
+      "additionalProperties": false,
+      "description": "A similar past CBP ruling shown as supporting evidence.",
+      "properties": {
+        "ruling_no": {
+          "title": "Ruling No",
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "hts_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Hts Codes",
+          "type": "array"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "similarity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Similarity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "ruling_no",
+        "url",
+        "similarity"
+      ],
+      "title": "RulingRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "pack_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Pack Id"
+    },
+    "hts_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Hts Code"
+    },
+    "hts_description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hts Description"
+    },
+    "tariff_edition": {
+      "title": "Tariff Edition",
+      "type": "string"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/DecisionResult"
+      },
+      "title": "Decisions",
+      "type": "array"
+    },
+    "duty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DutyEstimate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "overall_confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Overall Confidence",
+      "type": "number"
+    },
+    "gate": {
+      "$ref": "#/$defs/Gate"
+    },
+    "gate_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Gate Reasons",
+      "type": "array"
+    },
+    "missing_facts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Facts",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "pack_id",
+    "hts_code",
+    "tariff_edition",
+    "decisions",
+    "overall_confidence",
+    "gate",
+    "gate_reasons",
+    "created_at"
+  ],
+  "title": "ClassificationResult",
+  "type": "object"
+}

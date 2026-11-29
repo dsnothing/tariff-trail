@@ -1,0 +1,15 @@
+{
+  "sku": "TS-204",
+  "version": 1,
+  "hts_code": "6109.10.0012",
+  "case_id": "case_example_1",
+  "tariff_edition": "HTSUS export 2026-11-29 (hts.usitc.gov)",
+  "approved_by": {
+    "name": "demo-broker",
+    "role": "broker"
+  },
+  "approved_at": "2026-11-29T07:00:00Z",
+  "supersedes_version": null,
+  "status": "active",
+  "note": null
+}

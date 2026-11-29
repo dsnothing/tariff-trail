@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+web/dist/
+.env
+*.sqlite
+eval/reports/*/cache/
+data/raw/cross/_fetch_log.tsv

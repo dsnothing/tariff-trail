@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "Gate": {
+      "description": "Final routing for a classification. Nothing is ever filed automatically.",
+      "enum": [
+        "ready_for_approval",
+        "needs_broker_review",
+        "needs_supplier_info",
+        "out_of_scope"
+      ],
+      "title": "Gate",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "cbp_ruling",
+        "synthetic",
+        "adversarial",
+        "pilot"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "ruling_no": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ruling No"
+    },
+    "ruling_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ruling Date"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "pack_id": {
+      "title": "Pack Id",
+      "type": "string"
+    },
+    "input_text": {
+      "title": "Input Text",
+      "type": "string"
+    },
+    "expected_hts": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expected Hts"
+    },
+    "expected_gate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Gate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "source",
+    "split",
+    "pack_id",
+    "input_text",
+    "expected_hts"
+  ],
+  "title": "EvalCase",
+  "type": "object"
+}

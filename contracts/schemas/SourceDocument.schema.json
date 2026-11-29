@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "DocKind": {
+      "enum": [
+        "supplier_spec",
+        "invoice",
+        "photo",
+        "email",
+        "user_note",
+        "ruling"
+      ],
+      "title": "DocKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/DocKind"
+    },
+    "filename": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Filename"
+    },
+    "sha256": {
+      "title": "Sha256",
+      "type": "string"
+    },
+    "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "trusted": {
+      "default": false,
+      "title": "Trusted",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "doc_id",
+    "kind",
+    "sha256",
+    "received_at",
+    "text"
+  ],
+  "title": "SourceDocument",
+  "type": "object"
+}

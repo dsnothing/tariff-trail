@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "LegalRef": {
+      "additionalProperties": false,
+      "description": "A citation to the legal text a rule relies on.",
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "edition": {
+          "title": "Edition",
+          "type": "string"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "source",
+        "edition",
+        "excerpt"
+      ],
+      "title": "LegalRef",
+      "type": "object"
+    },
+    "Method": {
+      "description": "How a fact or decision was produced.",
+      "enum": [
+        "rule",
+        "model",
+        "llm",
+        "human"
+      ],
+      "title": "Method",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Static description of one typed decision in a pack's decision map.",
+  "properties": {
+    "node_id": {
+      "title": "Node Id",
+      "type": "string"
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "answers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Answers",
+      "type": "array"
+    },
+    "method": {
+      "$ref": "#/$defs/Method"
+    },
+    "why_this_method": {
+      "title": "Why This Method",
+      "type": "string"
+    },
+    "depends_on_facts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Depends On Facts",
+      "type": "array"
+    },
+    "depends_on_nodes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Depends On Nodes",
+      "type": "array"
+    },
+    "min_confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Min Confidence",
+      "type": "number"
+    },
+    "legal_refs": {
+      "items": {
+        "$ref": "#/$defs/LegalRef"
+      },
+      "title": "Legal Refs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "node_id",
+    "question",
+    "answers",
+    "method",
+    "why_this_method",
+    "min_confidence"
+  ],
+  "title": "DecisionNodeSpec",
+  "type": "object"
+}
