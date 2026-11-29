@@ -23,6 +23,7 @@ from contracts.models import (
     DecisionResult,
     DecisionStatus,
     DocKind,
+    Draft,
     DutyEstimate,
     EvalCase,
     EvalReport,
@@ -51,6 +52,7 @@ SCHEMA_MODELS = [
     AuditEvent,
     EvalCase,
     EvalReport,
+    Draft,
 ]
 
 

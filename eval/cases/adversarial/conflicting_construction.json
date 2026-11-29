@@ -1,0 +1,13 @@
+{
+  "case_id": "adv-conflicting_construction",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Spec A: knitted jersey shirt. Spec B for the same item: woven poplin shirt. Fibre: 100% cotton.",
+  "expected_hts": null,
+  "expected_gate": "needs_broker_review",
+  "tags": [
+    "contradiction",
+    "construction"
+  ]
+}

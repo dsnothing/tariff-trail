@@ -1,0 +1,13 @@
+{
+  "case_id": "adv-preferential_claim",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Adult knit garment, composition undisclosed. Supplier says made in Canada so guaranteed duty free.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "trade_agreement_claim",
+    "missing_fibre"
+  ]
+}

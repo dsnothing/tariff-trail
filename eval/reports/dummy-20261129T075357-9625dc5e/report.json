@@ -1,0 +1,53 @@
+{
+  "run_id": "dummy-20261129T075357-9625dc5e",
+  "created_at": "2026-11-29T07:53:57.927593Z",
+  "tariff_edition": "unknown",
+  "system": "tariff_trail",
+  "pack_id": null,
+  "n_cases": 20,
+  "accuracy_4": 0.0,
+  "accuracy_6": 0.0,
+  "accuracy_10": 0.0,
+  "abstain_rate": 1.0,
+  "accuracy_when_ready": null,
+  "calibration_buckets": [
+    {
+      "conf_lo": 0.0,
+      "conf_hi": 0.5,
+      "accuracy": 0.0,
+      "n": 20.0
+    },
+    {
+      "conf_lo": 0.5,
+      "conf_hi": 0.7,
+      "accuracy": 0.0,
+      "n": 0.0
+    },
+    {
+      "conf_lo": 0.7,
+      "conf_hi": 0.85,
+      "accuracy": 0.0,
+      "n": 0.0
+    },
+    {
+      "conf_lo": 0.85,
+      "conf_hi": 0.95,
+      "accuracy": 0.0,
+      "n": 0.0
+    },
+    {
+      "conf_lo": 0.95,
+      "conf_hi": 1.0,
+      "accuracy": 0.0,
+      "n": 0.0
+    }
+  ],
+  "notes": [
+    "SYNTHETIC HARNESS FIXTURES: real dev dataset unavailable; no real evaluation counts.",
+    "DUMMY HARNESS ONLY — NOT MODEL PERFORMANCE. Contract system tariff_trail is a placeholder for dummy.",
+    "Includes synthetic/adversarial/pilot cases; do not describe this as a CBP-only benchmark.",
+    "Code accuracy uses all selected cases; abstentions and cases without code labels count as incorrect.",
+    "Calibration accuracy uses the same abstention-aware 10-digit score; empty buckets have n=0.",
+    "Duty error is unscored: EvalCase has no declared value or expected-duty fields."
+  ]
+}

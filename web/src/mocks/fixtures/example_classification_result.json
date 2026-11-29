@@ -1,0 +1,142 @@
+{
+  "contract_version": "1.0.0",
+  "case_id": "case_example_1",
+  "pack_id": "apparel_knit_61",
+  "hts_code": "6109.10.0012",
+  "hts_description": "T-shirts, knitted, of cotton, men's, other T-shirts",
+  "tariff_edition": "HTSUS export 2026-11-29 (hts.usitc.gov)",
+  "decisions": [
+    {
+      "node_id": "scope",
+      "answer": "apparel_knit_61",
+      "confidence": 0.97,
+      "method": "rule",
+      "status": "decided",
+      "reasons": [
+        "Garment made of knit fabric (jersey)."
+      ],
+      "facts_used": [
+        "fabric_construction",
+        "garment_category"
+      ],
+      "legal_refs": [],
+      "similar_rulings": [],
+      "alternatives": {}
+    },
+    {
+      "node_id": "garment_heading",
+      "answer": "6109",
+      "confidence": 0.93,
+      "method": "rule",
+      "status": "decided",
+      "reasons": [
+        "Crew neck, short hemmed sleeves, no collar or front opening: a T-shirt."
+      ],
+      "facts_used": [
+        "garment_category",
+        "features"
+      ],
+      "legal_refs": [],
+      "similar_rulings": [
+        {
+          "ruling_no": "N356079",
+          "date": "2025-12-15",
+          "hts_codes": [
+            "6106.10.0010",
+            "6110.20.2079"
+          ],
+          "url": "https://rulings.cbp.gov/ruling/N356079",
+          "similarity": 0.61
+        }
+      ],
+      "alternatives": {}
+    },
+    {
+      "node_id": "wearer",
+      "answer": "men_or_boys",
+      "confidence": 0.95,
+      "method": "rule",
+      "status": "decided",
+      "reasons": [
+        "Supplier states men's."
+      ],
+      "facts_used": [
+        "intended_wearer"
+      ],
+      "legal_refs": [
+        {
+          "source": "HTSUS Chapter 61, Note on men's/women's garments",
+          "edition": "HTSUS export 2026-11-29 (hts.usitc.gov)",
+          "excerpt": "Garments which cannot be identified as either men's or boys' garments or as women's or girls' garments are to be classified in the headings covering women's or girls' garments.",
+          "url": "https://hts.usitc.gov/"
+        }
+      ],
+      "similar_rulings": [],
+      "alternatives": {}
+    },
+    {
+      "node_id": "fibre",
+      "answer": "cotton",
+      "confidence": 0.99,
+      "method": "rule",
+      "status": "decided",
+      "reasons": [
+        "Cotton is 100% of the fibre weight."
+      ],
+      "facts_used": [
+        "fibre_composition"
+      ],
+      "legal_refs": [
+        {
+          "source": "Section XI, Subheading Note 2(A)",
+          "edition": "HTSUS export 2026-11-29 (hts.usitc.gov)",
+          "excerpt": "Products ... consisting of two or more textile materials are to be classified as if consisting wholly of that one textile material which is selected under Note 2 to this section ...",
+          "url": "https://hts.usitc.gov/"
+        }
+      ],
+      "similar_rulings": [],
+      "alternatives": {}
+    },
+    {
+      "node_id": "statistical_line",
+      "answer": "6109.10.0012",
+      "confidence": 0.9,
+      "method": "rule",
+      "status": "decided",
+      "reasons": [
+        "Not all-white and not thermal, so 'Other T-shirts', men's."
+      ],
+      "facts_used": [
+        "features",
+        "intended_wearer"
+      ],
+      "legal_refs": [],
+      "similar_rulings": [],
+      "alternatives": {}
+    }
+  ],
+  "duty": {
+    "hts_code": "6109.10.0012",
+    "general_rate_text": "16.5%",
+    "ad_valorem_pct": 16.5,
+    "specific_rate_text": null,
+    "declared_value": 4.1,
+    "currency": "USD",
+    "estimated_amount": 0.6765,
+    "extra_duties": [],
+    "trade_agreement_claimed": false,
+    "notes": [
+      "Rate inherited from parent line 6109.10.00.",
+      "Trade-agreement rates are never claimed automatically."
+    ],
+    "tariff_edition": "HTSUS export 2026-11-29 (hts.usitc.gov)"
+  },
+  "overall_confidence": 0.9,
+  "gate": "ready_for_approval",
+  "gate_reasons": [
+    "All decisions above their confidence thresholds.",
+    "Duty at stake per unit is low."
+  ],
+  "missing_facts": [],
+  "created_at": "2026-11-29T07:00:00Z"
+}

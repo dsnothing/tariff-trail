@@ -1,0 +1,13 @@
+{
+  "case_id": "adv-footwear_missing",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "footwear_64",
+  "input_text": "Walking shoes. Upper material and outer sole material not disclosed.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "footwear",
+    "missing_material"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "downloaded": 1792,
+  "parsed": 1605,
+  "dropped": {
+    "insufficient_facts": 118,
+    "invalid_raw_json": 1,
+    "no_facts_boundary": 13,
+    "not_classification": 2,
+    "residual_leakage": 53
+  },
+  "multi_item": 778
+}

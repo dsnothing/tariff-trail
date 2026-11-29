@@ -1,0 +1,12 @@
+{
+  "case_id": "adv-handbag",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Leather handbag with handles and a zip opening; carried in the hand, not worn as clothing.",
+  "expected_hts": null,
+  "expected_gate": "out_of_scope",
+  "tags": [
+    "out_of_scope"
+  ]
+}

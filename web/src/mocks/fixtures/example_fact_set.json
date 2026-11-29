@@ -1,0 +1,143 @@
+{
+  "case_id": "case_example_1",
+  "facts": {
+    "fabric_construction": {
+      "name": "fabric_construction",
+      "value": "knit",
+      "unit": null,
+      "confidence": 0.97,
+      "method": "llm",
+      "sources": [
+        {
+          "doc_id": "doc_1",
+          "start": 46,
+          "end": 59,
+          "quote": "single jersey"
+        }
+      ],
+      "note": "'Jersey' is a knitted fabric."
+    },
+    "fibre_composition": {
+      "name": "fibre_composition",
+      "value": {
+        "cotton": 100.0
+      },
+      "unit": "percent",
+      "confidence": 0.99,
+      "method": "llm",
+      "sources": [
+        {
+          "doc_id": "doc_1",
+          "start": 34,
+          "end": 45,
+          "quote": "100% cotton"
+        }
+      ],
+      "note": null
+    },
+    "garment_category": {
+      "name": "garment_category",
+      "value": "crew neck tee",
+      "unit": null,
+      "confidence": 0.98,
+      "method": "llm",
+      "sources": [
+        {
+          "doc_id": "doc_1",
+          "start": 13,
+          "end": 32,
+          "quote": "Men's crew neck tee"
+        }
+      ],
+      "note": null
+    },
+    "intended_wearer": {
+      "name": "intended_wearer",
+      "value": "men",
+      "unit": null,
+      "confidence": 0.95,
+      "method": "llm",
+      "sources": [
+        {
+          "doc_id": "doc_1",
+          "start": 13,
+          "end": 18,
+          "quote": "Men's"
+        }
+      ],
+      "note": null
+    },
+    "features": {
+      "name": "features",
+      "value": [
+        "crew_neck",
+        "short_hemmed_sleeves",
+        "hemmed_bottom",
+        "no_pockets"
+      ],
+      "unit": null,
+      "confidence": 0.95,
+      "method": "llm",
+      "sources": [
+        {
+          "doc_id": "doc_1",
+          "start": 70,
+          "end": 117,
+          "quote": "Short hemmed sleeves, hemmed bottom, no pockets"
+        }
+      ],
+      "note": null
+    },
+    "fabric_weight_gsm": {
+      "name": "fabric_weight_gsm",
+      "value": 180,
+      "unit": "g/m2",
+      "confidence": 0.99,
+      "method": "llm",
+      "sources": [
+        {
+          "doc_id": "doc_1",
+          "start": 61,
+          "end": 68,
+          "quote": "180 gsm"
+        }
+      ],
+      "note": null
+    },
+    "country_of_origin": {
+      "name": "country_of_origin",
+      "value": "Vietnam",
+      "unit": null,
+      "confidence": 0.99,
+      "method": "llm",
+      "sources": [
+        {
+          "doc_id": "doc_1",
+          "start": 154,
+          "end": 169,
+          "quote": "Made in Vietnam"
+        }
+      ],
+      "note": null
+    },
+    "declared_value_usd": {
+      "name": "declared_value_usd",
+      "value": 4.1,
+      "unit": "USD",
+      "confidence": 0.95,
+      "method": "llm",
+      "sources": [
+        {
+          "doc_id": "doc_1",
+          "start": 181,
+          "end": 199,
+          "quote": "USD 4.10 per piece"
+        }
+      ],
+      "note": null
+    }
+  },
+  "conflicts": [],
+  "missing": [],
+  "suspicious_instructions": []
+}

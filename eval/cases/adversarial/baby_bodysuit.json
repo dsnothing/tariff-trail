@@ -1,0 +1,14 @@
+{
+  "case_id": "adv-baby_bodysuit",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Babies' knit bodysuit with crotch snaps. Size range and fibre composition unknown.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "infant",
+    "missing_size",
+    "missing_fibre"
+  ]
+}

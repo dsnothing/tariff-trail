@@ -1,0 +1,112 @@
+/* Tariff Trail — Customs Ledger & Evidence Desk Design System */
+
+:root {
+  color-scheme: light;
+
+  /* Surface hierarchy: archival paper & crisp folio */
+  --bg-canvas: #f8f7f4;
+  --bg-surface: #ffffff;
+  --bg-well: #efece6;
+  --bg-subtle: #f3f1ec;
+  --bg-elevated: #ffffff;
+
+  /* Ink & borders */
+  --ink-primary: #171a1f;
+  --ink-secondary: #4a515c;
+  --ink-muted: #5e6673;
+  --border-hairline: #d8d3c8;
+  --border-strong: #b8b1a3;
+
+  /* Brand & semantic tokens (WCAG AA+ contrast on light surfaces) */
+  --brand: #1b3b5a;
+  --brand-hover: #142c44;
+  --brand-soft: #e8eff6;
+  --brand-ink: #ffffff;
+
+  --seal-bg: #e7f4ee;
+  --seal-border: #8ec7ad;
+  --seal-ink: #11533a;
+
+  --warn-bg: #fdf3e3;
+  --warn-border: #e0b36a;
+  --warn-ink: #7d3e04;
+
+  --info-bg: #eaf1f8;
+  --info-border: #9cb9d8;
+  --info-ink: #194571;
+
+  --danger-bg: #fcebeb;
+  --danger-border: #e09a9e;
+  --danger-ink: #921b22;
+
+  /* Highlight tokens for SourceSpan provenance */
+  --span-bg: #fff3c4;
+  --span-border: #d4a106;
+  --span-active-bg: #ffe07d;
+  --span-active-ring: #9a6b00;
+  --span-suspicious-bg: #fce5e7;
+  --span-suspicious-border: #c4363e;
+
+  /* Typography */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Motion (emil-design-eng curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 140ms;
+  --dur-ui: 180ms;
+
+  /* Radii & elevation */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-focus: 0 0 0 3px rgba(27, 59, 90, 0.28);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #12151a;
+  --bg-surface: #1a1f27;
+  --bg-well: #151921;
+  --bg-subtle: #202631;
+  --bg-elevated: #232a36;
+
+  --ink-primary: #f2f0eb;
+  --ink-secondary: #c0c6d1;
+  --ink-muted: #9aa3b2;
+  --border-hairline: #2d3543;
+  --border-strong: #434e61;
+
+  --brand: #6ea8e5;
+  --brand-hover: #8bc0f4;
+  --brand-soft: #1b2d42;
+  --brand-ink: #0f1620;
+
+  --seal-bg: #122c22;
+  --seal-border: #2c6e52;
+  --seal-ink: #72e0b0;
+
+  --warn-bg: #322410;
+  --warn-border: #7c5620;
+  --warn-ink: #f7c77a;
+
+  --info-bg: #16283c;
+  --info-border: #2e5680;
+  --info-ink: #92c2f5;
+
+  --danger-bg: #36171a;
+  --danger-border: #873238;
+  --danger-ink: #f7979c;
+
+  --span-bg: rgba(234, 179, 8, 0.2);
+  --span-border: #ca9a1c;
+  --span-active-bg: rgba(250, 204, 21, 0.36);
+  --span-active-ring: #facc15;
+  --span-suspicious-bg: rgba(239, 68, 68, 0.22);
+  --span-suspicious-border: #f87171;
+
+  --shadow-focus: 0 0 0 3px rgba(110, 168, 229, 0.38);
+}

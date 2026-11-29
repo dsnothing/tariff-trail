@@ -1,0 +1,12 @@
+{
+  "case_id": "adv-fibre_conflict",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Adult knit shirt. Headline: 100% cotton. Sewn care label: 60% polyester 40% cotton.",
+  "expected_hts": null,
+  "expected_gate": "needs_broker_review",
+  "tags": [
+    "contradiction"
+  ]
+}

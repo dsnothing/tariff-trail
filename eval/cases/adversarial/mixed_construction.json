@@ -1,0 +1,13 @@
+{
+  "case_id": "adv-mixed_construction",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Adult shirt with knit front and woven back. Relative weights and fibre composition not supplied.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "mixed_construction",
+    "missing_fibre"
+  ]
+}

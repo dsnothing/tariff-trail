@@ -1,0 +1,14 @@
+# API checkpoint — pending independent Claude review
+- Role L3; skills: full karpathy-guidelines and systematic-debugging; no unresolved capability gaps.
+- Sources: PLAN.md, briefs/codex-06-engine-api.md (whole locked seam), contracts/models.py, web/src/api/client.ts; shared workforce/context/user instructions read.
+- Added api/main.py, api/store.py, api/__init__.py, api/.gitignore, tests/api/test_api.py, tests/api/.gitignore; no shared edits, staging, commits, or branch changes.
+- All PLAN routes, demo-role denials/audit, persistent docs/facts/drafts, official-code broker approval, version/revert, chained audit and filtered evaluation reports implemented.
+- Factory: api.main:create_app(db_path=...); entry: api.main:app; TT_DB_PATH defaults to api/tariff_trail.sqlite3.
+- Inject app.state.extract_documents(docs, *, case_id) and app.state.classify_facts(docs, facts, *, case_id); default wrappers import locked engine functions lazily. Optional test validator: app.state.official_code(code, edition).
+- Classification overlays HUMAN corrections, removes only resolved conflicts, and checks revision before publication; corrections clear result/drafts. State and audit writes share BEGIN IMMEDIATE transactions.
+- CORS defaults: http://localhost:5173 and http://127.0.0.1:5173; TT_CORS_ORIGINS accepts comma-separated origins. No sends, filings, payments or network calls in API unit tests.
+- Verified: `.venv/Scripts/python -m pytest tests/api tests/test_contracts.py -q --basetemp=tests/api/.tmp-final` — 60 passed, 1 optional httpx2 deprecation warning. Default Windows pytest temp directory is inaccessible; use a unique explicit basetemp.
+- Parent installed missing httpx; no dependency-file changes here. Parent still owns real-engine integration, clean-clone README verification, UI build, and Claude review after 2026-11-29 09:10 UTC; this is not final acceptance.
+- SHA256 api/main.py: CB9B4536FEB6B9993C4A7CD2AC6D2E87E4CA3FC8C630DA722540DDB938104388; api/store.py: DABCA666114F9F451DE1695E0714270DB41ADB160DB55BB933BD12CF67E871C6.
+- SHA256 api/__init__.py: DDF15E3763486E862F521B027D336FEC3DC88D764B5853A0748AEF69E5C14DE8; tests/api/test_api.py: CC67E55D94F030161EACE0805460868255A366B174DE62E25B272B9771DF030F.
+- Limits: demo headers are not production identity; audit hashes detect alteration but do not provide an external signed trust anchor; approval/revert requires the current local official table edition.

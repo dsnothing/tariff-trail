@@ -1,0 +1,12 @@
+{
+  "case_id": "adv-percent_incomplete",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Adult knit shirt, 40% cotton; remaining 60% not disclosed.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "incomplete_composition"
+  ]
+}

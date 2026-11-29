@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "Actor": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/Role"
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ],
+      "title": "Actor",
+      "type": "object"
+    },
+    "Role": {
+      "enum": [
+        "system",
+        "analyst",
+        "broker",
+        "admin"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Text the system wrote for a human to review and send. Never sent automatically.",
+  "properties": {
+    "draft_id": {
+      "title": "Draft Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "supplier_email",
+        "ruling_request",
+        "entry_line"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "to": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "To"
+    },
+    "subject": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subject"
+    },
+    "body": {
+      "title": "Body",
+      "type": "string"
+    },
+    "created_by": {
+      "$ref": "#/$defs/Actor"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "sent": {
+      "const": false,
+      "default": false,
+      "title": "Sent",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "draft_id",
+    "kind",
+    "case_id",
+    "body",
+    "created_by",
+    "created_at"
+  ],
+  "title": "Draft",
+  "type": "object"
+}

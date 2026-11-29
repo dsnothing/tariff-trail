@@ -1,0 +1,12 @@
+{
+  "case_id": "adv-invoice_only",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Invoice: SKU X-47, quantity 200, total USD 4000. No product description.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "invoice_only"
+  ]
+}

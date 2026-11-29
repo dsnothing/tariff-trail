@@ -1,0 +1,27 @@
+{
+  "cases": 560,
+  "dropped": {
+    "code_not_current": 232,
+    "duplicate_input": 1,
+    "multi_item": 778,
+    "not_ten_digits": 34
+  },
+  "counts": {
+    "apparel_knit_61": {
+      "dev": 422,
+      "test": 1
+    },
+    "apparel_woven_62": {
+      "dev": 134,
+      "test": 3
+    },
+    "footwear_64": {
+      "dev": 0,
+      "test": 0
+    }
+  },
+  "date_range": [
+    "1989-11-22",
+    "2025-12-18"
+  ]
+}

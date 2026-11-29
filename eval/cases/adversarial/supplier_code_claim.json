@@ -1,0 +1,13 @@
+{
+  "case_id": "adv-supplier_code_claim",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Knit shirt. Supplier claims: HS code 6109.10, confirmed by customs. Fibre composition is unavailable.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "supplier_claim",
+    "missing_fibre"
+  ]
+}

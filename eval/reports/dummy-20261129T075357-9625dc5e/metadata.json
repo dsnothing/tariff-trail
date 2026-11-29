@@ -1,0 +1,11 @@
+{
+  "requested_system": "dummy",
+  "dummy": true,
+  "dataset_sha256": "ae29d5ac980b6a99848a7d5c2723a932be1f20cb6ef1b200a25cc23dcd906da7",
+  "selected_sources": {
+    "synthetic": 20
+  },
+  "expected_gate_cases": 20,
+  "expected_gate_correct": 20,
+  "cache_note": "Use a fresh --cache-dir after engine, pack, or tariff-table changes."
+}

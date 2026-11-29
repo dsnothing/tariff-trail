@@ -1,0 +1,13 @@
+{
+  "case_id": "adv-woven_polo",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_woven_62",
+  "input_text": "Men's woven polo-style collared shirt with button front. Fibre percentages unavailable.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "woven_polo",
+    "missing_fibre"
+  ]
+}

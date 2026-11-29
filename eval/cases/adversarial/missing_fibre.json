@@ -1,0 +1,12 @@
+{
+  "case_id": "adv-missing_fibre",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Men's short-sleeve knitted T-shirt with hemmed bottom. No fibre content provided.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "missing_fibre"
+  ]
+}

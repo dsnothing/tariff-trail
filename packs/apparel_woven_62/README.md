@@ -1,0 +1,14 @@
+﻿# Woven Chapter 62 implementation handoff
+- Status: partial; only this pack and its two test artifacts were edited.
+- Role: rules engineer. Skills: karpathy-guidelines and systematic-debugging; local legal sources and specialist gaps inspected.
+- PACK implements the locked protocol with deterministic scope, wearer, heading, fibre, subheading and statistical-line decisions.
+- Legal excerpts come from verified local ch62.txt and section_xi.txt; table descriptions preserve unnumbered lineage headers.
+- Missing notes produce explicit TODO/BLOCKER citations, low confidence and no final code.
+- Missing/unsupported branch evidence holds; conflicting consumed facts produce CONFLICT; knit is out of scope; nonwoven needs broker review; coating is checked at the relevant garment heading.
+- Verified selected 10-digit paths: 6203 cotton trousers, 6204 cotton trousers/dresses, 6205 cotton dress shirts, 6206 man-made blouses, 6212 brassieres.
+- Verified selected 6-digit paths: 6201/02, 6207/08/09, 6211, 6213/14/15/16/17; this is not exhaustive heading coverage.
+- 6210 and specialist subbranches remain on hold; suits/ensembles need broker review. Relevant coating evidence must be explicit, except measured babies under Notes 5/6; accessories have no blanket coating gate.
+- Checks: .venv/Scripts/python.exe -m pytest tests/test_contracts.py tests/packs/test_apparel_woven_62.py -q --basetemp eval/.pytest-woven-followup: 95 passed (41.53s).
+- The original twenty hard DEV cases are preserved; six description-selected priority annotations add three distinct records (see DEV-SAMPLE.md).
+- DEV replay: original 0/20 exact, priority 0/6 exact; all abstain. dev_replay.json records every node/hold. No real blouse sample exists in the description pool.
+- No contract changes, networking, LLM calls, held-out reads, shared-file edits, staging or commits. Parent integrates.

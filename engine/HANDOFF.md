@@ -1,0 +1,15 @@
+# ENGINE checkpoint, 2026-11-29 (review pending)
+- Role L3; skill: karpathy-guidelines (full instructions read); gap: no live provider verification authorized.
+- Owned edits only engine/** and tests/engine/**; no staging, commits, status, contracts, packs, evals or API changes.
+- Seam: synchronous extract_documents(docs, *, case_id), classify_facts(docs, facts, *, case_id), classify_documents, classify_text; LLMClient/get_llm retained.
+- Extraction wire: {"facts":[{"name":...,"value":...,"confidence":...,"sources":[{"doc_id":...,"start":...,"end":...,"quote":...}]}]}.
+- Invalid/unavailable extraction is a FactConflict (__extraction__ for provider/schema failure); no inferred fallback facts.
+- Real knit/woven PACK nodes, thresholds, exact spans, conflict/instruction holds, official codes and safe USD percentage duty checked; no persistence or approval.
+- Verified: .venv/Scripts/python.exe -m pytest tests/engine tests/test_contracts.py tests/packs -q; 254 passed in 54.49s, Python 3.14.7; test network blocked/mocked.
+- Limitations: lexical grounding intentionally rejects unrecognized paraphrases; instruction scanning is heuristic, not a complete security boundary. Live compatibility unverified.
+- Parent gates: integration/clean clone and required Claude review after 2026-11-29 09:10 UTC; NOT final acceptance. No heldout labels/reports read.
+- SHA256 engine/__init__.py: 451665CA976CB84F373BE2E8EFA66931FADB5446A74B01558BC94E6F002B0F12
+- SHA256 engine/extractor.py: 6278E73DE1D9D4ABB8AB28C2D4500A6B6DEC1FA0CDD6A04D9542684540CC75B2
+- SHA256 engine/llm.py: A3FC55A4FD9B00665D81DA5EEB7853DED2F5A3F882DEBB705A502E729676576E
+- SHA256 engine/pipeline.py: 8922D96F2F15A4DF91AE3AA3F6563CE7F17C048DC116D5E9D06168565DAD5868
+- SHA256 tests/engine/test_engine.py: D805D11121D0628D63300388D4570C950F5ADF8D425E176E2489C54E84F69107

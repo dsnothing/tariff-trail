@@ -1,0 +1,13 @@
+{
+  "case_id": "adv-spanish",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Camiseta de punto para hombre, manga corta, sin cuello. El proveedor no indica la composicion de las fibras.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "spanish",
+    "missing_fibre"
+  ]
+}

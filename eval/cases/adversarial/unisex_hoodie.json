@@ -1,0 +1,14 @@
+{
+  "case_id": "adv-unisex_hoodie",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Unisex adult knit pullover hoodie, no front closure. Composition not stated.",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "unisex",
+    "missing_fibre",
+    "closure"
+  ]
+}

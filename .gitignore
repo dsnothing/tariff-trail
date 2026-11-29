@@ -6,5 +6,17 @@ node_modules/
 web/dist/
 .env
 *.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+tests/.tmp*/
 eval/reports/*/cache/
 data/raw/cross/_fetch_log.tsv
+# Raw downloads retain transient signed document URLs; keep local originals.
+data/raw/cross/
+data/fetch-resume*.log
+eval/.pytest*/
+eval/cache/
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo

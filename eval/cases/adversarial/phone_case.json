@@ -1,0 +1,12 @@
+{
+  "case_id": "adv-phone_case",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Rigid polycarbonate protective case for a mobile phone, no textile material.",
+  "expected_hts": null,
+  "expected_gate": "out_of_scope",
+  "tags": [
+    "out_of_scope"
+  ]
+}

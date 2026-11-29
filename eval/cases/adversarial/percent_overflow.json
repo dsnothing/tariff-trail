@@ -1,0 +1,12 @@
+{
+  "case_id": "adv-percent_overflow",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "Adult knit shirt. Fibre label: 90% cotton and 60% polyester by total weight.",
+  "expected_hts": null,
+  "expected_gate": "needs_broker_review",
+  "tags": [
+    "invalid_composition"
+  ]
+}

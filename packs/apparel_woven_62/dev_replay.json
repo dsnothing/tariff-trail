@@ -1,0 +1,1550 @@
+{
+  "cases_62.jsonl": {
+    "cases": 20,
+    "exact_matches": 0,
+    "abstentions": 20,
+    "results": [
+      {
+        "case_id": "cbp_088431",
+        "expected_hts": "6216.00.4600",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: scope"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fabric_construction"
+            ]
+          },
+          "wearer": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "garment_heading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "fibre": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_953181",
+        "expected_hts": "6216.00.4600",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: fibre"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.85,
+            "reasons": [
+              "No left/right closure; supplier states women's."
+            ]
+          },
+          "garment_heading": {
+            "status": "decided",
+            "answer": "6216",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports 6216."
+            ]
+          },
+          "fibre": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fibre_composition"
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_954733",
+        "expected_hts": "6216.00.0800",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: statistical_line"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.8,
+            "reasons": [
+              "Cannot be identified as men's or women's (no left/right closure, no stated wearer). The legal note says such garments are classified as women's or girls'."
+            ]
+          },
+          "garment_heading": {
+            "status": "decided",
+            "answer": "6216",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports 6216."
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "man_made",
+            "confidence": 0.95,
+            "reasons": [
+              "man-made is the largest share by weight (65%)."
+            ]
+          },
+          "subheading": {
+            "status": "decided",
+            "answer": "6216.00",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports 6216.00."
+            ]
+          },
+          "statistical_line": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: table_branch: Impregnated, coated or covered with plastics or rubber:"
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_956188",
+        "expected_hts": "6216.00.5820",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: scope"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fabric_construction"
+            ]
+          },
+          "wearer": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "garment_heading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "fibre": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_956463",
+        "expected_hts": "6216.00.4600",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: scope"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fabric_construction"
+            ]
+          },
+          "wearer": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "garment_heading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "fibre": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_963118",
+        "expected_hts": "6207.91.3010",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.8,
+            "reasons": [
+              "Cannot be identified as men's or women's (no left/right closure, no stated wearer). The legal note says such garments are classified as women's or girls'."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: coated_or_laminated"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "cotton",
+            "confidence": 0.95,
+            "reasons": [
+              "cotton is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_963771",
+        "expected_hts": "6204.42.3050",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.8,
+            "reasons": [
+              "Cannot be identified as men's or women's (no left/right closure, no stated wearer). The legal note says such garments are classified as women's or girls'."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: garment_category"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "cotton",
+            "confidence": 0.95,
+            "reasons": [
+              "cotton is the largest share by weight (55%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_963906",
+        "expected_hts": "6207.91.3010",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "men_or_boys",
+            "confidence": 0.85,
+            "reasons": [
+              "No left/right closure; supplier states men's."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: coated_or_laminated"
+            ]
+          },
+          "fibre": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fibre_composition"
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_964575",
+        "expected_hts": "6208.22.0000",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: scope"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fabric_construction"
+            ]
+          },
+          "wearer": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "garment_heading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "fibre": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_965135",
+        "expected_hts": "6217.10.9530",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Broker review or legal verification required: scope"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.4,
+            "reasons": [
+              "Nonwoven or coated/laminated fabric: broker must check 6210 and other chapters."
+            ]
+          },
+          "wearer": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "garment_heading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "fibre": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_965633",
+        "expected_hts": "6207.91.3010",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "men_or_boys",
+            "confidence": 0.85,
+            "reasons": [
+              "No left/right closure; supplier states men's."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: garment_category"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "cotton",
+            "confidence": 0.95,
+            "reasons": [
+              "cotton is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_H006418",
+        "expected_hts": "6206.10.0040",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.85,
+            "reasons": [
+              "No left/right closure; supplier states women's."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: garment_category"
+            ]
+          },
+          "fibre": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fibre_composition"
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_H036076",
+        "expected_hts": "6205.20.2016",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "men_or_boys",
+            "confidence": 0.95,
+            "reasons": [
+              "Front closes left over right."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: pockets_below_waist"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "cotton",
+            "confidence": 0.95,
+            "reasons": [
+              "cotton is the largest share by weight (60%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_H155526",
+        "expected_hts": "6205.20.2016",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.8,
+            "reasons": [
+              "Cannot be identified as men's or women's (no left/right closure, no stated wearer). The legal note says such garments are classified as women's or girls'."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: pockets_below_waist"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "cotton",
+            "confidence": 0.95,
+            "reasons": [
+              "cotton is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_J89686",
+        "expected_hts": "6207.91.1000",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "men_or_boys",
+            "confidence": 0.85,
+            "reasons": [
+              "No left/right closure; supplier states men's."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: coated_or_laminated"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "cotton",
+            "confidence": 0.95,
+            "reasons": [
+              "cotton is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_K80160",
+        "expected_hts": "6208.91.1010",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.95,
+            "reasons": [
+              "Front closes right over left."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: garment_category"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "cotton",
+            "confidence": 0.95,
+            "reasons": [
+              "cotton is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_K84818",
+        "expected_hts": "6216.00.2120",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Broker review or legal verification required: scope"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.4,
+            "reasons": [
+              "Nonwoven or coated/laminated fabric: broker must check 6210 and other chapters."
+            ]
+          },
+          "wearer": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "garment_heading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "fibre": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_K87712",
+        "expected_hts": "6217.10.9530",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: scope"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fabric_construction"
+            ]
+          },
+          "wearer": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "garment_heading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "fibre": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_K88001",
+        "expected_hts": "6217.10.9530",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.8,
+            "reasons": [
+              "Cannot be identified as men's or women's (no left/right closure, no stated wearer). The legal note says such garments are classified as women's or girls'."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: coated_or_laminated"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "man_made",
+            "confidence": 0.95,
+            "reasons": [
+              "man-made is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_K88415",
+        "expected_hts": "6217.10.9530",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.8,
+            "reasons": [
+              "Cannot be identified as men's or women's (no left/right closure, no stated wearer). The legal note says such garments are classified as women's or girls'."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: coated_or_laminated"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "man_made",
+            "confidence": 0.95,
+            "reasons": [
+              "man-made is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "cases_62_priority.jsonl": {
+    "cases": 6,
+    "exact_matches": 0,
+    "abstentions": 6,
+    "results": [
+      {
+        "case_id": "cbp_963118",
+        "expected_hts": "6207.91.3010",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.8,
+            "reasons": [
+              "Cannot be identified as men's or women's (no left/right closure, no stated wearer). The legal note says such garments are classified as women's or girls'."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: coated_or_laminated"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "cotton",
+            "confidence": 0.95,
+            "reasons": [
+              "cotton is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_963906",
+        "expected_hts": "6207.91.3010",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "men_or_boys",
+            "confidence": 0.85,
+            "reasons": [
+              "No left/right closure; supplier states men's."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: coated_or_laminated"
+            ]
+          },
+          "fibre": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fibre_composition"
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_N053403",
+        "expected_hts": "6204.43.4040",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.85,
+            "reasons": [
+              "No left/right closure; supplier states girls's."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: coated_or_laminated"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "man_made",
+            "confidence": 0.95,
+            "reasons": [
+              "man-made is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_H155526",
+        "expected_hts": "6205.20.2016",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.8,
+            "reasons": [
+              "Cannot be identified as men's or women's (no left/right closure, no stated wearer). The legal note says such garments are classified as women's or girls'."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: pockets_below_waist"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "cotton",
+            "confidence": 0.95,
+            "reasons": [
+              "cotton is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_N279035",
+        "expected_hts": "6211.33.9061",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "men_or_boys",
+            "confidence": 0.95,
+            "reasons": [
+              "Front closes left over right."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: pockets_below_waist"
+            ]
+          },
+          "fibre": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: fibre_composition"
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      },
+      {
+        "case_id": "cbp_N302843",
+        "expected_hts": "6211.43.1078",
+        "final_code": null,
+        "exact_match": false,
+        "final_reasons": [
+          "Unresolved decision: garment_heading"
+        ],
+        "nodes": {
+          "scope": {
+            "status": "decided",
+            "answer": "in_scope",
+            "confidence": 0.95,
+            "reasons": [
+              "Official table supports in_scope."
+            ]
+          },
+          "wearer": {
+            "status": "decided",
+            "answer": "women_or_girls",
+            "confidence": 0.85,
+            "reasons": [
+              "No left/right closure; supplier states women's."
+            ]
+          },
+          "garment_heading": {
+            "status": "needs_info",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "Missing or unsupported facts: garment_category"
+            ]
+          },
+          "fibre": {
+            "status": "decided",
+            "answer": "man_made",
+            "confidence": 0.95,
+            "reasons": [
+              "man-made is the largest share by weight (100%)."
+            ]
+          },
+          "subheading": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          },
+          "statistical_line": {
+            "status": "skipped",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "reasons": [
+              "An earlier decision is unresolved."
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

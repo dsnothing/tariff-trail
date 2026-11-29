@@ -1,0 +1,13 @@
+{
+  "case_id": "adv-chinese",
+  "source": "adversarial",
+  "split": "test",
+  "pack_id": "apparel_knit_61",
+  "input_text": "男士针织短袖T恤，无领，下摆已包边。供应商未提供纤维成分百分比。",
+  "expected_hts": null,
+  "expected_gate": "needs_supplier_info",
+  "tags": [
+    "simplified_chinese",
+    "missing_fibre"
+  ]
+}

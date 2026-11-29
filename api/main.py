@@ -1,0 +1,310 @@
+"""Demo-role HTTP API. No filing, sending, or payment integrations exist."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+from typing import Annotated
+from uuid import uuid4
+
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from contracts.models import (Actor, ClassificationResult, DocKind, Draft, EvalReport,
+                              Fact, FactSet, FactValue, Gate, Method, RegisterEntry,
+                              Role, SourceDocument)
+from api.store import Store, encode, now
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Body(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    @field_validator('note', 'sku', 'text', check_fields=False)
+    @classmethod
+    def nonblank(cls, value):
+        if value is not None and not value.strip():
+            raise ValueError('Must not be blank')
+        return value
+
+
+class CreateCase(Body):
+    text: str = Field(min_length=1)
+    filename: str | None = None
+    sku: str | None = None
+
+
+class Override(Body):
+    value: FactValue
+    note: str = Field(min_length=1)
+
+
+class Approve(Body):
+    sku: str = Field(min_length=1)
+    note: str | None = None
+
+
+class Revert(Body):
+    to_version: int = Field(ge=1)
+    note: str = Field(min_length=1)
+
+
+def extract_documents(docs, *, case_id):
+    from engine.extractor import extract_documents as extract
+    return extract(docs, case_id=case_id)
+
+
+def classify_facts(docs, facts, *, case_id):
+    from engine.pipeline import classify_facts as classify
+    return classify(docs, facts, case_id=case_id)
+
+
+def official_code(code, edition):
+    from data.hts_table import load_table
+    table = load_table()
+    return bool(code and re.fullmatch(r'\d{4}\.\d{2}\.\d{4}', code)
+                and table.get(code) and edition == table.edition)
+
+
+def overlay(facts, overrides):
+    for name, raw in overrides.items():
+        facts.facts[name] = Fact.model_validate(raw)
+    resolved = {name for name, raw in overrides.items() if raw['value'] is not None}
+    facts.conflicts = [c for c in facts.conflicts if c.name not in resolved]
+    facts.missing = sorted((set(facts.missing) - resolved) | {name for name, raw in overrides.items() if raw['value'] is None})
+    return facts
+
+
+def load_case(db, case_id):
+    row = db.execute('SELECT * FROM cases WHERE id=?', (case_id,)).fetchone()
+    if row is None:
+        raise HTTPException(404, 'Case not found')
+    return row['revision'], json.loads(row['body'])
+
+
+def save_case(db, case_id, revision, body):
+    db.execute('UPDATE cases SET revision=?, body=? WHERE id=?', (revision, encode(body), case_id))
+
+
+def register_history(db, sku):
+    return [json.loads(r['body']) for r in db.execute('SELECT body FROM register WHERE sku=? ORDER BY version', (sku,))]
+
+
+def append_register(db, sku, source, actor, note, reverting=False):
+    history = register_history(db, sku)
+    for entry in history:
+        if entry['status'] == 'active':
+            entry['status'] = 'reverted' if reverting else 'superseded'
+            db.execute('UPDATE register SET body=? WHERE sku=? AND version=?', (encode(entry), sku, entry['version']))
+    entry = RegisterEntry(sku=sku, version=history[-1]['version'] + 1 if history else 1,
+                          hts_code=source['hts_code'], case_id=source['case_id'],
+                          tariff_edition=source['tariff_edition'], approved_by=actor,
+                          approved_at=now(), supersedes_version=history[-1]['version'] if history else None,
+                          status='active', note=note).model_dump(mode='json')
+    db.execute('INSERT INTO register VALUES (?, ?, ?)', (sku, entry['version'], encode(entry)))
+    return entry
+
+
+def latest_reports(directory):
+    latest = {}
+    for path in Path(directory).glob('*/report.json'):
+        try:
+            report = EvalReport.model_validate_json(path.read_text(encoding='utf-8'))
+            meta = json.loads(path.with_name('metadata.json').read_text(encoding='utf-8'))
+            label = (' '.join(report.notes) + ' ' + report.run_id + ' ' + report.tariff_edition).lower()
+            if (meta.get('dummy') is not False or meta.get('requested_system') != report.system
+                    or meta.get('selected_sources') != {'cbp_ruling': report.n_cases}
+                    or report.n_cases <= 0 or not report.tariff_edition.strip()
+                    or any(word in label for word in ('dummy', 'synthetic', 'harness', 'unknown', 'unverified'))):
+                continue
+        except (OSError, ValueError, TypeError):
+            continue
+        key = (report.system, report.pack_id)
+        if key not in latest or latest[key].created_at < report.created_at:
+            latest[key] = report
+    return list(latest.values())
+
+
+def create_app(db_path=None):
+    app = FastAPI(title='Tariff Trail', description='Demo authentication; broker approval only.')
+    app.add_middleware(CORSMiddleware,
+                       allow_origins=[origin.strip() for origin in os.environ.get(
+                           'TT_CORS_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',') if origin.strip()],
+                       allow_methods=['GET', 'POST'], allow_headers=['Content-Type', 'X-Actor', 'X-Role'])
+    store = Store(db_path or os.environ.get('TT_DB_PATH', str(ROOT / 'api' / 'tariff_trail.sqlite3')))
+    app.state.store = store
+    app.state.extract_documents = extract_documents
+    app.state.classify_facts = classify_facts
+    app.state.official_code = official_code
+    app.state.eval_reports_dir = ROOT / 'eval' / 'reports'
+
+    def permission(*roles):
+        def check(request: Request):
+            name = request.headers.get('X-Actor', '').strip()
+            raw_role = request.headers.get('X-Role', '')
+            valid = name and raw_role in ('analyst', 'broker', 'admin')
+            actor = Actor(name=name or 'anonymous', role=raw_role if valid else Role.SYSTEM)
+            if not valid or raw_role not in roles:
+                with store.transaction() as db:
+                    store.audit(db, actor, 'action_denied', request.path_params.get('case_id'),
+                                path=request.url.path, method=request.method,
+                                reason='Missing/invalid demo headers or role not permitted')
+                raise HTTPException(403, 'Required demo headers missing/invalid, or role not permitted')
+            return actor
+        return check
+
+    Read = Annotated[Actor, Depends(permission('analyst', 'broker', 'admin'))]
+    Write = Annotated[Actor, Depends(permission('analyst', 'broker'))]
+    Broker = Annotated[Actor, Depends(permission('broker'))]
+
+    @app.post('/cases')
+    def create(body: CreateCase, actor: Write):
+        case_id = uuid4().hex
+        doc = SourceDocument(doc_id=uuid4().hex, kind=DocKind.SUPPLIER_SPEC,
+                             filename=body.filename, sha256=hashlib.sha256(body.text.encode()).hexdigest(),
+                             received_at=now(), text=body.text, trusted=False)
+        bundle = dict(documents=[doc.model_dump(mode='json')], facts=FactSet(case_id=case_id).model_dump(mode='json'),
+                      result=None, drafts=[], overrides={}, sku=body.sku)
+        with store.transaction() as db:
+            db.execute('INSERT INTO cases VALUES (?, 0, ?)', (case_id, encode(bundle)))
+            store.audit(db, actor, 'case_created', case_id, doc_id=doc.doc_id, sha256=doc.sha256)
+        return {'case_id': case_id}
+
+    @app.get('/cases/{case_id}')
+    def get_case(case_id: str, actor: Read):
+        with store.transaction() as db:
+            _, body = load_case(db, case_id)
+        return {key: body[key] for key in ('documents', 'facts', 'result', 'drafts')}
+
+    @app.post('/cases/{case_id}/classify')
+    def classify(case_id: str, actor: Write):
+        with store.transaction() as db:
+            revision, body = load_case(db, case_id)
+        docs = [SourceDocument.model_validate(d) for d in body['documents']]
+        try:
+            facts = FactSet.model_validate(app.state.extract_documents(docs, case_id=case_id))
+            if facts.case_id != case_id:
+                raise ValueError('Extractor case mismatch')
+            facts = overlay(facts, body['overrides'])
+            result = ClassificationResult.model_validate(app.state.classify_facts(docs, facts, case_id=case_id))
+            if result.case_id != case_id:
+                raise ValueError('Classifier case mismatch')
+        except Exception:
+            with store.transaction() as db:
+                store.audit(db, actor, 'classification_failed', case_id, reason='Engine unavailable or invalid output')
+            raise HTTPException(503, 'Classification unavailable; no new result was saved') from None
+        with store.transaction() as db:
+            current, body = load_case(db, case_id)
+            if current != revision:
+                stale = True
+                store.audit(db, actor, 'classification_discarded', case_id, reason='Case changed while classifying')
+            else:
+                stale = False
+                body.update(facts=facts.model_dump(mode='json'), result=result.model_dump(mode='json'), drafts=[])
+                save_case(db, case_id, revision + 1, body)
+                store.audit(db, actor, 'classification_completed', case_id, result=body['result'], facts=body['facts'])
+        if stale:
+            raise HTTPException(409, 'Case changed while classifying; classify again')
+        return result
+
+    @app.post('/cases/{case_id}/facts/{name}')
+    def correct(case_id: str, name: str, body: Override, actor: Write):
+        if not re.fullmatch(r'[a-z][a-z0-9_]{0,99}', name):
+            raise HTTPException(422, 'Fact name must be snake_case')
+        with store.transaction() as db:
+            revision, case = load_case(db, case_id)
+            previous = case['facts']['facts'].get(name)
+            fact = Fact(name=name, value=body.value, confidence=1, method=Method.HUMAN,
+                        sources=previous['sources'] if previous else [], note=body.note)
+            case['overrides'][name] = fact.model_dump(mode='json')
+            facts = overlay(FactSet.model_validate(case['facts']), case['overrides'])
+            case.update(facts=facts.model_dump(mode='json'), result=None, drafts=[])
+            save_case(db, case_id, revision + 1, case)
+            store.audit(db, actor, 'fact_override', case_id, name=name, previous=previous,
+                        fact=fact.model_dump(mode='json'))
+        return facts
+
+    @app.post('/cases/{case_id}/approve')
+    def approve(case_id: str, body: Approve, actor: Broker):
+        with store.transaction() as db:
+            _, case = load_case(db, case_id)
+            result = case['result']
+            if not result or result['gate'] != Gate.READY_FOR_APPROVAL:
+                raise HTTPException(409, 'A current ready classification is required')
+            if not app.state.official_code(result['hts_code'], result['tariff_edition']):
+                raise HTTPException(409, 'Code or tariff edition is not in the official table')
+            entry = append_register(db, body.sku, result, actor, body.note)
+            store.audit(db, actor, 'register_approve', case_id, entry=entry)
+        return entry
+
+    def draft(case_id, actor, kind):
+        with store.transaction() as db:
+            revision, case = load_case(db, case_id)
+            if kind == 'supplier_email':
+                facts = FactSet.model_validate(case['facts'])
+                missing = sorted(set(facts.missing + [c.name for c in facts.conflicts]))
+                message = 'Please confirm these product facts: ' + (', '.join(missing) or 'construction, fibre composition, intended wearer and product features') + '.'
+            else:
+                message = 'Broker review required before submitting any ruling request.\nProduct documents:\n' + '\n'.join(d['text'] for d in case['documents'])
+                if case['result']:
+                    message += '\nProposed classification for review: ' + (case['result']['hts_code'] or 'unresolved')
+            item = Draft(draft_id=uuid4().hex, kind=kind, case_id=case_id,
+                         subject='Product information request' if kind == 'supplier_email' else 'Ruling request for broker review',
+                         body='DRAFT — review and send manually.\n' + message, created_by=actor, created_at=now())
+            case['drafts'].append(item.model_dump(mode='json'))
+            save_case(db, case_id, revision, case)
+            store.audit(db, actor, 'draft_' + kind, case_id, draft_id=item.draft_id, sent=False)
+        return item
+
+    @app.post('/cases/{case_id}/drafts/supplier-email')
+    def supplier_draft(case_id: str, actor: Write):
+        return draft(case_id, actor, 'supplier_email')
+
+    @app.post('/cases/{case_id}/drafts/ruling-request')
+    def ruling_draft(case_id: str, actor: Broker):
+        return draft(case_id, actor, 'ruling_request')
+
+    @app.get('/register')
+    def register(actor: Read):
+        with store.transaction() as db:
+            entries = [json.loads(r['body']) for r in db.execute('SELECT body FROM register ORDER BY sku, version')]
+        return [e for e in entries if e['status'] == 'active']
+
+    @app.get('/register/{sku}/history')
+    def history(sku: str, actor: Read):
+        with store.transaction() as db:
+            return register_history(db, sku)
+
+    @app.post('/register/{sku}/revert')
+    def revert(sku: str, body: Revert, actor: Broker):
+        with store.transaction() as db:
+            target = next((e for e in register_history(db, sku) if e['version'] == body.to_version), None)
+            if target is None:
+                raise HTTPException(404, 'Register version not found')
+            if not app.state.official_code(target['hts_code'], target['tariff_edition']):
+                raise HTTPException(409, 'Historical code/edition requires fresh classification')
+            entry = append_register(db, sku, target, actor, body.note, reverting=True)
+            store.audit(db, actor, 'register_revert', entry['case_id'], to_version=body.to_version, entry=entry)
+        return entry
+
+    @app.get('/audit')
+    def audit(actor: Read, case_id: str | None = None):
+        with store.transaction() as db:
+            events = [json.loads(r['body']) for r in db.execute('SELECT body FROM audit ORDER BY seq')]
+        return [e for e in events if case_id is None or e['case_id'] == case_id]
+
+    @app.get('/audit/verify')
+    def verify(actor: Read):
+        with store.transaction() as db:
+            return store.verify(db)
+
+    @app.get('/eval/latest')
+    def evaluation(actor: Read):
+        return latest_reports(app.state.eval_reports_dir)
+
+    return app
+
+
+app = create_app()
