@@ -62,6 +62,7 @@ def identity(result, sku='TEE-REVIEW'):
 
 def test_visible_identity_sku_and_revert(client):
     path, result = ready(client)
+    assert client.get(path, headers=ANALYST).json()['sku'] == 'TEE-REVIEW'
     payload = identity(result)
     assert client.post(path + '/approve', headers=BROKER, json={'sku': 'TEE-REVIEW'}).status_code == 422
     assert client.post(path + '/approve', headers=ANALYST, json=payload).status_code == 403
@@ -85,7 +86,9 @@ def test_visible_identity_sku_and_revert(client):
 
 def test_initial_approval_binds_unbound_case(client):
     path, result = ready(client, None)
+    assert client.get(path, headers=ANALYST).json()['sku'] is None
     assert client.post(path + '/approve', headers=BROKER, json=identity(result)).status_code == 200
+    assert client.get(path, headers=ANALYST).json()['sku'] == 'TEE-REVIEW'
     assert client.post(path + '/approve', headers=BROKER, json=identity(result, 'REDIRECT')).status_code == 409
 
 
@@ -132,6 +135,18 @@ def test_anonymous_flood_and_internal_markers(client):
         client.post(path + '/classify', headers=ANALYST)
     draft = client.post(path + '/drafts/supplier-email', headers=ANALYST).json()
     assert '__extraction__' not in draft['body']
+
+
+def test_supplier_draft_includes_branch_required_fact(client):
+    path, _ = ready(client)
+    # Withdraw a branch-only fact, which is not a universally required extraction fact.
+    client.post(path + '/facts/bottom_tightening', headers=ANALYST,
+                json={'value': None, 'note': 'Supplier must confirm'})
+    result = client.post(path + '/classify', headers=ANALYST).json()
+    assert result['gate'] == 'needs_supplier_info'
+    assert 'bottom_tightening' in result['missing_facts']
+    draft = client.post(path + '/drafts/supplier-email', headers=ANALYST).json()
+    assert 'bottom_tightening' in draft['body']
 
 
 if __name__ == '__main__':

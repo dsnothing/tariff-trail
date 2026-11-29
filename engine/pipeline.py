@@ -51,7 +51,7 @@ def classify_facts(docs: list[SourceDocument], facts: FactSet, *, case_id: str) 
         issues.append('Supplier instructions detected; broker review required.')
     if facts.conflicts:
         requires_review = True
-        issues.extend(c.explanation for c in facts.conflicts if c.name in ('__extraction__', '__documents__'))
+        issues.extend(c.explanation for c in facts.conflicts if c.name in ('__extraction__', '__documents__', '__overrides__'))
         if any(c.name not in ('__extraction__', '__documents__') for c in facts.conflicts):
             issues.append('Unresolved conflicting or rejected facts require broker review.')
     for name, fact in list(facts.facts.items()):

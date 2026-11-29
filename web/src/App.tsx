@@ -200,7 +200,7 @@ export function App() {
           <span>
             <strong>Demo mode (mock fixtures):</strong> No backend server configured (
             <code className="mono">VITE_API_BASE</code> is empty). Using canonical contract fixtures
-            in browser memory.
+            in browser memory. Demo corrections are not validated against the server's fact rules.
           </span>
           <span>Live API calls activate automatically when VITE_API_BASE is set.</span>
         </div>

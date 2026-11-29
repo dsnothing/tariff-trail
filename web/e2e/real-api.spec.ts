@@ -15,7 +15,7 @@ test('built UI uses actual API, rejects stale review, corrects, approves and rev
   const path = `/cases/${visible.case_id}`;
   await expect(page.getByTestId('gate-banner')).toContainText('Ready for broker approval');
   await expect(page.getByTestId('decision-card-subheading')).toContainText('Which six-digit subheading applies?');
-  await page.getByLabel('SKU to save in register').fill('BROWSER-TEE');
+  await expect(page.getByLabel('SKU to save in register')).toHaveValue('BROWSER-TEE');
   const denied = page.waitForResponse(r => r.url().endsWith('/approve'));
   await page.getByTestId('approve-button').click();
   expect((await denied).status()).toBe(403);
@@ -25,7 +25,7 @@ test('built UI uses actual API, rejects stale review, corrects, approves and rev
   await expect(page.getByTestId('gate-banner')).toContainText('Ready for broker approval');
   const newer = await request.post(base + path + '/classify', { headers: analyst });
   expect(newer.ok()).toBeTruthy();
-  await page.getByLabel('SKU to save in register').fill('BROWSER-TEE');
+  await expect(page.getByLabel('SKU to save in register')).toHaveValue('BROWSER-TEE');
   const stale = page.waitForResponse(r => r.url().endsWith('/approve'));
   await page.getByTestId('approve-button').click();
   const staleResponse = await stale;

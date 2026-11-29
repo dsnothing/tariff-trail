@@ -199,7 +199,7 @@ def create_app(db_path=None):
     def get_case(case_id: str, actor: Read):
         with store.transaction() as db:
             _, body = load_case(db, case_id)
-        return {key: body[key] for key in ('documents', 'facts', 'result', 'drafts')}
+        return {key: body[key] for key in ('documents', 'facts', 'result', 'drafts', 'sku')}
 
     @app.post('/cases/{case_id}/classify')
     def classify(case_id: str, actor: Write):
@@ -287,7 +287,8 @@ def create_app(db_path=None):
             revision, case = load_case(db, case_id)
             if kind == 'supplier_email':
                 facts = FactSet.model_validate(case['facts'])
-                missing = sorted(n for n in set(facts.missing + [c.name for c in facts.conflicts]) if not n.startswith('__'))
+                branch_missing = case['result']['missing_facts'] if case['result'] else []
+                missing = sorted(n for n in set(facts.missing + branch_missing + [c.name for c in facts.conflicts]) if not n.startswith('__'))
                 message = 'Please confirm these product facts: ' + (', '.join(missing) or 'construction, fibre composition, intended wearer and product features') + '.'
             else:
                 message = 'Broker review required before submitting any ruling request.\nProduct documents:\n' + '\n'.join(d['text'] for d in case['documents'])

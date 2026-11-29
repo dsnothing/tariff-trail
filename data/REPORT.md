@@ -5,7 +5,7 @@ Gap: CROSS search requires manual access; no search API was called. Shared data-
 
 ## Snapshot and filtering
 
-Tariff edition: HTSUS export 2026-11-29 (hts.usitc.gov). Legal notes: 2026 HTS Revision 23.
+Tariff edition: verified content-addressed snapshot of tracked chapters 61/62/64 (see data/raw/hts/manifest.json); the export's named release is unverified. Legal notes: 2026 HTS Revision 23.
 Raw downloaded files in this snapshot: 1792. Parsed: 1605.
 Multi-item among parsed records: 778.
 Parsed date range: 1988-11-18 through 2026-10-14.

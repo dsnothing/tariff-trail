@@ -82,9 +82,13 @@ export function CaseViewScreen({
     if (!bundle) return;
     setApproveError(null);
     setApprovedEntry(null);
+    if (!skuInput.trim()) {
+      setApproveError('Enter a SKU before approving.');
+      return;
+    }
     setApproveBusy(true);
     try {
-      const entry = await onApprove(bundle.case_id, skuInput.trim() || bundle.case_id, approveNote.trim() || undefined);
+      const entry = await onApprove(bundle.case_id, skuInput.trim(), approveNote.trim() || undefined);
       setApprovedEntry(entry);
       setApproveNote('');
     } catch (err) {
