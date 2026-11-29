@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { apiClient } from '../api/client';
 import {
   DECISION_STATUS_LABELS,
   GATE_COPY,
@@ -359,6 +360,12 @@ export function CaseViewScreen({
               facts={facts}
               activeFactNames={activeFactNames}
               onSelectFact={(name) => setPinnedFacts(name ? [name] : [])}
+              onFetchOriginal={(docId) =>
+                apiClient.fetchOriginal(bundle.case_id, docId, {
+                  actor: role === 'broker' ? 'demo-broker' : 'demo-analyst',
+                  role,
+                })
+              }
             />
 
             {conflicts.length > 0 && (

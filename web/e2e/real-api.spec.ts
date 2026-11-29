@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PDF_FIXTURE = path.join(__dirname, 'fixtures', 'sample-cotton-tee.pdf');
 const text = "Men's T-shirt; knit; 100% cotton.\nbottom tightening: false\nthermal: false\nall white: false\nUSD 100";
 const analyst = { 'X-Actor': 'browser analyst', 'X-Role': 'analyst' };
 const broker = { 'X-Actor': 'browser broker', 'X-Role': 'broker' };
@@ -62,4 +67,40 @@ test('built UI uses actual API, rejects stale review, corrects, approves and rev
   await expect(page.getByTestId('audit-event-register_revert').first()).toBeVisible();
   await page.getByTestId('verify-audit-button').click();
   await expect(page.getByTestId('audit-verify-result')).toContainText('Log verified');
+});
+
+test('real API: upload text-layer PDF shows page provenance and View original', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByTestId('demo-mode-banner')).toHaveCount(0);
+
+  await page.getByTestId('mode-file').click();
+  await page.getByLabel('SKU (optional)').fill('PDF-REAL-204');
+  await page.locator('#case-file').setInputFiles(PDF_FIXTURE);
+
+  const fileCreate = page.waitForResponse(
+    (r) => r.url().endsWith('/cases/file') && r.request().method() === 'POST'
+  );
+  await page.getByRole('button', { name: 'Classify', exact: true }).click();
+  const createRes = await fileCreate;
+  expect(createRes.status()).toBe(200);
+
+  await expect(page.getByTestId('doc-origin-label')).toContainText('PDF with 1 page');
+  await expect(page.getByTestId('segment-page-marker')).toContainText('Page 1');
+  await expect(page.getByTestId('view-original-button')).toBeVisible();
+});
+
+test('real API: blocked loopback URL returns not allowed error', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByTestId('demo-mode-banner')).toHaveCount(0);
+
+  await page.getByTestId('mode-url').click();
+  await page.locator('#case-url').fill('http://127.0.0.1/');
+
+  const urlCreate = page.waitForResponse(
+    (r) => r.url().endsWith('/cases/url') && r.request().method() === 'POST'
+  );
+  await page.getByRole('button', { name: 'Classify', exact: true }).click();
+  const res = await urlCreate;
+  expect(res.status()).toBe(422);
+  await expect(page.getByTestId('new-case-error')).toContainText(/not allowed/i);
 });

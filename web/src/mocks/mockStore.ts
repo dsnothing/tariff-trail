@@ -10,6 +10,9 @@ import {
   type AuditVerifyResponse,
   type CaseBundle,
   type ClassificationResult,
+  type CreateCaseFromFileRequest,
+  type CreateCaseFromUrlRequest,
+  type CreateCaseIngestResponse,
   type CreateCaseRequest,
   type CreateCaseResponse,
   type Draft,
@@ -20,6 +23,64 @@ import {
   type RevertRegisterRequest,
   type SourceDocument,
 } from '../types/api';
+
+const DEMO_INGEST_UNSUPPORTED =
+  'Demo mode cannot read PDFs, photos or web pages. Start the API to use this.';
+const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
+
+function decodeBase64Bytes(base64: string): Uint8Array {
+  const normalized = base64.replace(/\s+/g, '');
+  if (!normalized) return new Uint8Array(0);
+  const binary = atob(normalized);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+function isNonTextBinaryMagic(bytes: Uint8Array): boolean {
+  // PDF: %PDF-
+  if (
+    bytes.length >= 5 &&
+    bytes[0] === 0x25 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x44 &&
+    bytes[3] === 0x46 &&
+    bytes[4] === 0x2d
+  ) {
+    return true;
+  }
+  // PNG: 89 50 4E 47
+  if (
+    bytes.length >= 4 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47
+  ) {
+    return true;
+  }
+  // JPEG: FF D8 FF
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return true;
+  }
+  // WEBP: RIFF....WEBP
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return true;
+  }
+  return false;
+}
 
 function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
@@ -195,6 +256,7 @@ class MockTariffTrailStore {
       received_at: new Date().toISOString(),
       text: cleanText,
       trusted: false,
+      origin: req.filename?.trim() ? 'uploaded_text' : 'pasted_text',
     };
 
     const emptyFacts: FactSet = {
@@ -222,6 +284,83 @@ class MockTariffTrailStore {
     );
 
     return { case_id: caseId };
+  }
+
+  createCaseFromFile(
+    req: CreateCaseFromFileRequest,
+    auth: ApiAuthContext
+  ): CreateCaseIngestResponse {
+    if (auth.role !== 'analyst' && auth.role !== 'broker') {
+      throw new ApiError(403, 'Only an analyst or broker can create a case.');
+    }
+
+    const lowerName = req.filename.trim().toLowerCase();
+    if (/\.(pdf|png|jpe?g|webp)$/i.test(lowerName)) {
+      throw new ApiError(501, DEMO_INGEST_UNSUPPORTED);
+    }
+
+    let bytes: Uint8Array;
+    try {
+      bytes = decodeBase64Bytes(req.content_base64);
+    } catch {
+      throw new ApiError(400, 'File payload is not valid base64.');
+    }
+
+    if (bytes.byteLength === 0) {
+      throw new ApiError(400, 'Uploaded file is empty.');
+    }
+    if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+      throw new ApiError(413, 'Uploaded file exceeds the 8 MB limit.');
+    }
+    if (isNonTextBinaryMagic(bytes)) {
+      throw new ApiError(501, DEMO_INGEST_UNSUPPORTED);
+    }
+
+    let decodedText: string;
+    try {
+      decodedText = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    } catch {
+      throw new ApiError(
+        415,
+        'Unsupported file type. Upload a UTF-8 text file, PDF, PNG, JPEG, or WEBP image.'
+      );
+    }
+
+    if (!decodedText.trim()) {
+      throw new ApiError(422, 'Uploaded text file contains no readable text.');
+    }
+
+    const created = this.createCase(
+      { text: decodedText, filename: req.filename.trim() || 'uploaded.txt', sku: req.sku },
+      auth
+    );
+    const bundle = this.cases.get(created.case_id);
+    if (bundle && bundle.documents[0]) {
+      bundle.documents[0].origin = 'uploaded_text';
+      bundle.documents[0].media_type = 'text/plain';
+      bundle.documents[0].byte_size = bytes.byteLength;
+      bundle.documents[0].has_original = false;
+    }
+
+    return {
+      case_id: created.case_id,
+      origin: 'uploaded_text',
+      limitations: [],
+    };
+  }
+
+  createCaseFromUrl(
+    _req: CreateCaseFromUrlRequest,
+    auth: ApiAuthContext
+  ): CreateCaseIngestResponse {
+    if (auth.role !== 'analyst' && auth.role !== 'broker') {
+      throw new ApiError(403, 'Only an analyst or broker can create a case.');
+    }
+    throw new ApiError(501, DEMO_INGEST_UNSUPPORTED);
+  }
+
+  fetchOriginal(_caseId: string, _docId: string): Blob {
+    throw new ApiError(404, 'Original file is not available in demo mode.');
   }
 
   classifyCase(caseId: string, auth: ApiAuthContext): ClassificationResult {

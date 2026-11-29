@@ -9,6 +9,12 @@ import type {
   Role,
   SourceDocument,
 } from './generated';
+import type {
+  Derivation,
+  SegmentKind,
+  SourceOrigin,
+  TextSegment,
+} from './generated/SourceDocument';
 
 export interface CaseBundle {
   case_id: string;
@@ -23,10 +29,30 @@ export interface CreateCaseRequest {
   text: string;
   filename?: string;
   sku?: string;
+  ingestionMode?: 'text' | 'file' | 'url';
+  content_base64?: string;
+  url?: string;
+}
+
+export interface CreateCaseFromFileRequest {
+  filename: string;
+  content_base64: string;
+  sku?: string;
+}
+
+export interface CreateCaseFromUrlRequest {
+  url: string;
+  sku?: string;
 }
 
 export interface CreateCaseResponse {
   case_id: string;
+}
+
+export interface CreateCaseIngestResponse {
+  case_id: string;
+  origin: SourceOrigin;
+  limitations: string[];
 }
 
 export interface ApproveCaseRequest {
@@ -71,10 +97,14 @@ export type {
   Actor,
   AuditEvent,
   ClassificationResult,
+  Derivation,
   Draft,
   EvalReport,
   FactSet,
   RegisterEntry,
   Role,
+  SegmentKind,
   SourceDocument,
+  SourceOrigin,
+  TextSegment,
 };

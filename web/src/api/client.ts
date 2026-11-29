@@ -7,6 +7,9 @@ import {
   type AuditVerifyResponse,
   type CaseBundle,
   type ClassificationResult,
+  type CreateCaseFromFileRequest,
+  type CreateCaseFromUrlRequest,
+  type CreateCaseIngestResponse,
   type CreateCaseRequest,
   type CreateCaseResponse,
   type Draft,
@@ -20,6 +23,25 @@ import {
 const rawBase = (import.meta.env.VITE_API_BASE as string | undefined)?.trim() ?? '';
 export const API_BASE = rawBase.replace(/\/+$/, '');
 export const IS_DEMO_MODE = API_BASE.length === 0;
+
+async function parseErrorDetail(res: Response, fallback: string): Promise<string> {
+  try {
+    const body = (await res.json()) as { detail?: string | Array<{ msg?: string }> };
+    if (typeof body?.detail === 'string' && body.detail.trim()) {
+      return body.detail;
+    }
+    if (Array.isArray(body?.detail) && body.detail.length > 0) {
+      const joined = body.detail
+        .map((item) => item?.msg)
+        .filter((msg): msg is string => typeof msg === 'string' && msg.trim().length > 0)
+        .join('; ');
+      if (joined) return joined;
+    }
+  } catch {
+    // Keep fallback if response is not JSON
+  }
+  return fallback;
+}
 
 async function requestJson<T>(
   path: string,
@@ -37,13 +59,7 @@ async function requestJson<T>(
   });
 
   if (!res.ok) {
-    let detail = `Request failed with status ${res.status}.`;
-    try {
-      const body = (await res.json()) as { detail?: string };
-      if (body?.detail) detail = body.detail;
-    } catch {
-      // Keep generic error message if response is not JSON
-    }
+    const detail = await parseErrorDetail(res, `Request failed with status ${res.status}.`);
     throw new ApiError(res.status, detail);
   }
 
@@ -51,12 +67,83 @@ async function requestJson<T>(
 }
 
 export const apiClient = {
-  async createCase(req: CreateCaseRequest, auth: ApiAuthContext): Promise<CreateCaseResponse> {
-    if (IS_DEMO_MODE) return mockStore.createCase(req, auth);
+  async createCase(
+    req: CreateCaseRequest,
+    auth: ApiAuthContext
+  ): Promise<CreateCaseResponse | CreateCaseIngestResponse> {
+    if (req.ingestionMode === 'file') {
+      return this.createCaseFromFile(
+        {
+          filename: req.filename ?? 'upload',
+          content_base64: req.content_base64 ?? '',
+          sku: req.sku,
+        },
+        auth
+      );
+    }
+    if (req.ingestionMode === 'url') {
+      return this.createCaseFromUrl(
+        {
+          url: req.url ?? '',
+          sku: req.sku,
+        },
+        auth
+      );
+    }
+    const payload: { text: string; filename?: string; sku?: string } = {
+      text: req.text,
+      ...(req.filename !== undefined ? { filename: req.filename } : {}),
+      ...(req.sku !== undefined ? { sku: req.sku } : {}),
+    };
+    if (IS_DEMO_MODE) return mockStore.createCase(payload, auth);
     return requestJson<CreateCaseResponse>('/cases', auth, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  async createCaseFromFile(
+    req: CreateCaseFromFileRequest,
+    auth: ApiAuthContext
+  ): Promise<CreateCaseIngestResponse> {
+    if (IS_DEMO_MODE) return mockStore.createCaseFromFile(req, auth);
+    return requestJson<CreateCaseIngestResponse>('/cases/file', auth, {
       method: 'POST',
       body: JSON.stringify(req),
     });
+  },
+
+  async createCaseFromUrl(
+    req: CreateCaseFromUrlRequest,
+    auth: ApiAuthContext
+  ): Promise<CreateCaseIngestResponse> {
+    if (IS_DEMO_MODE) return mockStore.createCaseFromUrl(req, auth);
+    return requestJson<CreateCaseIngestResponse>('/cases/url', auth, {
+      method: 'POST',
+      body: JSON.stringify(req),
+    });
+  },
+
+  async fetchOriginal(caseId: string, docId: string, auth: ApiAuthContext): Promise<Blob> {
+    if (IS_DEMO_MODE) return mockStore.fetchOriginal(caseId, docId);
+    const res = await fetch(
+      `${API_BASE}/cases/${encodeURIComponent(caseId)}/documents/${encodeURIComponent(docId)}/original`,
+      {
+        method: 'GET',
+        headers: {
+          'X-Actor': auth.actor,
+          'X-Role': auth.role,
+        },
+      }
+    );
+    if (!res.ok) {
+      const detail = await parseErrorDetail(
+        res,
+        `Could not load the original file (status ${res.status}).`
+      );
+      throw new ApiError(res.status, detail);
+    }
+    return await res.blob();
   },
 
   async classifyCase(caseId: string, auth: ApiAuthContext): Promise<ClassificationResult> {
