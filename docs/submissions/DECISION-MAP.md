@@ -2,9 +2,12 @@
 
 Tariff Trail turns a supplier document into a proposed US import tariff code (HTSUS, 10 digits)
 for clothing. It does not do this in one big model call. It makes a chain of small, typed
-decisions. Each decision has a closed set of allowed answers, a named method, a confidence,
-the facts it used, the legal text it relied on, and a plain-language reason. Every decision is
-returned by the API (`ClassificationResult.decisions`) and shown in the review screen.
+decisions. The six tariff decisions (rows 4-9 below) are typed nodes: each has a closed set of
+allowed answers, a named method, a confidence, the facts it used, the legal text it relied on
+and a plain-language reason, and each is returned by the API (`ClassificationResult.decisions`)
+and shown in the review screen. The other rows are recorded elsewhere: extracted facts with
+their quotes (rows 1-2), instruction flags (row 3), the `gate` field with its reasons (row 10),
+and human corrections, approvals and reverts in the audit log (rows 11-12).
 
 Methods are defined in `contracts/models.py` (`Method`): **rule** (fixed code from legal text
 or the official tariff table), **model** (trained scorer), **llm** (large language model, only
@@ -44,8 +47,8 @@ legal excerpt, if any used fact is below the threshold, or if any earlier node i
 
 ## Honest limits of the map
 
-- **Woven (Chapter 62) is partial.** On our development rulings sample the woven pack holds
-  (returns no code) on every case, mostly because it asks for coating evidence suppliers rarely
+- **Woven (Chapter 62) is partial.** In a replay of 20 development woven rulings the pack held
+  (returned no code) on all 20, mostly because it asks for coating evidence suppliers rarely
   give. It fails safe, but it is not useful yet. See `handoffs/WOVEN-REVIEW.md`.
 - **Footwear (Chapter 64) is not implemented.** Footwear inputs leave scope or hold.
 - Only four held-out real rulings exist after the time split, so we make **no accuracy claim**.

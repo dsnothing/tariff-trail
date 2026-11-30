@@ -36,6 +36,7 @@ a mistake undone. Every answer points to code or evidence you can open.
 | system (the software) | read documents, propose facts and a code, write drafts | approve, file, send, or change the register |
 | analyst | create cases, upload, correct facts, classify, draft a supplier email | approve or revert the register, draft a ruling request |
 | broker | everything an analyst may, plus approve, revert, draft a ruling request | — |
+| admin | read-only access to cases, register and audit in the current build (reserved for managing users and tariff versions) | create cases, approve or revert |
 
 The server enforces these roles on every request; denied actions return HTTP 403 and are written
 to the audit log. **Limit:** identity is a demo header (`X-Actor`, `X-Role`), not real sign-in.
@@ -64,7 +65,7 @@ The gate (decision 10 in `DECISION-MAP.md`) routes every case to one of four out
   must approve.
 
 If anything inside the pipeline fails, the result is broker review with no code, never a guess
-(`engine/pipeline.py:166-169`).
+(`engine/pipeline.py:165-169`).
 
 ## 6. Undo (reversibility)
 

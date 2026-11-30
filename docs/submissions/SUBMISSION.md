@@ -63,10 +63,26 @@ See `docs/submissions/TEST-CASES.md` (generated from `evidence/submission/cases/
 
 ## A recorded incorrect decision and how it was handled
 
-See the video in `evidence/submission/video/` and its timestamp index. The walkthrough shows a
-fact read wrongly, the resulting wrong proposed code, the analyst checking the quoted source,
-correcting the fact with a note, reclassifying, the broker approving, and later a wrong approval
-being reverted, with the audit log verified at the end.
+Video: `evidence/submission/video/tariff-trail-workflow.webm` (2:13, 1280x800; index in
+`evidence/submission/video/README.md`). Every step is done in the real web UI against the real
+API; only the LLM reading step is a recorded response, and a SIMULATED EXTRACTION caption says
+so on every frame.
+
+- 00:06 In this scripted run, the recorded reading response deliberately takes an outdated care-tag line ("previously listed 100% polyester")
+  as the fibre, and the rules correctly turn that wrong fact into a wrong code, 6109.90.1007
+  (32% duty). The system is wrong here because its input fact is wrong.
+- 00:14-00:33 The analyst opens the decision chain, sees fibre decided the code, clicks the
+  fibre fact, and the highlighted source shows the quote was a superseded draft.
+- 00:33-00:52 The analyst corrects fibre to 100% cotton with a note. The old result is
+  withdrawn and approval is blocked until the analyst clicks "Classify again", which gives
+  6109.10.0012 (16.5%). The analyst's attempt to approve is refused (HTTP 403).
+- 00:59-01:39 A broker approves version 1. Later a broker wrongly marks the shirt as thermal,
+  reclassifies and approves a wrong version 2 (6109.10.0011). The mistake is found, and the
+  broker reverts to version 1 with a required reason; the register keeps all three versions.
+- 01:46-01:53 A supplier spec with a hidden instruction to assign a duty-free code is flagged,
+  the instruction is ignored, and the case goes to broker review.
+- 02:01-02:13 The audit log shows every step, including the denied attempt, and the hash chain
+  verifies.
 
 ## Built with
 
@@ -103,8 +119,9 @@ the agents.
 set of AI coding agents under human direction: Claude Code (planning, specifications, contracts,
 review), OpenAI Codex (data pipeline, tariff rule packs, evaluation, ingestion), and Google
 Antigravity/Gemini (web interface, browser QA, recording). Each piece of work ended with a
-written handoff and an independent review by a different agent (for example a security review
-that found and fixed a server-side request forgery risk in URL fetching before acceptance).
+written handoff and an independent review by a different agent (for example an independent security
+review of URL and file ingestion found one blocker and six should-fix items, all fixed and
+rechecked before acceptance; brief `briefs/sonnet-08-review.md`, outcome in `HANDOFF.md`).
 Contracts were locked before parallel work started; the human team set scope, supplied the API
 key, and makes every submission and attestation decision.
 

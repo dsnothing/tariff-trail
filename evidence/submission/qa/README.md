@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | 1 | Medium | `EvaluationScreen` / `web/src/styles/app.css` | Long button label (`Preview chart layout with placeholder data (not real results)`) overflowed horizontally at 375px (`426px > 375px`) due to global `.btn { white-space: nowrap }`. | **Fixed** (added `.btn { white-space: normal; max-width: 100%; text-align: center; }` in `@media (max-width: 520px)`). |
 | 2 | Medium | `RegisterScreen` / `web/src/components/RegisterScreen.tsx` | Revert confirmation modal (`role="dialog" aria-modal="true"`) did not move focus into the dialog on open or close on `Escape`. | **Fixed** (focuses `#revert-note-input` on open; `Escape` closes when not busy; asserted in `qa-keyboard.spec.ts`). |
-| 3 | Low | `CaseViewScreen` | After saving a fact override, `result` is invalidated and no in-UI "Reclassify" button is shown; user must trigger `POST /cases/{id}/classify` via API or reload. | **Open** (not fixed — Card A9 forbids adding new features). |
+| 3 | Low | `CaseViewScreen` | After saving a fact override, `result` is invalidated and no in-UI "Reclassify" button is shown; user must trigger `POST /cases/{id}/classify` via API or reload. | **Fixed by Overseer** (Classify again button, `data-testid="reclassify-button"`; driven in `web/e2e/real-api.spec.ts` and the recording). |
 
 ## Screenshot Index (`evidence/submission/qa/`)
 
