@@ -10,7 +10,7 @@ test.describe('Tariff Trail web acceptance (mock fixture mode)', () => {
     await page.locator('#override-val-fibre_composition').fill('{"cotton":80,"polyester":20}');
     await page.locator('#override-note-fibre_composition').fill('Confirmed on care label');
     await page.getByRole('button', { name: 'Save correction', exact: true }).click();
-    await expect(page.getByTestId('gate-banner')).toContainText('has not been classified');
+    await expect(page.getByTestId('gate-banner')).toContainText('no current classification');
     await expect(page.getByRole('button', { name: 'Approve and save to register', exact: true })).toHaveCount(0);
     await expect(fibre).toContainText('cotton: 80%');
     await expect(fibre).toContainText('polyester: 20%');

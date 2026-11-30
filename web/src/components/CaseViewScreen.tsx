@@ -19,6 +19,7 @@ interface CaseViewScreenProps {
   bundle: CaseBundle | null;
   role: Role;
   onRefresh: (caseId: string) => Promise<void>;
+  onReclassify?: (caseId: string) => Promise<void>;
   onApprove: (caseId: string, sku: string, note?: string) => Promise<RegisterEntry>;
   onOverrideFact: (caseId: string, factName: string, value: unknown, note: string) => Promise<void>;
   onNavigate: (tab: 'new' | 'drafts' | 'register' | 'audit') => void;
@@ -29,9 +30,12 @@ export function CaseViewScreen({
   role,
   onApprove,
   onRefresh,
+  onReclassify,
   onOverrideFact,
   onNavigate,
 }: CaseViewScreenProps) {
+  const [reclassifyBusy, setReclassifyBusy] = useState(false);
+  const [reclassifyError, setReclassifyError] = useState<string | null>(null);
   const [hoveredFact, setHoveredFact] = useState<string | null>(null);
   const [pinnedFacts, setPinnedFacts] = useState<string[]>([]);
   const [skuInput, setSkuInput] = useState<string>(bundle?.sku ?? '');
@@ -172,8 +176,42 @@ export function CaseViewScreen({
         </div>
       ) : (
         <div className="alert alert-info" data-testid="gate-banner">
-          This case has not been classified yet. Submit a supplier document from New case to run the
-          decision trail.
+          {documents.length > 0 && onReclassify ? (
+            <>
+              This case has no current classification (for example, a fact was corrected). Run the
+              decision trail again with the current facts before anyone can approve it.{' '}
+              <button
+                type="button"
+                className="btn btn-primary"
+                data-testid="reclassify-button"
+                disabled={reclassifyBusy}
+                onClick={async () => {
+                  setReclassifyError(null);
+                  setReclassifyBusy(true);
+                  try {
+                    await onReclassify(bundle.case_id);
+                  } catch (err) {
+                    setReclassifyError(err instanceof Error ? err.message : 'Classification failed.');
+                  } finally {
+                    setReclassifyBusy(false);
+                  }
+                }}
+              >
+                {reclassifyBusy ? 'Classifying…' : 'Classify again'}
+              </button>
+              {reclassifyError && (
+                <span role="alert" data-testid="reclassify-error">
+                  {' '}
+                  {reclassifyError}
+                </span>
+              )}
+            </>
+          ) : (
+            <>
+              This case has not been classified yet. Submit a supplier document from New case to run
+              the decision trail.
+            </>
+          )}
         </div>
       )}
 

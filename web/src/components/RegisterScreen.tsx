@@ -55,6 +55,19 @@ export function RegisterScreen({
     };
   }, [selectedSku, entries, onLoadHistory]);
 
+  useEffect(() => {
+    if (!revertTarget) return;
+    const input = document.getElementById('revert-note-input');
+    input?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !revertBusy) {
+        setRevertTarget(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [revertTarget, revertBusy]);
+
   async function handleConfirmRevert(e: FormEvent) {
     e.preventDefault();
     if (!revertTarget || !revertNote.trim()) return;

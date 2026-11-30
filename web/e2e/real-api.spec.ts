@@ -50,9 +50,12 @@ test('built UI uses actual API, rejects stale review, corrects, approves and rev
   await page.locator('#override-val-declared_value_usd').fill('200');
   await page.locator('#override-note-declared_value_usd').fill('Checked invoice');
   await page.getByRole('button', { name: 'Save correction', exact: true }).click();
-  await expect(page.getByTestId('gate-banner')).toContainText('has not been classified');
+  await expect(page.getByTestId('gate-banner')).toContainText('no current classification');
   await expect(page.getByTestId('approve-button')).toHaveCount(0);
-  const updated = await (await request.post(base + path + '/classify', { headers: analyst })).json();
+  const reclassified = page.waitForResponse(r => r.url().endsWith('/classify') && r.request().method() === 'POST');
+  await page.getByTestId('reclassify-button').click();
+  const updated = await (await reclassified).json();
+  await expect(page.getByTestId('gate-banner')).not.toContainText('no current classification');
   expect(updated.duty.estimated_amount).toBe(33);
   const second = await request.post(base + path + '/approve', { headers: broker, data: { sku: 'BROWSER-TEE', expected_result_created_at: updated.created_at } });
   expect(second.ok()).toBeTruthy();

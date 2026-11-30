@@ -21,3 +21,7 @@ web/test-results/
 web/playwright-report/
 *.tsbuildinfo
 /.pytest-*/
+
+# Wave 09 local-only recordings (upload separately)
+evidence/submission/video/*.webm
+web/test-results-record/

@@ -157,6 +157,11 @@ export function App() {
     }
   }
 
+  async function handleReclassify(caseId: string) {
+    await apiClient.classifyCase(caseId, auth);
+    await Promise.all([refreshCase(caseId), refreshAudit()]);
+  }
+
   async function handleApprove(caseId: string, sku: string, note?: string) {
     const expected = displayedCaseBundle?.result?.created_at;
     if (!expected) throw new Error('Refresh the case and classify again before approving.');
@@ -288,6 +293,7 @@ export function App() {
             bundle={displayedCaseBundle}
             role={role}
             onRefresh={refreshCase}
+            onReclassify={handleReclassify}
             onApprove={handleApprove}
             onOverrideFact={handleOverrideFact}
             onNavigate={(next) => setTab(next)}
