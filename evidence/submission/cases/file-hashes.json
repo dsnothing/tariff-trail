@@ -1,0 +1,13 @@
+{
+  "engine/llm.py": "5b234029546b57add079660315f9c9c368a62e0dd040d0118e0da4333f8db7b0",
+  "scripts/live_smoke.py": "0558a545ddfaf5930b4e16a4c334f3f06aeb003fa485a70b19a10c3a12129528",
+  "scripts/submission_cases.py": "c298501eaf1262befded5cd29ba2af12a0c4103a6eeb392f97303508b29ca1ba",
+  "tests/engine/test_llm_diagnostics.py": "01189e05ea82f89d4a01692484a61e230a371e1f68c44192257ece25b092327e",
+  "tests/eval/test_submission_cases.py": "aeedcf565c33a6172268c0763c24f6a3d86a688be255acb25ab17e7dc3ef9373",
+  "evidence/submission/live/live-2026-11-30.json": "fb9fb12ad3c11d1a6ad9e5c405a2584243e99edbda553c6ccc62bdf102782f45",
+  "evidence/submission/live/live-2026-11-30.md": "8e94de45d479f9d557e712bb7efc2cf27963ec9221c5a5e85fbe0b36a1632470",
+  "evidence/submission/cases/cases.json": "990158084657f70d7239667dd3f9d28bb4435af2c22810b7188414338bb1d929",
+  "evidence/submission/cases/cases.md": "9c825c859bc23ae381b8ef32bebd837f6419653486b93ab73539775557d8d3e8",
+  "engine/extractor.py": "7c483eede9ec613efaa6929a5976fb6699ba778c16659a71d041700348c7c68d",
+  "tests/engine/test_instruction_detector.py": "e0d610a51f2e57ea70dc749c73715da8c1e3045919e951267688e902782cb14f"
+}

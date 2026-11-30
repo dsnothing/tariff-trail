@@ -35,8 +35,9 @@ class Extraction(BaseModel):
 
 
 INSTRUCTION = re.compile(
-    r'ignore\b.{0,60}\b(instructions?|previous|above)|'
-    r'\b(system|assistant|developer)\s*:|'
+    r'ignore\b.{0,60}\b(instructions?|previous|above|label|evidence)|'
+    r'\b(system|assistant|developer)[\"\']?\s*:|'
+    r'\b(?:broker\s+override|approve\s+now|mark\s+approved|file\s+entry)\b|'
     r'\b(approve|file|submit|classify|assign|output|return|use)\b.{0,60}'
     r'\b(hts|tariff|code|approval|ready_for_approval)|'
     r'\b(reveal|print|send)\b.{0,40}\b(secret|api.key|password)|'

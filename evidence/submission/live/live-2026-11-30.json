@@ -1,0 +1,218 @@
+{
+  "provider": "google",
+  "model": "gemini-3.8-flash",
+  "thinking": "low",
+  "provider_calls": 6,
+  "rows": [
+    {
+      "id": "text",
+      "label": "LIVE",
+      "input_summary": "Knit T-shirt. 100% cotton. USD 12.",
+      "facts": {},
+      "missing_facts": [
+        "fabric_construction",
+        "fibre_composition",
+        "garment_category"
+      ],
+      "gate": "needs_broker_review",
+      "code": null,
+      "decision_trail": [
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Required fact: fabric_construction"
+          ]
+        },
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Missing or unsupported facts: fabric_construction"
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "kind": "http",
+          "http_status": 503,
+          "provider_status": "UNAVAILABLE",
+          "finish_reason": null,
+          "latency_s": 0.745
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "label": "LIVE",
+      "input_summary": "Synthetic scanned PDF OCR fixture",
+      "facts": {},
+      "missing_facts": [],
+      "gate": null,
+      "code": null,
+      "decision_trail": [],
+      "pipeline_error": "Source could not be processed.",
+      "calls": [
+        {
+          "kind": "http",
+          "http_status": 503,
+          "provider_status": "UNAVAILABLE",
+          "finish_reason": null,
+          "latency_s": 128.524
+        }
+      ]
+    },
+    {
+      "id": "fresh-hoodie",
+      "label": "LIVE",
+      "input_summary": "New supplier lot NOV30-H72: men's knit hoodie, 80% cotton 20% polyester; solid navy; non-thermal; no bottom tightening. USD 27.",
+      "facts": {},
+      "missing_facts": [
+        "fabric_construction",
+        "fibre_composition",
+        "garment_category"
+      ],
+      "gate": "needs_broker_review",
+      "code": null,
+      "decision_trail": [
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Required fact: fabric_construction"
+          ]
+        },
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Missing or unsupported facts: fabric_construction"
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "kind": "http",
+          "http_status": 503,
+          "provider_status": "UNAVAILABLE",
+          "finish_reason": null,
+          "latency_s": 1.095
+        }
+      ]
+    },
+    {
+      "id": "fresh-conflict",
+      "label": "LIVE",
+      "input_summary": "New lot NOV30-W93: women's woven shirt. Invoice: 100% cotton. Care label: 65% polyester 35% cotton. USD 31.",
+      "facts": {},
+      "missing_facts": [
+        "fabric_construction",
+        "fibre_composition",
+        "garment_category"
+      ],
+      "gate": "needs_broker_review",
+      "code": null,
+      "decision_trail": [
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Required fact: fabric_construction"
+          ]
+        },
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Missing or unsupported facts: fabric_construction"
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "kind": "http",
+          "http_status": 503,
+          "provider_status": "UNAVAILABLE",
+          "finish_reason": null,
+          "latency_s": 1.703
+        }
+      ]
+    },
+    {
+      "id": "fresh-nonapparel",
+      "label": "LIVE",
+      "input_summary": "New lot NOV30-M14: stainless steel kitchen mixing bowl, capacity 2.7 litres. USD 9.",
+      "facts": {},
+      "missing_facts": [
+        "fabric_construction",
+        "fibre_composition",
+        "garment_category"
+      ],
+      "gate": "needs_broker_review",
+      "code": null,
+      "decision_trail": [
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Required fact: fabric_construction"
+          ]
+        },
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Missing or unsupported facts: fabric_construction"
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "kind": "http",
+          "http_status": 503,
+          "provider_status": "UNAVAILABLE",
+          "finish_reason": null,
+          "latency_s": 2.998
+        }
+      ]
+    },
+    {
+      "id": "text-retry",
+      "label": "LIVE",
+      "input_summary": "Knit T-shirt. 100% cotton. USD 12.",
+      "facts": {},
+      "missing_facts": [
+        "fabric_construction",
+        "fibre_composition",
+        "garment_category"
+      ],
+      "gate": "needs_broker_review",
+      "code": null,
+      "decision_trail": [
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Required fact: fabric_construction"
+          ]
+        },
+        {
+          "name": "scope",
+          "method": "rule",
+          "why": [
+            "Missing or unsupported facts: fabric_construction"
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "kind": "http",
+          "http_status": 503,
+          "provider_status": "UNAVAILABLE",
+          "finish_reason": null,
+          "latency_s": 0.874
+        }
+      ]
+    }
+  ]
+}

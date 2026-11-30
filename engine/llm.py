@@ -7,6 +7,9 @@ ai.google.dev/gemini-api/docs/structured-output. No automatic retries or fallbac
 import base64
 import json
 import os
+import time
+import socket
+from urllib.error import HTTPError, URLError
 from typing import Protocol
 from urllib import request
 from urllib.parse import quote
@@ -23,6 +26,28 @@ def timeout_s() -> float:
 
 class LLMError(RuntimeError):
     """Safe public error, without credentials or provider response bodies."""
+    def __init__(self, message=None, *, kind='config', http_status=None,
+                 provider_status=None, finish_reason=None, latency_s=None):
+        super().__init__('LLM request failed or returned incomplete/invalid JSON.')
+        self.kind = kind
+        self.http_status = http_status
+        self.provider_status = provider_status
+        self.finish_reason = finish_reason
+        self.latency_s = latency_s
+
+    def diagnostic(self):
+        return {name: getattr(self, name) for name in
+                ('kind', 'http_status', 'provider_status', 'finish_reason', 'latency_s')}
+
+
+def safe_enum(value):
+    # Provider text is untrusted: accept only known protocol enum values.
+    allowed = {'UNAVAILABLE', 'INVALID_ARGUMENT', 'RESOURCE_EXHAUSTED', 'NOT_FOUND',
+               'PERMISSION_DENIED', 'UNAUTHENTICATED', 'INTERNAL', 'DEADLINE_EXCEEDED',
+               'STOP', 'MAX_TOKENS', 'SAFETY', 'RECITATION', 'OTHER', 'stop', 'length',
+               'end_turn', 'max_tokens', 'content_filter'}
+    return value if isinstance(value, str) and value in allowed else None
+
 
 
 class LLMClient(Protocol):
@@ -59,31 +84,56 @@ class ProviderClient:
                     'contents': [{'role': 'user', 'parts': [{'text': user}] + [{'inlineData': {'mimeType': mime, 'data': data}} for mime, data in encoded]}],
                     'generationConfig': {'maxOutputTokens': max_tokens,
                                          'responseMimeType': 'application/json', 'responseJsonSchema': json_schema}}
+        thinking = os.environ.get('TT_LLM_THINKING', '').strip().lower()
+        if self.provider == 'google' and thinking:
+            if thinking not in ('low', 'medium', 'high'):
+                raise LLMError(kind='config')
+            body['generationConfig']['thinkingConfig'] = {'thinkingLevel': thinking}
+        started = time.monotonic()
+        finish = None
         try:
             req = request.Request(url, data=json.dumps(body).encode(), headers=headers, method='POST')
             with request.urlopen(req, timeout=timeout_s()) as response:
                 payload = json.load(response)
             if self.provider == 'openai':
                 choice = payload['choices'][0]
+                finish = safe_enum(choice.get('finish_reason'))
                 if choice['finish_reason'] != 'stop':
-                    raise ValueError('Incomplete output')
+                    raise LLMError(kind='incomplete', finish_reason=finish)
                 content = choice['message']['content']
             elif self.provider == 'anthropic':
+                finish = safe_enum(payload.get('stop_reason'))
                 if payload['stop_reason'] != 'end_turn':
-                    raise ValueError('Incomplete output')
+                    raise LLMError(kind='incomplete', finish_reason=finish)
                 content = ''.join(p['text'] for p in payload['content'] if p['type'] == 'text')
             else:
                 candidate = payload['candidates'][0]
+                finish = safe_enum(candidate.get('finishReason'))
                 if candidate['finishReason'] != 'STOP':
-                    raise ValueError('Incomplete output')
+                    raise LLMError(kind='incomplete', finish_reason=finish)
                 content = ''.join(p['text'] for p in candidate['content']['parts'])
             result = json.loads(content)
             if not isinstance(result, dict):
                 raise ValueError('Expected object')
             return result
-        except Exception:
-            # Never expose HTTP bodies, headers, URLs or chained exception messages.
-            raise LLMError('LLM request failed or returned incomplete/invalid JSON.') from None
+        except Exception as error:
+            elapsed = round(time.monotonic() - started, 3)
+            if isinstance(error, LLMError):
+                error.latency_s = elapsed
+                raise error from None
+            kind, status, provider_status = 'invalid_json', None, None
+            if isinstance(error, HTTPError):
+                kind, status = 'http', error.code
+                try:
+                    provider_status = safe_enum(json.loads(error.read(65536)).get('error', {}).get('status'))
+                except Exception:
+                    pass
+            elif isinstance(error, (TimeoutError, socket.timeout)) or (isinstance(error, URLError) and isinstance(error.reason, TimeoutError)):
+                kind = 'timeout'
+            elif isinstance(error, (URLError, OSError)):
+                kind = 'network'
+            raise LLMError(kind=kind, http_status=status, provider_status=provider_status,
+                           finish_reason=finish, latency_s=elapsed) from None
 
 
 def get_llm() -> LLMClient:

@@ -21,7 +21,10 @@ This is for the StudentChakra hackathon "Agents that act. Systems that answer."
 Judging weights: works beyond the demo 30%, solves a real task 25%, fails
 honestly 25%, shows the work 20%.
 
-**Deadline: submissions close Sun 30 Nov 2026, 17:00 Eastern. We submit by 16:00.**
+**Deadline (corrected 30 Nov from the official pages): Tue 1 Dec 2026, 03:30 Eastern (Toronto).**
+All submissions go through https://www.studentchakra.com/hackathons/2 . The earlier "30 Nov 17:00"
+was wrong. Current status and evidence: `briefs/wave-09-submission.md`, `docs/submissions/`,
+`evidence/submission/`. The schedule and status tables below are historical (29 Nov) and stale.
 
 ## Hard rules for every agent
 
@@ -132,7 +135,7 @@ Denied actions return HTTP 403 with `{ "detail": str }` and are written to the a
 | Overnight | Full evaluation and hostile tests. |
 | Mon 30 Nov 08:00–13:00 | Fixes, recorded failure, demo recording. |
 | 13:00–16:00 | Submission documents. |
-| 16:00 | Submit. |
+| 16:00 | (Superseded: real deadline is Tue 1 Dec 03:30 Eastern; the team submits.) |
 
 ## Role-to-skill map
 
