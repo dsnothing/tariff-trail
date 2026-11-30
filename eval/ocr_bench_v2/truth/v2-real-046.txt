@@ -1,0 +1,39 @@
+NAFTA for Textiles and Textile Articles
+May 2008
+(b) A change to subheading 6110.30 from any heading outside chapter
+61 other than headings 5106 through 5113, 5204 through 5212,
+5307 through 5308, 5310 through 5311, any heading of chapter 54,
+headings 5508 through 5516, or 6001 through 6006, provided that
+the good is both cut (or knit to shape) and sewn or otherwise
+assembled in the territory of one or more NAFTA parties.
+This rule overrides the Rules of Origin for the specific HTSUSA numbers. The Specific
+Rule of Origin for U.S. or Mexican man-made fiber sweaters is fiber forward rather than
+yarn forward for the man-made fibers, which means that for the sweater to originate, the
+man-made fibers cannot be made outside of the NAFTA territory.
+The rule, as it is written in the HTSUSA, however, is somewhat confusing because it
+only cites the HTSUSA numbers to 8-digit, not the 10-digit classification for the
+sweaters. Therefore, when using this rule, keep in mind that it refers only to those
+garments classified at the statistical - 10-digit level - as sweaters.
+The rule also covers sweaters of synthetic fibers that are parts of ensembles, and
+classified in 6103.23 and 6104.23. The rule does not cover sweaters of artificial fibers
+that are part of an ensemble and classified in 6103.29 or 6104.29.
+6. Special “Cut and Sew” Rules
+Note 2 to Chapter 62 lists some fabrics - velveteen, corduroy, Harris Tweed, and Batiste
+fabrics - which follow a “cut and sew” rule. This overrides the specific rules listed by
+HTSUSA number in chapter 62:
+Apparel goods of this chapter shall be considered to originate if they are
+both cut and sewn or otherwise assembled in the territory of one or more
+of the NAFTA parties and if the fabric of the outer shell, exclusive of
+collars or cuffs, is wholly of one or more of the following:
+(A) Velveteen fabrics of subheading 5801.23, containing 85 per cent or
+more by weight of cotton;
+(B) Corduroy fabrics of subheading 5801.22, containing 85 per cent or
+more by weight of cotton and containing more than 7.5 wales per
+centimeter;
+(C) Fabrics of subheadings 5111.11 or 5111.19, if hand-woven, with a
+loom width of less than 76 cm, woven in the United Kingdom in
+accordance with the rules and regulations of the Harris Tweed
+Association, Ltd., and so certified by the Association;
+(D) Fabrics of subheading 5112.30, weighing not more than 340 grams
+per square meter, containing wool, not less than 20 per cent by
+21

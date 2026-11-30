@@ -1,0 +1,43 @@
+Handbook 130 – 2023 I. Introduction
+3
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-202
+3
+3. Uniform Unit Pricing Regulation
+4. Uniform Regulation for the Voluntary Registration of Servicepersons and Service Agencies for Commercial
+Weighing and Measuring Devices
+5. Uniform Regulation for National Type Evaluation
+6. Uniform Fuels and Automotive Lubricants Regulation
+(Added 1992) (Amended 2021)
+I. Section References
+In most references made to specific sections or subsections in this handbook, the word “Section” is used, followed by
+the section number.
+J. The International System of Units
+The “International System of Units,” “SI,” or “SI Units” means the modernized metric system as established in 1960
+by the General Conference on Weights and Measures (CGPM). In 1988, Congress amended the Metric Conversion
+Act of 1975 (refer to Section 5164 of Public Law 100-418) to declare that it is the policy of the United States to
+designate the metric system of measurement as the preferred measurement system for U.S. trade and commerce, and
+it further defined “the metric system of measurement” to be the International System as established by the CGPM and
+as interpreted or modified for the United States by the Secretary of Commerce. [refer to Metric Conversion Law
+15 U.S.C. 205, NIST Special Publication 330 “The International System of Units (SI)”; NIST Special Publication 814
+“Metric System of Measurement; and, Interpretation of the International System of Units for the United States” in
+Federal Register of May 16, 2008, (“Federal Register” Vol. 73, No. 96) or subsequent revisions]. In 1992, Congress
+amended the Federal Fair Packaging and Labeling Act to require certain consumer commodities to include the
+appropriate SI units along with the U.S. customary units in their quantity statements.
+(Added 1993) (Revised 2008 and 2019)
+K. “Mass” and “Weight” [see Section K. NOTE]
+The mass of an object is a measure of the object’s inertial property, or the amount of matter it contains. The weight
+of an object is a measure of the force exerted on the object by gravity, or the force needed to support it. The pull of
+gravity on the earth gives an object a downward acceleration of about 9.8 m/s2
+. In trade and commerce and everyday
+use, the term “weight” is often used as a synonym for “mass.” The “net mass” or “net weight” declared on a label
+indicates that the package contains a specific amount of commodity exclusive of wrapping materials. The use of the
+term “mass” is predominant throughout the world, and is becoming increasingly common in the United States.
+(Added 1993)
+Section K. NOTE: When used in this law (or regulation), the term “weight” means “mass.” (see paragraphs K.
+“Mass” and “Weight” and L. Use of the Terms “Mass” and “Weight” in Section I. Introduction of NIST
+Handbook 130 for an explanation of these terms.) (Note Added 1993)
+L. Use of the Terms “Mass” and “Weight” [see Section K. NOTE]
+When used in this handbook, the term “weight” means “mass.” The term “weight” appears when U.S. customary
+units are cited or when both U.S. customary and SI units are included in a requirement. The terms “mass” or “masses”
+are used when only SI units are cited in a requirement. The following note appears where the term “weight” is first
+used in a law or regulation.

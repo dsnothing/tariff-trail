@@ -1,0 +1,57 @@
+Summit Textile Assurance
+Accredited test laboratory   Report No. TR-2025-92827
+TEXTILE TEST REPORT
+Sample description: Polo shirt, Teal
+Style No.: TR-6424
+Date received: 2025-05-02
+Sample quantity: 4 pcs
+Buyer: Beacon Brands
+Test item
+Method
+Requirement
+Result
+Verdict
+Dimensional change length
+ISO 6330
+max -5.0 %
+-3.1 %
+Pass
+Dimensional change width
+ISO 6330
+max -5.0 %
+-1.8 %
+Pass
+Mass per unit area
+ISO 3801
+360 gsm +/- 5 %
+330 g/m2
+Pass
+Colour fastness to rubbing dry
+ISO 105-X12
+min grade 4
+grade 4
+Pass
+Pilling resistance
+ISO 12945-2
+min grade 3
+grade 5
+Pass
+Tensile strength warp
+ISO 13934-1
+min 250 N
+342 N
+Pass
+Seam slippage
+ISO 13936-2
+max 6 mm
+1.3 mm
+Pass
+pH value
+ISO 3071
+4.0 - 8.5
+6.8
+Pass
+Conclusion
+The submitted sample of polo shirt meets all listed requirements. Testing was carried out between 06 and 25 of
+the month of receipt at 20 C and 63 % relative humidity.
+This report relates only to the sample tested. Page 1 of 1. Ref 386625

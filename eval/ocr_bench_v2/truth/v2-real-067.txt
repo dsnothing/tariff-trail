@@ -1,0 +1,36 @@
+NAFTA for Textiles and Textile Articles
+May 2008
+The first step in determining whether a yarn (or any textile product) is originating is to
+forget about the “fiber forward” concept and look at the actual Rule of Origin in General
+Note 12 (t).
+Look, for example, under HTSUSA 5205 (cotton yarn with more than 85% cotton):
+A change to headings 5201 through 5207 from any other chapter, except
+from headings 5401 through 5405 or 5501 through 5507.
+Since cotton fibers and cotton yarn are in the same chapter, this rule indicates that a
+foreign fiber spun into yarn would not be an adequate change in tariff classification.
+Neither would a shift from the other two groups shown, which are man-made filaments
+and fibers.
+Let's look at three examples of cotton yarns spun in Mexico:
+Example 1:
+Cotton yarn (HTSUSA 5205) is spun in Mexico from fibers
+(HTSUSA 5201) which wholly originate in Mexico.
+Would this originate, and under what rule? This is a trick question in the sense that it is
+a product that is wholly obtained or produced in Mexico - Rule A. There is no need to
+look at the Specific Rules of Origin because we're still in Rule A, not Rule B. No
+change in tariff classification is required. This example simply reminds us that yarn
+spun from Mexican cotton can qualify.
+Example 2:
+Cotton yarn (HTSUSA 5205) is spun in Mexico from fibers
+(HTSUSA 5201) which are imported from Egypt.
+Following the Specific Rule of Origin for the yarn, note that a change in tariff
+classification from 5201 to 5205 is not sufficient. Therefore this yarn would not
+originate.
+Example 3:
+Blended yarn (5205.13) imported from Mexico consisting of 90%
+cotton fibers originating in Mexico, blended with 10% imported
+polyester staple fiber imported from Japan under HTSUSA 5506.20.
+In this case, the Japanese staple fibers of heading 5506 fall within the range of nonallowable changes in tariff classification, so this yarn does not originate either.
+What if our last example were only 5% polyester? Remember the de minimis rule:
+fibers present in amounts of 7% or less need not undergo the change in tariff
+classification. Therefore such a yarn would originate.
+13

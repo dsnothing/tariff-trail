@@ -1,0 +1,57 @@
+Northbridge Quality Labs
+Accredited test laboratory   Report No. TR-2026-55029
+TEXTILE TEST REPORT
+Sample description: Woven dress shirt, Forest Green
+Style No.: SK-9022
+Date received: 2026-01-04
+Sample quantity: 7 pcs
+Buyer: Bayview Brands
+Test item
+Method
+Requirement
+Result
+Verdict
+Fibre composition
+ISO 1833
++/- 3 %
+50% Acrylic 50% Wool
+Pass
+Dimensional change length
+ISO 6330
+max -5.0 %
+-2.3 %
+Pass
+Dimensional change width
+ISO 6330
+max -5.0 %
+-1.2 %
+Pass
+Colour fastness to washing
+ISO 105-C06
+min grade 4
+grade 3-5
+Pass
+Pilling resistance
+ISO 12945-2
+min grade 3
+grade 4
+Pass
+Tensile strength warp
+ISO 13934-1
+min 250 N
+821 N
+Pass
+Seam slippage
+ISO 13936-2
+max 6 mm
+1.1 mm
+Pass
+pH value
+ISO 3071
+4.0 - 8.5
+5.5
+Pass
+Conclusion
+The submitted sample of woven dress shirt meets all listed requirements. Testing was carried out between 10 and
+22 of the month of receipt at 21 C and 66 % relative humidity.
+This report relates only to the sample tested. Page 1 of 2. Ref 996404

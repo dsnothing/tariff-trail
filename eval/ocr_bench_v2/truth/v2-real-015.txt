@@ -1,0 +1,39 @@
+Classification of Coated and Water Resistant Apparel
+January 2008
+Following TD 91-78 there was enough of the gray fabric for this garment to be
+considered made up of coated fabric. It was classified in heading 6210.
+WATER RESISTANCE AND ESSENTIAL CHARACTER
+The term “made up” is limited to headings 6113 and 6210 in the apparel
+chapters. Water resistant garments present a different, but also important issue,
+relative to GRIs 1 and 3, namely, that a garment cannot have an “essential character” of
+water resistant components. When we discussed the issue of non-treated lining
+portions above, we said that these types of constructions are non-qualifying. Why
+wouldn’t this construction result in a garment whose essential character is water
+resistant? The answer is that once again we have to decide first if the garment qualifies
+for a heading or subheading under GRI 1 before we can consider the possibility of
+classifying it using GRI 3. The water resistant subheadings are governed by HTSUS
+Chapter 62, U.S. Legal Note 2. CBP has ruled that this requires that the garment must
+be water resistant, not the fabric. See ruling HQ 087964, October 20, 1990, for a
+discussion of this issue. Therefore, a garment with non-water resistant components
+other than trim will almost always be disqualified, even if it has mostly water resistant
+material, and even if the water resistant provision occurs last in the tariff under a GRI 3
+analysis.
+PILE
+Ordinarily, we classify garments based on the fabric on the exterior surface,
+whether a garment is lined or of bonded construction. This is based on an essential
+character finding under GRI 3(b). However, as previously pointed out, GRI 1 requires
+that merchandise be encompassed within a heading or subheading under the terms of
+the chapter notes, the section notes and the headings.
+Legal Note 1 (c), Chapter 60, HTSUS, states:
+This chapter does not cover:
+(c) knitted or crocheted fabric, impregnated, coated,
+covered or laminated, of chapter 59. However, knitted or
+crocheted pile fabrics, impregnated, covered or laminated,
+remain classified in heading 6001.
+Legal Note 1 to Chapter 59 states, in part, that for purposes of the chapter the
+expression “textile fabric” applies only to the knitted or crocheted fabrics of heading
+6002 to 6006. Thus, knitted fabrics of heading 6001 (pile construction), which have
+been impregnated, coated, covered or laminated are excluded from classification as
+fabrics of Chapter 59.
+In ruling HQ 965713, dated September 17, 2002, CBP stated:
+15

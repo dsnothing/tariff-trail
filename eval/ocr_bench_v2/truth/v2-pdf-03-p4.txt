@@ -1,0 +1,63 @@
+Summit Textile Assurance
+Accredited test laboratory   Report No. TR-2026-51563
+TEXTILE TEST REPORT
+Sample description: Sleep shirt, Mustard
+Style No.: JK-1386
+Date received: 2025-06-01
+Sample quantity: 11 pcs
+Buyer: Harbor Brands
+Test item
+Method
+Requirement
+Result
+Verdict
+Fibre composition
+ISO 1833
++/- 3 %
+50% Wool / 30%
+Viscose / 20%
+Pass
+Dimensional change length
+ISO 6330
+max -5.0 %
+-2.9 %
+Pass
+Dimensional change width
+ISO 6330
+max -5.0 %
+-1.8 %
+Pass
+Mass per unit area
+ISO 3801
+340 gsm +/- 5 %
+165 g/m2
+Pass
+Colour fastness to rubbing dry
+ISO 105-X12
+min grade 4
+grade 5
+Pass
+Pilling resistance
+ISO 12945-2
+min grade 3
+grade 5
+Pass
+Tensile strength warp
+ISO 13934-1
+min 250 N
+271 N
+Pass
+Seam slippage
+ISO 13936-2
+max 6 mm
+3.3 mm
+Pass
+pH value
+ISO 3071
+4.0 - 8.5
+5.1
+Pass
+Conclusion
+The submitted sample of sleep shirt meets all listed requirements. Testing was carried out between 03 and 22 of the
+month of receipt at 20 C and 64 % relative humidity.
+This report relates only to the sample tested. Page 1 of 1. Ref 960946

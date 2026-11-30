@@ -1,0 +1,26 @@
+IV. Uniform Regulations Handbook 130 – 2023
+A. Uniform Packaging and Labeling Regulation
+52
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-202
+3
+In 2015, the Federal Trade Commission (FTC) conducted a periodic review of its regulations issued under the FPLA
+and recently published several revisions which go into effect on December 17, 2015. [See the “Rules, Regulations,
+Statements of General Policy or Interpretation and Exemptions Under the Fair Packaging and Labeling Act] Final
+Rule” in the “Federal Register” (Volume 80, No. 221, pages 71686 to 71689) dated Tuesday, November 17, 2015. In
+response to comments from the NCWM’s Packaging and Labeling Subcommittee, the FTC amended its regulations
+to clarify that exponents may be used in conjunction with U.S. customary units and recognized that with today’s online
+resources the location of a business can be readily obtained in lieu of using a printed telephone directory. The FTC
+amended its regulations on the Declaration of Responsibility to allow the street address to be omitted if it is accessible
+in a printed or online telephone directory, or any readily accessible, widely published and publicly available resource.
+In response to a concern that the existing regulation included a limited table of metric conversions, the FTC decided
+to incorporate the more comprehensive metric conversion tables to provide users with the wide range of factors in
+NIST Handbook 133 (2015) “Checking the Net Contents of Packaged Goods,” Appendix E, General Tables of Units
+of Measurements. The FTC also revoked regulations on certain retail price sale representations, since they are no
+longer used in the marketplace. The regulation was also amended to aid state and local compliance efforts by alerting
+users of the role of the states in regulating packages that fall outside the scope of the FTC’s purview under the FPLA.
+(Added 2016)
+Nothing contained in this regulation should be construed to supersede any labeling requirement specified in federal
+law or to require the use of SI units on non-consumer packages.
+2. Status of Promulgation
+The table beginning on page 6, Section II. Uniformity of Laws and Regulations of Handbook 130 shows the status of
+adoption of the Uniform Packaging and Labeling Regulation.

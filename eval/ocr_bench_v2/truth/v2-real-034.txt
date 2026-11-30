@@ -1,0 +1,46 @@
+Handbook 130 – 2023 IV. Uniform Regulations
+E. Uniform Regulation for National Type Evaluation
+167
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-202
+3
+E. Uniform Regulation for National Type Evaluation
+Section 1. Application
+This regulation shall apply to [see Section 1. NOTE] any type of device and/or equipment covered in National Institute of
+Standards and Technology (NIST) Handbook 44 for which evaluation procedures have been published in the National
+Conference on Weights and Measures (NCWM), Publication 14, “National Type Evaluation Program, Technical
+Policy, Checklists, and Test Procedures.”
+Section 1. NOTE: This section can be amended to include a list of devices or device types to which NTEP evaluation
+criteria does not apply. Additionally, a state can amend this section to allow it to conduct a type evaluation and issue
+a “Certificate of Approval.” This approach should be limited to occasions where formal NTEP Type Evaluation
+criteria does not apply and to new technologies or device applications where the development of criteria is deemed
+necessary by the Director.
+Section 2. Definitions
+2.1. Active Certificate of Conformance (CC). – A document issued based on testing by a Participating Laboratory,
+which the certificate holder maintains in active status under the National Type Evaluation Program (NTEP). The
+document constitutes evidence of conformance of a type with the requirements of this document, NIST Handbook 44,
+“Specifications, Tolerances, and Other Technical Requirements for Weighing and Measuring Devices,” and the test
+procedures contained in NCWM Publication 14. By maintaining the Certificate in active status, the Certificate holder
+declares the intent to continue to manufacture or remanufacture the device consistent with the type and in conformance
+with the applicable requirements. A device is traceable to an active CC if: (a) it is of the same type identified on the
+Certificate, and (b) it was manufactured during the period that the Certificate was maintained in active status. For
+manufacturers of grain moisture meters, maintenance of active status also involves annual participation in the NTEP
+Laboratory On-going Calibration Program, OCP (Phase II).
+(Amended 2000, 2001, and 2004)
+2.2. Device. – A piece of commercial or law enforcement equipment as defined in Section 2.15. Commercial and
+Law-Enforcement Equipment. A device may be a single unit or a combination of separate and compatible main
+elements. A device shall include, at a minimum, those main elements that: (a) perform the measurement, and
+(b) process the measurement signals up to the first indicated or recorded value of the final quantity upon which the
+transaction is based.
+(Amended 2004)
+2.3. Director. – Means the __________ of the Department of __________.
+2.4. Manufactured Device. – Any commercial weighing or measuring device shipped as new from the original
+equipment manufacturer.
+(Added 2001)
+2.5. National Type Evaluation Program. – A program of cooperation between the NCWM, NIST, other federal
+agencies, the states, and the private sector for determining, on a uniform basis, conformance of a type with the relevant
+provisions of NIST Handbook 44, “Specifications, Tolerances, and Other Technical Requirements for Weighing and
+Measuring Devices,” and NCWM, Publication 14, “National Type Evaluation Program, Technical Policy, Checklists,
+and Test Procedures.”
+(Amended 2000)
+2.6. One-of-a-Kind Device. – A (non-NTEP) device designed to meet unique demands for a specific installation
+and of a specific design which is not commercially available elsewhere (one such device per manufacturer). If a

@@ -1,0 +1,58 @@
+Meridian Textile Testing Laboratory
+Accredited test laboratory   Report No. TR-2026-74220
+TEXTILE TEST REPORT
+Sample description: Compression tights, Brick
+Style No.: KN-7079
+Date received: 2026-10-27
+Sample quantity: 7 pcs
+Buyer: Cobalt Outfitters
+Test item
+Method
+Requirement
+Result
+Verdict
+Fibre composition
+ISO 1833
++/- 3 %
+78% Cotton, 20%
+Polyester, 2% Elastane
+Pass
+Dimensional change length
+ISO 6330
+max -5.0 %
+-0.6 %
+Pass
+Dimensional change width
+ISO 6330
+max -5.0 %
+-0.5 %
+Pass
+Mass per unit area
+ISO 3801
+170 gsm +/- 5 %
+130 g/m2
+Pass
+Colour fastness to washing
+ISO 105-C06
+min grade 4
+grade 3-5
+Pass
+Colour fastness to rubbing dry
+ISO 105-X12
+min grade 4
+grade 5
+Pass
+Tensile strength warp
+ISO 13934-1
+min 250 N
+661 N
+Pass
+pH value
+ISO 3071
+4.0 - 8.5
+5.1
+Pass
+Conclusion
+The submitted sample of compression tights meets all listed requirements. Testing was carried out between
+08 and 21 of the month of receipt at 20 C and 65 % relative humidity.
+This report relates only to the sample tested. Page 1 of 2. Ref 838094

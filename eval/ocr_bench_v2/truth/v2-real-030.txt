@@ -1,0 +1,36 @@
+Handbook 130 – 2023 III. Uniform Laws
+A. Uniform Weights and Measures Law
+25
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-202
+3
+Section 14. Misrepresentation of Quantity
+No person shall:
+(a) sell, offer, or expose for sale a quantity less than the quantity represented; nor
+(b) take more than the represented quantity when, as buyer, he/she furnishes the weight or measure by means of
+which the quantity is determined; nor
+(c) represent the quantity in any manner calculated or tending to mislead or in any way deceive another person.
+(Amended 1975 and 1990)
+Section 15. Misrepresentation of Pricing
+No person shall misrepresent the price of any commodity or service sold, offered, exposed, or advertised for sale by
+weight, measure, or count, nor represent the price in any manner calculated or tending to mislead or in any way deceive
+a person.
+Section 16. Method of Sale
+Except as otherwise provided by the Director or by firmly established trade custom and practice,
+(a) commodities in liquid form shall be sold by liquid measure or by weight; and
+(b) commodities not in liquid form shall be sold by weight, by measure, or by count.
+The method of sale shall provide accurate and adequate quantity information that permits the buyer to make price and
+quantity comparisons.
+(Amended 1989)
+Section 17. Sale from Bulk
+All bulk sales in which the buyer and seller are not both present to witness the measurement, all bulk deliveries of
+heating fuel, and all other bulk sales specified by rule or regulation of the director shall be accompanied by a delivery
+ticket containing the following information:
+(a) the name and address of the buyer and seller;
+(b) the date delivered;
+(c) the quantity delivered and the quantity upon which the price is based, if this differs from the delivered
+quantity for example, when temperature compensated sales are made;
+(Amended 1991)
+(d) the unit price, unless otherwise agreed upon by both buyer and seller;
+(Added 1991)
+(e) the identity in the most descriptive terms commercially practicable, including any quality representation
+made in connection with the sale; and

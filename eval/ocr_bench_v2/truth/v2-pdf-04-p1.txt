@@ -1,0 +1,40 @@
+Handbook 130 – 2023 III. Uniform Laws
+C. Uniform Fuels and Automotive Lubricants Inspection Law
+41
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-202
+3
+C. Uniform Fuels and Automotive Lubricants Inspection Law
+as adopted by
+The National Conference on Weights and Measures*
+1. Background
+In 1984, the National Conference on Weights and Measures (NCWM) adopted a section in the Uniform Regulation
+for the Method of Sale of Commodities requiring that motor fuel containing alcohol be labeled to disclose to the retail
+purchaser that the fuel contains alcohol. The delegates deemed this action necessary since motor vehicle
+manufacturers were qualifying their warranties with respect to some gasoline-alcohol blends, motor fuel users were
+complaining to weights and measures officials about fuel quality and vehicle performance, and the American Society
+for Testing and Materials (ASTM) had not yet finalized quality standards for oxygenated (which includes alcoholcontaining) fuels. While many argued that weights and measures officials should not cross the line from quantity
+assurance programs to programs regulating quality, the delegates were persuaded that the issue needed immediate
+attention.
+A Motor Fuels Task Force was appointed in 1984 to develop mechanisms for achieving uniformity in the evaluation
+and regulation of motor fuels. The Task Force developed the Uniform Motor Fuel Inspection Law and the Uniform
+Motor Fuel Regulation (see the Uniform Regulations section of this Handbook) to accompany the Law. The
+recommended Law required registration and certification of motor fuel as meeting ASTM standards. It established a
+motor fuel quality testing capability by the state. Funding for the installation and support of the testing facility was
+established by a fee per liter or per gallon on all fuel marketed within the state.
+In 1992, the NCWM established the Petroleum Subcommittee under the Laws and Regulations Committee. The
+Subcommittee recommended major revisions to the Law that was adopted at the 80th NCWM in 1995. The scope of
+the Law was expanded to include all engine fuels, petroleum products, and automotive lubricants, and its title was
+changed accordingly. Other changes included expansion of the definitions section, limitation of the scope of the
+registration section to engine fuels designed for special use, and addition of sections on administrative and civil
+penalties and on criminal penalties.
+In 2007, the Fuel and Lubricants Subcommittee (formerly the Petroleum Subcommittee) undertook a review of this
+uniform law to update it to eliminate reference to “petroleum products” and reflect the addition of new engine fuels
+to the marketplace. The amendments included new provisions to provide officials with the authority to review delivery
+records and grant waivers of requirements adopted under the law in times of emergency or natural disasters.
+At the 2008 NCWM Interim Meeting, the Laws and Regulations Committee changed the Petroleum Subcommittee’s
+name to the Fuels and Lubricants Subcommittee (FALS) in recognition of its work with a wide variety of fuels
+including petroleum and biofuels.
+∗
+The National Conference on Weights and Measures (NCWM) is supported by the National Institute of Standards and
+Technology (NIST) in partial implementation of its statutory responsibility for “cooperation with the states in securing
+uniformity in weights and measures laws and methods of inspection.”

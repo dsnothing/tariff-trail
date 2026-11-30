@@ -1,0 +1,52 @@
+Meridian Textile Testing Laboratory
+Accredited test laboratory   Report No. TR-2026-30193
+TEXTILE TEST REPORT
+Sample description: Denim jacket, Burgundy
+Style No.: SK-9277
+Date received: 2025-01-11
+Sample quantity: 4 pcs
+Buyer: Beacon Retail
+Test item
+Method
+Requirement
+Result
+Verdict
+Dimensional change length
+ISO 6330
+max -5.0 %
+-1.6 %
+Pass
+Dimensional change width
+ISO 6330
+max -5.0 %
+-3.4 %
+Pass
+Mass per unit area
+ISO 3801
+320 gsm +/- 5 %
+155 g/m2
+Pass
+Colour fastness to washing
+ISO 105-C06
+min grade 4
+grade 3-5
+Pass
+Pilling resistance
+ISO 12945-2
+min grade 3
+grade 3
+Pass
+Tensile strength warp
+ISO 13934-1
+min 250 N
+784 N
+Pass
+pH value
+ISO 3071
+4.0 - 8.5
+7.3
+Pass
+Conclusion
+The submitted sample of denim jacket meets all listed requirements. Testing was carried out
+between 07 and 27 of the month of receipt at 20 C and 66 % relative humidity.
+This report relates only to the sample tested. Page 1 of 3. Ref 954545

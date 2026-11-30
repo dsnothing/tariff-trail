@@ -1,0 +1,29 @@
+Classification of Coated and Water Resistant Apparel
+January 2008
+TREATMENT OF DOWN-FILLED
+Certain outerwear garments with down filling are described in headings 6201,
+6202, 6203, 6204 and 6211 (ski-suits). Because the water resistant provisions in these
+same headings are listed later as “other,” a garment that qualifies both as down-filled
+and as water resistant will be classified as down. Conversely, down garments with
+coated shell fabric must be classified as coated in heading 6210 based on Chapter 62,
+Legal Note 5. This will result in a higher duty rate for these products under heading
+6210, and may also cause quota ramifications, because heading 6210 has no separate
+categories for down.
+QUILTING AND EMBROIDERY
+HTSUS 6113 and 6210 apply to garments made up of fabrics of heading 5903,
+5906 or 5907. Embroidered fabric in the piece and quilted fabric in the piece are
+provided for in headings 5810 and 5811, respectively. Because these embroidered and
+quilted products are in chapter 58 and not chapter 59, garments described in those
+headings cannot be in 6113 or 6210. The critical term here is “in the piece,” and it
+applies to fabrics that have not been cut into components. Therefore, whenever we
+have a visibly coated garment with a shell that is either quilted or embroidered, we must
+determine if the needlework was done prior to or after the garment parts were cut. If
+done prior to cutting, the fabrics would be considered “in the piece” of heading 5810 or
+5811, and the garment would be excluded from 6113 and 6210. If the components
+were cut, then embroidered or quilted, 6113 or 6210 would apply.
+NY J85527: Components cut, then embroidered. Classified in heading 6210
+It may seem counter-intuitive after learning that garments made from quilted
+fabric in the piece are excluded from headings 6113 and 6210 to find that they are
+potentially allowed under the water resistant provisions. Yet this is the case, based on
+ruling HQ 956258, dated February 14, 2002, which affirms that a quilted garment may
+13

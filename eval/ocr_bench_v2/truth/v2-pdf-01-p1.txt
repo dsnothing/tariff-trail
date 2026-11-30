@@ -1,0 +1,58 @@
+Northbridge Quality Labs
+Accredited test laboratory   Report No. TR-2025-28380
+TEXTILE TEST REPORT
+Sample description: Denim jacket, Teal
+Style No.: TR-6455
+Date received: 2025-01-05
+Sample quantity: 7 pcs
+Buyer: Riverstone Outfitters
+Test item
+Method
+Requirement
+Result
+Verdict
+Fibre composition
+ISO 1833
++/- 3 %
+94% Polyester, 6%
+Elastane
+Pass
+Dimensional change length
+ISO 6330
+max -5.0 %
+-2.6 %
+Pass
+Mass per unit area
+ISO 3801
+230 gsm +/- 5 %
+205 g/m2
+Pass
+Colour fastness to washing
+ISO 105-C06
+min grade 4
+grade 4-5
+Pass
+Colour fastness to rubbing dry
+ISO 105-X12
+min grade 4
+grade 5
+Pass
+Pilling resistance
+ISO 12945-2
+min grade 3
+grade 4
+Pass
+Tensile strength warp
+ISO 13934-1
+min 250 N
+665 N
+Pass
+Seam slippage
+ISO 13936-2
+max 6 mm
+5.4 mm
+Pass
+Conclusion
+The submitted sample of denim jacket meets all listed requirements. Testing was carried out between 09 and 13
+of the month of receipt at 20 C and 63 % relative humidity.
+This report relates only to the sample tested. Page 1 of 1. Ref 932858

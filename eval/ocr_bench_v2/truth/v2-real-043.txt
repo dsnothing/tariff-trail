@@ -1,0 +1,53 @@
+Handbook 130 – 2023 VI. NCWM Policy, Interpretations, and Guidelines
+281
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-202
+3
+Prohibited Labeling Practices
+• Stating country of origin declarations that are not accurate.
+• Declaring ranges of dimensions (e.g., 4″- 5″ in) or using terms such as “half or semi form” instead of
+either “cut” or “form.”
+• Using qualifying terms. (e.g., “Wet Size,” “Approximate” or “Jumbo”)
+• “Anti-bacterial” claims must meet EPA requirements.
+• Using type size that does not meet minimum height requirements.
+• Using unacceptable symbols (e.g., using (") as a symbol for inches is not acceptable).
+2.6.15.3. Declaration of Responsibility. – The name and address of the processor or distributor must be
+specified on the label of any package that is kept, offered, or exposed for sale, or sold anywhere other than the
+premises where packed. The name shall be the actual corporate name or, when not incorporated, the name under
+which the business is conducted.
+Example:
+Processed by
+Argonaut Sponge Company
+8190 Main Road
+Tarpon Springs, Florida 34568
+The address shall include street address, city, state (or country if outside the United States), and ZIP Code (or the
+postal code, if any, used in countries other than the United States); however, the street address may be omitted if
+this is shown in a current city directory or telephone directory.
+Sample Labels
+Yellow Sponge Cut
+Argonaut Sponge Company
+8190 Main Road
+Tarpon Springs, FL 34568
+One - 17.5 cm (7 in)
+If a natural sponge is in a box, carton, or package that does
+not permit consumers to see how many sponges are in the
+box, the package must include a count declaration (e.g.,
+1 sponge) unless the statement of identity clearly
+expresses the fact that only one unit is contained in the
+package. A package containing two or more units shall
+bear a statement in terms of count (e.g., 2 sponges). The
+following sample label would apply.
+Synthetic Sponge
+Made by:
+Argonaut Sponge Company
+8190 Main Road
+Tarpon Springs, FL 34568
+17.7 × 10 × 5 cm (7 × 4 × 2 in)
+Synthetic Sponge
+Made by:
+Argonaut Sponge Company
+8190 Main Road
+Tarpon Springs, FL 34568
+1 - Sponge 17.7 cm × 10 × 5 cm (7 in × 4 in × 2 in)
+If a package does not permit the consumer to see how many sponges are the box, it must include a count
+declaration (e.g., 1 sponge) unless the statement of identity clearly expresses the fact that only one unit is
+contained in the package. A package containing two or more units shall bear a statement in terms of count (e.g.,

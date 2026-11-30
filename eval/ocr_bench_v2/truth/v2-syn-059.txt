@@ -1,0 +1,62 @@
+Meridian Textile Testing Laboratory
+Accredited test laboratory   Report No. TR-2026-84134
+TEXTILE TEST REPORT
+Sample description: Sleep shirt, Oxford Blue
+Style No.: SK-6889
+Date received: 2025-05-13
+Sample quantity: 3 pcs
+Buyer: Quarry Retail
+Test item
+Method
+Requirement
+Result
+Verdict
+Fibre composition
+ISO 1833
++/- 3 %
+100% Cotton
+Pass
+Dimensional change width
+ISO 6330
+max -5.0 %
+-0.9 %
+Pass
+Mass per unit area
+ISO 3801
+300 gsm +/- 5 %
+175 g/m2
+Pass
+Colour fastness to washing
+ISO 105-C06
+min grade 4
+grade 4-5
+Pass
+Colour fastness to rubbing dry
+ISO 105-X12
+min grade 4
+grade 4
+Pass
+Pilling resistance
+ISO 12945-2
+min grade 3
+grade 4
+Pass
+Tensile strength warp
+ISO 13934-1
+min 250 N
+846 N
+Pass
+Seam slippage
+ISO 13936-2
+max 6 mm
+4.8 mm
+Pass
+pH value
+ISO 3071
+4.0 - 8.5
+7.4
+Pass
+Conclusion
+The submitted sample of sleep shirt meets all listed requirements. Testing was carried out between 05 and 15 of
+the month of receipt at 20 C and 65 % relative humidity.
+This report relates only to the sample tested. Page 1 of 1. Ref 548806

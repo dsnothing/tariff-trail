@@ -1,0 +1,43 @@
+IV. Uniform Regulations Handbook 130 – 2023
+B. Uniform Regulation for the Method of Sale of Commodities
+140
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-2023
+2.36.1.2. Transmission Fluid Additives. – Any material offered for sale or sold as an additive to
+transmission fluids shall be compatible with the transmission fluid to which it is added, and shall meet all
+performance claims as stated on the label or published on any website referenced by the label. Any
+manufacturer of any such product sold in this state shall provide, upon request by a duly authorized
+representative of the Director, documentation of any claims made on their product label or published on any
+website referenced by the label.
+2.36.2. Labeling and Identification of Transmission Fluid. – Transmission fluid shall be labeled or identified
+as described below.
+2.36.2.1. Container Labeling. – The label on a container of transmission fluid shall not contain any
+information that is false or misleading. Containers include bottles, cans, multi-quart or liter containers, pails,
+kegs, drums, and intermediate bulk containers (IBCs). In addition, each container of transmission fluid shall
+be labeled with the following:
+(a) the brand name;
+(b) the name and place of business of the manufacturer, packer, seller, or distributor;
+(c) the words “Transmission Fluid,” which may be incorporated into a more specific description of
+transmission type such as “Automatic Transmission Fluid” or “Continuously Variable Transmission
+Fluid”;
+(d) the primary performance claim or claims met by the fluid and reference to where any supplemental
+claims may be viewed (for example, website reference). Performance claims include but are not
+limited to those set by original equipment manufacturers and standards setting organizations such
+as SAE and JASO and are acknowledged by reference; and
+(e) an accurate statement of the quantity of the contents in terms of liquid measure.
+2.36.2.2. Identification on Documentation. – Transmission fluid sold in bulk shall be identified on the
+manufacturer, packer, seller, or distributor invoice, bill of lading, shipping paper, or other documentation
+with the information listed below:
+(a) the brand name;
+(b) the name and place of business of the manufacturer, packer, seller, or distributor;
+(c) the words “Transmission Fluid,” which may be incorporated into a more specific description of
+transmission type such as “Automatic Transmission Fluid” or “Continuously Variable Transmission
+Fluid”;
+(d) the primary performance claim or claims met by the fluid or reference to where these claims may
+be viewed (for example, website reference). Performance claims include but are not limited to those
+set by original equipment manufacturers and standards setting organizations such as SAE and JASO
+and are acknowledged by reference; and
+(e) an accurate statement of the quantity of the contents in terms of liquid measure.
+2.36.2.3. Identification on Service Provider Documentation. – Transmission fluid installed from a bulk
+tank at time of transmission service shall be identified on the customer invoice with the information listed
+below:
+(a) the brand name;

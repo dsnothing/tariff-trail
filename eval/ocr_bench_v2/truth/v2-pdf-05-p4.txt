@@ -1,0 +1,73 @@
+Pelican Textiles Co., Ltd.
+Tegucigalpa, Honduras   Tel: +69 51 5527 6203
+SIZE CHART AND BILL OF MATERIALS  TR-1501
+Ref: TS-2026-0478   Rev 04   Issued 2025-01-21
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+XS
+90
+82
+98
+68
+60
+S
+95
+87
+96
+71
+59
+M
+100
+87
+106
+67
+64
+L
+105
+101
+111
+63
+62
+XL
+110
+100
+116
+64
+64
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+60% Cotton, 40% Polyester
+FB-8716
+1.74
+m
+Rib trim
+Polyester jersey
+RB-880
+0.19
+m
+Main label
+Woven polyester
+LB-724
+1
+pc
+Care label
+Printed satin
+CL-289
+1
+pc
+Polybag
+LDPE 0.04 mm
+PB-840
+1
+pc
+All measurements +/- 0.6 cm. Approved 2025-03-14

@@ -1,0 +1,83 @@
+Redwood Garments Ltd.
+Faisalabad, Pakistan   Tel: +46 41 2148 1934
+SIZE CHART AND BILL OF MATERIALS  ST-8997
+Ref: TS-2024-0385   Rev 07   Issued 2026-06-06
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+S
+88
+76
+92
+66
+62
+M
+93
+88
+94
+65
+61
+L
+98
+90
+101
+70
+62
+XL
+103
+89
+104
+68
+61
+XXL
+108
+101
+110
+73
+62
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+Cotton 52% Modal 48%
+FB-5475
+1.63
+m
+Rib trim
+Cotton jersey
+RB-940
+0.37
+m
+Main label
+Woven polyester
+LB-577
+1
+pc
+Care label
+Printed satin
+CL-676
+1
+pc
+Thread
+Polyester core spun
+TH-141
+190
+m
+Zipper
+Nylon coil
+ZP-525
+57
+cm
+Polybag
+LDPE 0.04 mm
+PB-387
+1
+pc
+All measurements +/- 1.0 cm. Approved 2026-12-13

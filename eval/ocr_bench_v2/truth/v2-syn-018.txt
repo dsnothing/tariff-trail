@@ -1,0 +1,73 @@
+Northgate Mills Pvt. Ltd.
+Bandung, Indonesia   Tel: +50 71 5104 2870
+SIZE CHART AND BILL OF MATERIALS  SK-9639
+Ref: TS-2025-0907   Rev 05   Issued 2025-05-10
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+36
+98
+89
+106
+60
+61
+38
+103
+92
+109
+69
+62
+40
+108
+102
+108
+63
+66
+42
+113
+106
+114
+66
+66
+44
+118
+114
+120
+65
+66
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+78% Cotton, 20% Polyester, 2% Elastane
+FB-7678
+1.05
+m
+Main label
+Woven polyester
+LB-835
+1
+pc
+Care label
+Printed satin
+CL-605
+1
+pc
+Zipper
+Nylon coil
+ZP-790
+53
+cm
+Polybag
+LDPE 0.04 mm
+PB-909
+1
+pc
+All measurements +/- 1.4 cm. Approved 2025-12-11

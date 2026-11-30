@@ -1,0 +1,83 @@
+Larkspur Apparel Manufacturing
+Porto, Portugal   Tel: +80 57 3510 1022
+SIZE CHART AND BILL OF MATERIALS  KN-9462
+Ref: TS-2024-0502   Rev 03   Issued 2025-10-08
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+36
+100
+89
+105
+62
+62
+38
+105
+98
+106
+67
+63
+40
+110
+104
+112
+71
+61
+42
+115
+101
+123
+70
+62
+44
+120
+107
+125
+65
+68
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+100% Acrylic
+FB-9802
+1.26
+m
+Rib trim
+Polyester rib
+RB-659
+0.36
+m
+Main label
+Woven polyester
+LB-197
+1
+pc
+Care label
+Printed satin
+CL-186
+1
+pc
+Thread
+Polyester core spun
+TH-469
+280
+m
+Zipper
+Nylon coil
+ZP-700
+50
+cm
+Polybag
+LDPE 0.04 mm
+PB-905
+1
+pc
+All measurements +/- 1.3 cm. Approved 2026-06-05

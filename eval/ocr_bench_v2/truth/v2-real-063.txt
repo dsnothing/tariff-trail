@@ -1,0 +1,43 @@
+Handbook 130 – 2023 V. Examination Procedure for Price Verification
+227
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-202
+3
+(c) Proceed through a check-out as if you were a customer and pay for the purchase. Obtain the original
+sales receipt, and compare the price charged with the labeled or advertised price for each item. Record
+the time of day, lane number, and the identity of the checker. Before leaving the store, determine if any
+errors have occurred. Identify yourself and inform the store management that a test purchase was
+conducted, and report the results. (In many instances, the store will credit back all of the items and
+refund the test purchase money.) Record the information on the test report form and determine the cause
+of the error (e.g., operator error, mislabeling, or incorrect price sign).
+7.4.2. Alternative Procedure - Consumer Complaints. – Complaints can be investigated by using any of the
+test procedures described above or by verifying only the price of the item or items subject to the complaint. If
+the complaint is valid, you can limit your inspection to the items described in the complaint or you may conduct
+a complete inspection.
+7.4.3. Evaluation of Results. – The errors for items verified using these procedures should be evaluated
+according to Section 9. Evaluation of Inspection Results and Section 10. Accuracy Requirements.
+Section 8. Documentation of Findings
+Several examples of Model Price Verification Reports are contained in pages 233 to 238. These forms were developed
+so that you only have to record the items found with price errors.
+(a) Record errors and provide information on the cause, if determined. Indicate if the errors are considered to
+be violations, if stop-sale orders were issued, or if the violation was corrected.
+(b) Notices of violations or other significant comments (e.g., warnings or violations ordered corrected) should
+always be included on the test form.
+(c) Cash register receipts on verified items should be retained and attached to the inspection report as evidence.
+(d) Printed advertisements and sales flyers should be retained and attached to the inspection report when errors
+are found in these categories.
+Section 9. Evaluation of Inspection Results
+9.1. Definition of Errors. –An error found to result from any of the following causes should not be considered a
+violation for enforcement purposes:
+(a) An intentional undercharge if documentation or confirmation of the date and time of the price change is
+provided at the time of the inspection.
+(b) An error caused by a mistake made in any kind of advertisement (e.g., newspaper, printed brochure, or radio
+or television advertisement) if the store has placed a notice adjacent to the item indicating that a mistake
+occurred in the advertisement.
+(c) An error obviously caused by a price label that is missing or that has fallen off the shelf, or the item or the
+price label or sign has obviously been relocated by an unauthorized person.
+(d) A “not-on-file” item is not an error unless you determine that the price “charged” for the item is incorrect
+(e.g., by conducting a test purchase or by asking the check-out clerk to determine the price of the item using
+the store’s documented or customary procedures. If the price determined is incorrect, it is considered an
+error.)
+NOTE: It is recommended that you work with the store representative to identify the cause of any error and note the
+problem/cause on the report. This may not change your findings, but will help to identify problems related to staff

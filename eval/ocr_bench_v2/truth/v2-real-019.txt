@@ -1,0 +1,39 @@
+Textile & Apparel Rules of Origin
+April 2004
+2. Each foreign material undergoes requisite tariff shift (as provided in
+Customs Regulation 102.21),
+EXPLANATION:
+All textile and apparel products are listed by 4-digit to 10-digit HTS classifications
+or groups of classifications in the tariff shift rules. The tariff shift rules simply explain the
+requirements to change the country of origin of textile and apparel products (as shown
+in the preceding section) by using tariff classifications rather than textile or apparel
+product descriptions. A tariff shift states that, for any given classification, to change the
+country of origin of a textile or apparel product there must be a shift from one
+Harmonized Tariff System (HTS) classification to another as listed in the tariff shift rules
+and/or the processing which occurs must meet any other requirement that is specified in
+the tariff shift rules in Customs Regulation §102.21(e).
+EXAMPLE:
+One group of classifications in the tariff shift rules is 5208 through 5212, which contains
+the classifications for cotton woven fabrics. The tariff shift rule for classifications 5208-
+5212 states that:
+(a) A change from greige fabric of heading 5208 through 5212 to finished
+fabric of heading 5208 through 5212 by both dyeing and printing when
+accompanied by two or more of the following finishing operations:
+bleaching, shrinking, fulling, napping, decating, permanent stiffening,
+weighting, permanent embossing, or moireing; or
+(b) If the country of origin cannot be determined under (1) above, a change of
+heading 5208 through 5212 from any classification outside that group,
+provided that the change is the result of a fabric making process.
+To confer country of origin to a cotton fabric, a greige fabric must have been
+dyed and printed and accompanied by two or more specified finishing operations. For
+example, a greige fabric formed in China which is imported into Pakistan where it is
+dyed, printed, shrunk and permanently embossed will have its country of origin as
+Pakistan.
+In the alternative, the creation of fabric must be from some product other than
+another cotton woven fabric; for example, the fabric could be formed from cotton yarns,
+or from polyester and cotton yarns, from fibers or any other product except cotton
+woven fabric (e.g. joining two narrow fabrics). The second requirement of creating a
+fabric from a fabric forming process must also be met. This tariff shift rule merely
+restates the fabric rule (in the section above) using tariff classification terms or
+definitions.
+14

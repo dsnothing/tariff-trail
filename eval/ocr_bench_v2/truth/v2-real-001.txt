@@ -1,0 +1,20 @@
+Page | 33
+This publication is available free of charge from: http://dx.doi.org/10.6028/NIST.IR.8115
+The NIST Standards Information Center makes every effort to provide accurate and complete
+information. Various data such as names, telephone numbers, links to websites, etc. may
+change prior to updating. We welcome suggestions on how to improve this Guide and correct
+errors. The Standards Information Center provides this information “AS-IS." NIST and the
+Standards Information Center make NO WARRANTY OF ANY TYPE, including NO WARRANTIES
+OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. NIST makes no warranties or
+representations as to the correctness, accuracy, completeness, or reliability of the information.
+As a condition of using the Guides, you explicitly release NIST/Standards Information
+Center from any and all liabilities for any damage of any type that may result from errors or
+omissions in the Guide or other data. Some of the documents referenced point to information
+created and maintained by other organizations. The Standards Information Center does not
+control and cannot guarantee the relevance, timeliness, or accuracy of these materials.
+February 2012/Revised April 2016
+Prepared by the Standards Information Center
+Standards Coordination Office (SCO)
+National Institute of Standards and Technology (NIST)
+standardsinfo@nist.gov
+http://www.standards.gov

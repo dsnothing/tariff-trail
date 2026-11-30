@@ -1,0 +1,52 @@
+Clearwater Materials Testing
+Accredited test laboratory   Report No. TR-2025-16454
+TEXTILE TEST REPORT
+Sample description: Stretch leggings, Rust
+Style No.: ST-2550
+Date received: 2026-02-21
+Sample quantity: 10 pcs
+Buyer: Blue Ridge Retail
+Test item
+Method
+Requirement
+Result
+Verdict
+Fibre composition
+ISO 1833
++/- 3 %
+100% Viscose
+Pass
+Mass per unit area
+ISO 3801
+350 gsm +/- 5 %
+375 g/m2
+Pass
+Colour fastness to washing
+ISO 105-C06
+min grade 4
+grade 3-5
+Pass
+Colour fastness to rubbing dry
+ISO 105-X12
+min grade 4
+grade 5
+Pass
+Pilling resistance
+ISO 12945-2
+min grade 3
+grade 5
+Pass
+Seam slippage
+ISO 13936-2
+max 6 mm
+1.9 mm
+Pass
+pH value
+ISO 3071
+4.0 - 8.5
+6.2
+Pass
+Conclusion
+The submitted sample of stretch leggings meets all listed requirements. Testing was carried out between 10 and 25 of
+the month of receipt at 22 C and 64 % relative humidity.
+This report relates only to the sample tested. Page 1 of 2. Ref 758407

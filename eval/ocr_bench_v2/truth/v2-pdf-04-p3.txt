@@ -1,0 +1,45 @@
+VI. NCWM Policy, Interpretations, and Guidelines Handbook 130 – 2023
+254
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-202
+3
+Background
+As of June 1, 1979, the FTC requires the determination of octane ratings by refiners, the certification of octane ratings
+by refiners and distributors, and the posting of octane ratings by retailers on all gasoline pumps. The requirements are
+set forth in Public Law 95 297, the Petroleum Marketing Practices Act (PMPA), passed in June 1978 and the FTC’s
+Octane Rule, 16 CFR 306. Although the octane posting rule has no effect on most FTC programs administered by
+state weights and measures officials with respect to checking gasoline dispensing devices for accuracy, the Liaison
+Committee feels that the Conference should be generally informed about the law and the FTC rule, if only to be
+prepared to answer inquiries about it or for some probable future enforcement demands. Keeping apprised of
+developments associated with the rule may be advisable. In addition, it will affect states which have octane
+certification and posting programs.
+Information on the FTC Regional Offices can be obtained at www.ftc.gov/about-ftc/bureaus-offices/regionaloffices or by mail Consumer Response Center, Federal Trade Commission, 600 Pennsylvania Avenue, NW,
+Washington, DC 20580. Telephone: (202) 326-2222.
+The preemption section of PMPA (204) reads as follows:
+Section 204. To the extent that any provision of this title applies to any act or omission, no state or any political
+subdivision thereof may adopt, enforce, or continue in effect any provision of any law or regulation (including any
+remedy or penalty applicable to any violation thereof) with respect to such act or omission, unless such provision of
+such law or regulation is the same as the applicable provision of this title.
+Section 204 prohibits states and other political subdivisions from enforcing requirements that are not the same as the
+applicable provisions of this law. Jurisdictions having octane requirements should carefully review with their legal
+advisors the effect of this law.
+The FTC’s Octane rule was published in final form on March 30, 1979, in the Federal Register (Vol. 44, No. 63,
+Part V, pp. 19160 19172). The rule became effective June 1, 1979.
+The law requires that refiners determine octane ratings of their products, and certify them to their distributors. The
+distributors must pass along the certification to the retailer, unless he blends the gas, in which case he may have to
+certify his blend.
+A similar procedure relating to the posting of octane ratings is set forth for the retailer. The FTC is responsible for
+enforcement with respect to the accuracy of the certified ratings. The FTC is also empowered to check records, which
+must be retained for one year by each link in the distribution chain.
+The FTC is in need of help from the state and local jurisdictions in the area of surveillance and testing. Such assistance
+could occur at a number of levels. Notice of octane mislabeling and failure to post octane ratings is requested.
+Other levels of assistance would concern jurisdictions that have octane testing programs and would be interested in
+cooperating with FTC in testing or in reporting discrepancies in octane rating.
+2.6.4. Multi-Tier Pricing: Motor Fuel Deliveries (Computing Pumps or Dispensers).
+(L&R, 1982, p. 150; L&R, 1985, p. 100) (L&R, 1988, p. 162)
+Policy
+Charging different prices for the same product depending upon the manner of payment, other purchases, amount of
+service, etc., is a management decision of the merchandiser. Those merchants who elect to offer multiple prices for
+motor fuel must comply with the state and local weights and measure laws and regulations, including Handbook 44.
+They must also make marketing decisions that comply with state truth in lending, cash discount, price advertising, and
+usury laws. All such laws are intended to prohibit deceptive, misleading, or misrepresentative information being given
+to the consumer. The following guidelines are intended to apply to price advertising or posting at the street side or

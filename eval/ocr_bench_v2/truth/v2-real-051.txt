@@ -1,0 +1,38 @@
+Handbook 130 – 2023 IV. Uniform Regulations
+A. Uniform Packaging and Labeling Regulation
+UPLR Appendix B. Converting U.S. Customary Units
+93
+This publication is available free of charge from: https://doi.org/10.6028/NIST.HB.130-2023
+UPLR Appendix B: Converting U.S. Customary Units to SI Units for
+Quantity Declarations on Packages
+1. Conversion.
+To convert an U.S. customary quantity to an SI quantity, multiply the appropriate conversion factor in Appendix A
+by the U.S. customary unit and round according to the following rules.
+2. Rounding and Significant Digits.
+It is the packager’s responsibility to round converted values appropriately and select the appropriate number of
+significant digits to use in quantity declaration. [These rounding rules are for converting quantity determinations on
+packages and do not apply to digital scales that automatically round indications to the nearest indicated value.]
+Conversions, the proper use of significant digits, and rounding must be based on the packer’s knowledge of the
+accuracy of the original measurement that is being converted. For example, if a package is labeled 453.59 g (1 lb),
+the packer is implying that the package declaration is accurate within ± 0.005 g (or ± 5 mg). For liquid volume
+measure, a label declaration of 473 mL (16 fl oz) implies that the package declaration is accurate to within
+± 0.5 mL (0.01 fl oz). The requirements of 6.13. Rounding apply to all quantity declarations that are derived from
+converted values:
+6.13. Rounding. – In all conversions for the purpose of showing an equivalent SI or U.S. customary quantity
+to a rounded U.S. customary or SI quantity, or in calculated values to be declared in the net quantity statement,
+the number of significant digits retained must be such that accuracy is neither sacrificed nor exaggerated.
+Conversions, the proper use of significant digits, and rounding must be based on the packer’s knowledge of
+the accuracy of the original measurement that is being converted. In no case shall rounded net contents
+declarations overstate a quantity; the packer may round the converted values down to avoid overstating the
+net contents.
+NOTE: When as a result of rounding SI or U.S. customary declarations calculated based on the conversion factors
+in Appendix A, the resulting declarations are not exact, the largest declaration, whether metric or U.S. customary,
+will be used for enforcement purposes to determine whether a package contains at least the declared amount of the
+product.
+Do not round conversion factors or any other quantity used or determined in the calculation; only round the final
+quantity to the number of significant digits needed to maintain the accuracy of the original quantity. Use the rounding
+rules presented below in Table 1 as guidance to round the final result. In general, quantity declarations on consumer
+commodities should only be shown to two or three significant digits (for example, 453 g or 85 g). Any final zeros to
+the right of the decimal point need not be expressed. The U.S. customary and SI declarations of quantity must be
+accurate and equivalent to each other. For example, a package bearing a net weight declaration of 2 lb (32 oz) must
+also include an SI declaration of 907 g.

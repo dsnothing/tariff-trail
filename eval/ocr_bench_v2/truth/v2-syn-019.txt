@@ -1,0 +1,83 @@
+Bayview Textiles Co., Ltd.
+Guangzhou, China   Tel: +25 22 1380 3687
+SIZE CHART AND BILL OF MATERIALS  SK-2418
+Ref: TS-2024-0970   Rev 03   Issued 2026-10-15
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+S
+104
+99
+109
+66
+64
+M
+109
+97
+114
+67
+65
+L
+114
+105
+119
+64
+61
+XL
+119
+112
+120
+70
+62
+XXL
+124
+111
+128
+73
+67
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+100% Linen
+FB-3398
+2.58
+m
+Rib trim
+Cotton jersey
+RB-701
+0.40
+m
+Main label
+Woven polyester
+LB-924
+1
+pc
+Care label
+Printed satin
+CL-371
+1
+pc
+Thread
+Polyester core spun
+TH-464
+270
+m
+Zipper
+Nylon coil
+ZP-351
+45
+cm
+Polybag
+LDPE 0.04 mm
+PB-796
+1
+pc
+All measurements +/- 0.6 cm. Approved 2025-08-22

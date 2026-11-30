@@ -1,0 +1,51 @@
+Guide for the Use of the International System of Units (SI)
+23
+A derived quantity of dimension one, which is sometimes called a “dimensionless quantity,” is one
+for which all of the dimensional exponents are zero: dim Q = 1. It therefore follows that the derived unit for
+such a quantity is also the number one, symbol 1, which is sometimes called a “dimensionless derived
+unit.”
+Example: The mass fraction wB of a substance B in a mixture is given by wB = mB / m, where mB is the
+mass of B and m is the mass of the mixture (see Sec. 8.6.10). The dimension of wB is dim
+wB = M1
+M−1
+= 1; all of the dimensional exponents of wB are zero, and its derived unit is
+kg1
+·kg−1
+= 1 also.
+8 Comments on Some Quantities and Their Units
+8.1 Time and rotational frequency
+The SI unit of time (actually time interval) is the second (s) and should be used in all technical
+calculations. When time relates to calendar cycles, the minute (min), hour (h), and day (d) might be
+necessary. For example, the kilometer per hour (km/h) is the usual unit for expressing vehicular speeds.
+Although there is no universally accepted symbol for the year, Ref. [4: ISO 80000-3] suggests the
+symbol a.
+The rotational frequency n of a rotating body is defined to be the number of revolutions it makes in a
+time interval divided by that time interval [4: ISO 80000-3]. The SI unit of this quantity is thus the
+reciprocal second (s−1
+). However, as pointed out in Ref. [4: ISO 80000-3], the designations “revolutions per
+second” (r/s) and “revolutions per minute” (r/min) are widely used as units for rotational frequency in
+specifications on rotating machinery.
+8.2 Volume
+The SI unit of volume is the cubic meter (m3
+) and may be used to express the volume of any
+substance, whether solid, liquid, or gas. The liter (L) is a special name for the cubic decimeter (dm3
+), but
+the CGPM recommends that the liter not be used to give the results of high accuracy measurements of
+volumes [1, 2]. Also, it is not common practice to use the liter to express the volumes of solids nor to use
+multiples of the liter such as the kiloliter (kL) [see Sec. 6.2.8, and also Table 6, footnote (b)].
+8.3 Weight
+In science and technology, the weight of a body in a particular reference frame is defined as the
+force that gives the body an acceleration equal to the local acceleration of free fall in that reference frame
+[4: ISO 80000-4]. Thus the SI unit of the quantity weight defined in this way is the newton (N). When the
+reference frame is a celestial object, Earth for example, the weight of a body is commonly called the local
+force of gravity on the body.
+Example: The local force of gravity on a copper sphere of mass 10 kg located on the surface of the
+Earth, which is its weight at that location, is approximately 98 N.
+Note: The local force of gravity on a body, that is, its weight, consists of the resultant of all the
+gravitational forces acting on the body and the local centrifugal force due to the rotation of the
+celestial object. The effect of atmospheric buoyancy is usually excluded, and thus the weight of a
+body is generally the local force of gravity on the body in vacuum.
+In commercial and everyday use, and especially in common parlance, weight is usually used as a
+synonym for mass. Thus the SI unit of the quantity weight used in this sense is the kilogram (kg) and the
+verb “to weigh” means “to determine the mass of” or “to have a mass of.”
+Examples: the child’s weight is 23 kg the briefcase weighs 6 kg Net wt. 227 g

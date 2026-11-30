@@ -1,0 +1,63 @@
+Northbridge Quality Labs
+Accredited test laboratory   Report No. TR-2026-93905
+TEXTILE TEST REPORT
+Sample description: Ribbed beanie, Plum
+Style No.: SK-5553
+Date received: 2026-03-12
+Sample quantity: 6 pcs
+Buyer: Granite Outfitters
+Test item
+Method
+Requirement
+Result
+Verdict
+Fibre composition
+ISO 1833
++/- 3 %
+100% Lyocell
+Pass
+Dimensional change length
+ISO 6330
+max -5.0 %
+-3.4 %
+Pass
+Dimensional change width
+ISO 6330
+max -5.0 %
+-1.2 %
+Pass
+Mass per unit area
+ISO 3801
+190 gsm +/- 5 %
+380 g/m2
+Pass
+Colour fastness to washing
+ISO 105-C06
+min grade 4
+grade 3-4
+Pass
+Colour fastness to rubbing
+dry
+ISO 105-X12
+min grade 4
+grade 5
+Pass
+Pilling resistance
+ISO 12945-2
+min grade 3
+grade 4
+Pass
+Tensile strength warp
+ISO 13934-1
+min 250 N
+848 N
+Pass
+pH value
+ISO 3071
+4.0 - 8.5
+6.2
+Pass
+Conclusion
+The submitted sample of ribbed beanie meets all listed requirements. Testing was carried out
+between 06 and 25 of the month of receipt at 21 C and 64 % relative humidity.
+This report relates only to the sample tested. Page 1 of 2. Ref 343972

@@ -1,0 +1,36 @@
+NAFTA for Textiles and Textile Articles
+May 2008
+Here the change in tariff classification we are concerned with is 5509 yarn to 5512
+fabric. Since that shift is not allowed under this rule, the fabric does not originate.
+Without going into more obscure examples, we should again point out that for fabrics
+there are many exceptions to the so-called yarn forward rule. For instance silk or linen
+fabric can be knit or woven from foreign yarns, and certain specialty yarns such as
+metallized yarns and chenille yarns can be made into fabrics without regard to the yarn
+forward rule. So again, be careful when using the term “yarn forward” - it does not
+always work! As we have already said, check the Specific Rules of Origin (HTSUSA
+General Note 12 (t)) to be sure.
+F. Specific Rules Pertaining to Apparel
+1. The Overall Pattern
+The general intent of the NAFTA Rules of Origin for apparel and other articles is the
+same as what we discussed for fabric (i.e. “yarn forward,” or the yarn is spun or
+extruded in the NAFTA territory). And just as we did when talking about the fabric, at
+the risk of beating it to death, we must point out that yarn forward is just a guideline,
+there are many exceptions to this so-called “rule.”
+Many of the Specific Rules of Origin for Chapter 61 and 62 require the same tariff
+classification change. Here is an example:
+A change to headings 6105 through 6106 from any other chapter, except
+from headings 5106 through 5113, 5204 through 5212, 5307 through 5308
+or 5310 through 5311, chapter 54, or headings 5508 through 5516 or 6001
+through 6006, provided that the good is both cut (or knit to shape) and
+sewn or otherwise assembled in the territory of one or more of the NAFTA
+parties.
+This rule indicates that for a knit blouse to qualify as NAFTA originating, any wool yarns,
+cotton yarns, man-made fiber yarns, and most vegetable fiber yarns, and any blended
+yarns whose chief weight is one of those fibers, must be spun or extruded in the NAFTA
+territory. This same list of HTSUSA heading numbers appears over and over again in
+chapter 61 and 62. Chapter 62 has one additional group of numbers (pile, tufted or
+terry woven fabrics, as illustrated in the following chart).
+The table that follows summarizes which tariff changes are generally NOT sufficient to
+make a garment originating (subject to some exceptions, which will be discussed
+below):
+15

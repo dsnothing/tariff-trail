@@ -1,0 +1,47 @@
+Guide for the Use of the International System of Units (SI)
+*
+Am,A
+*
+Bm,B
+B Vx
+Vx
+∑ ϕ =
+where xA, xB, xC, . . . are the amount-of-substance fractions of A, B, C, . . ., . . . are the
+molar volumes of the pure substances A, B, C, . . . at the same temperature and pressure, and where the
+summation is over all the substances A, B, C, . . . so that
+,,, *
+Cm,
+*
+Bm,
+*
+Am, VVV
+∑xA = .1
+8.6.7 Mass density; density
+Quantity symbol: ρ. SI unit: kilogram per cubic meter (kg/m3
+).
+Definition: mass of a substance divided by its volume: ρ = m / V.
+Notes:
+1. This Guide prefers the name “mass density” for this quantity because there are several different
+“densities,” for example, number density of particles, n = N / V; and charge density, ρ = Q / V.
+2. Mass density is the reciprocal of specific volume (see Sec. 8.6.9): ρ = 1 / υ.
+8.6.8 Molality of solute B
+Quantity symbol: bB (also mB). SI unit: mole per kilogram (mol/kg).
+Definition: amount of substance of solute B in a solution divided by the mass of the solvent: bB = nB / mA.
+Note: The term molal and the symbol m should no longer be used because they are obsolete. One should
+use instead the term molality of solute B and the unit mol/kg or an appropriate decimal multiple or
+submultiple of this unit. (A solution having, for example, a molality of 1 mol/kg was often called a
+1 molal solution, written 1 m solution.)
+8.6.9 Specific volume
+Quantity symbol: υ. SI unit: cubic meter per kilogram (m3
+/kg).
+Definition: volume of a substance divided by its mass: υ = V / m.
+Note: Specific volume is the reciprocal of mass density (see Sec. 8.6.7): υ = 1 / ρ.
+8.6.10 Mass fraction of B
+Quantity symbol: wB. SI unit: one (1) (mass fraction is a quantity of dimension one).
+Definition: mass of substance B divided by the mass of the mixture: wB = mB / m.
+8.7 Logarithmic quantities and units: level, neper, bel
+This section briefly introduces logarithmic quantities and units. It is based on Ref. [5: IEC 60027-3],
+which should be consulted for further details. Two of the most common logarithmic quantities are level-ofa-field-quantity, symbol LF, and level-of-a-power-quantity, symbol LP; and two of the most common
+logarithmic units are the units in which the values of these quantities are expressed: the neper, symbol Np,
+or the bel, symbol B, and decimal multiples and submultiples of the neper and bel formed by attaching SI
+28

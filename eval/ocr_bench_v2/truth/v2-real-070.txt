@@ -1,0 +1,45 @@
+Guide for the Use of the International System of Units (SI)
+36
+Table 13. Greek alphabet in roman and italic type
+Greek Letter Name Roman Italic
+alpha Α α Α α
+beta Β β Β β
+gamma Γ γ Γ γ
+delta Δ δ Δ δ
+epsilon Ε ε Ε ε
+zeta Ζ ζ Ζ ζ
+eta Η η Η η
+theta Θ, Ө(a)
+θ, ϑ (b) Θ, Ө(a) θ, ϑ(b)
+iota Ι ι Ι i
+kappa Κ κ, ϰ (β) Κ κ, ϰ
+(b)
+lambda Λ λ Λ λ
+mu Μ μ Μ μ
+nu Ν ν Ν ν
+xi Ξ ξ Ξ ξ
+omicron Ο ο Ο ο
+pi Π π, ϖ(b) Π π, ϖ(b)
+rho Ρ ρ Ρ ρ
+sigma Σ σ Σ σ
+tau Τ τ Τ τ
+upsilon Υ υ Υ υ
+phi Φ ϕ, φ Φ φ, φ
+chi Χ χ Χ χ
+psi Ψ ψ Ψ ψ
+omega Ω ω Ω ω
+(a) ISO (see Ref. [4: ISO 31-0]) gives only the first of these two letters.
+(b) ISO (see Ref. [4: ISO 31-0]) gives these two letters in the reverse order.
+10.4 Symbols for the elements
+The following two sections give the rules and style conventions for the symbols for the elements.
+10.4.1 Typeface and punctuation for element symbols
+Symbols for the elements are normally printed in roman type without regard to the type used in the
+surrounding text (see Sec. 10.2.3). They are not followed by a period unless at the end of a sentence.
+10.4.2 Subscripts and superscripts on element symbols
+The nucleon number (mass number) of a nuclide is indicated in the left superscript position: 28Si.
+The number of atoms in a molecule of a particular nuclide is shown in the right subscript
+position: 1
+H2.
+The proton number (atomic number) is indicated in the left subscript position: 29Cu.
+The state of ionization or excitation is indicated in the right superscript position, some examples of
+which are as follows:
