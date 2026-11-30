@@ -92,6 +92,42 @@ def load_engine():
     return ocr
 
 
+# ----------------------------------------------------------------- checkpoint (run plumbing only; never changes scoring)
+class Checkpoint:
+    """Append-only per-call cache so a long run can be resumed after a host/tool time limit.
+    Keyed by manifest sha256 + engine file sha256 + timeout; a mismatch refuses to resume."""
+
+    def __init__(self, label: str, key: dict, resume: bool):
+        RESULTS.mkdir(exist_ok=True)
+        self.path = RESULTS / f"{label}.ckpt.tmp"
+        self.done: dict[str, dict] = {}
+        if self.path.exists():
+            if not resume:
+                raise SystemExit(f"checkpoint {self.path.name} exists: pass --resume to continue it, or delete it to start over")
+            lines = self.path.read_text(encoding="utf-8").splitlines()
+            head = json.loads(lines[0]) if lines else {}
+            if head.get("key") != key:
+                raise SystemExit(f"REFUSING TO RESUME: checkpoint key {head.get('key')} != current {key}")
+            for ln in lines[1:]:
+                try:
+                    rec = json.loads(ln)
+                except json.JSONDecodeError:
+                    break  # torn last line from a killed run: recompute from here
+                self.done[rec["id"]] = rec["call"]
+            self.f = self.path.open("a", encoding="utf-8")
+        else:
+            self.f = self.path.open("w", encoding="utf-8")
+            self.f.write(json.dumps({"key": key}) + "\n"); self.f.flush()
+
+    def get(self, cid, fn):
+        if cid in self.done:
+            return self.done[cid]
+        call = fn()
+        self.f.write(json.dumps({"id": cid, "call": call}, ensure_ascii=False, default=str) + "\n"); self.f.flush()
+        self.done[cid] = call
+        return call
+
+
 # ----------------------------------------------------------------- calls
 def call_ocr(ocr, data: bytes, timeout_s: float) -> dict:
     t0 = time.perf_counter()
@@ -152,25 +188,29 @@ def run(args):
     st = ocr.status()
     print("engine status:", json.dumps(st, default=str))
 
+    eng_sha = {f: sha((ROOT / "engine" / "ingest" / f).read_bytes()) for f in ("ocr.py", "pdf.py", "photo.py", "document.py")}
+    ck = Checkpoint(args.label, {"manifest": man_sha, "engine_files": eng_sha, "timeout": args.timeout,
+                                 "limit": args.limit, "network_blocked": not args.allow_network}, args.resume)
+    print(f"checkpoint {ck.path.name}: {len(ck.done)} calls reused", flush=True)
     items = man["items"][: args.limit] if args.limit else man["items"]
     by_id = {i["id"]: i for i in items}
     rows, outputs, calls = [], {}, []
     for k, it in enumerate(items, 1):
         data = (HERE / it["file"]).read_bytes()
         truth = (HERE / it["truth_file"]).read_text(encoding="utf-8")
-        call = call_ocr(ocr, data, args.timeout)
+        call = ck.get(it["id"], lambda: call_ocr(ocr, data, args.timeout))
         calls.append(call)
         rows.append(score_item(it, call, truth))
         outputs[it["id"]] = call["text"]
-        if k % 20 == 0:
-            print(f"  in_scope {k}/{len(items)} pass so far {sum(r['passed'] for r in rows)}")
+        print(f"  in_scope {k}/{len(items)} {it['id']} {call['status']} {call['wall_s']:.1f}s pass so far {sum(r['passed'] for r in rows)}", flush=True)
 
     # ---- out of scope
     oos_rows, oos_items = [], man["out_of_scope_items"][: args.limit] if args.limit else man["out_of_scope_items"]
     for it in oos_items:
         data = (HERE / it["file"]).read_bytes()
         truth = (HERE / it["truth_file"]).read_text(encoding="utf-8")
-        call = call_ocr(ocr, data, args.timeout)
+        call = ck.get(it["id"], lambda: call_ocr(ocr, data, args.timeout))
+        print(f"  oos {it['id']} {call['status']} {call['wall_s']:.1f}s", flush=True)
         calls.append(call)
         cl = M.classify_out_of_scope(truth, call["text"], call["status"])
         oos_rows.append({"id": it["id"], "category": it["category"], **cl, "status": call["status"], "error": call.get("error"),
@@ -184,38 +224,47 @@ def run(args):
         from engine.ingest.document import ingest
         for d in man["pdf_e2e_items"]:
             data = (HERE / d["file"]).read_bytes()
-            t0 = time.perf_counter()
-            doc, err = None, None
-            try:
-                doc = ingest(data, filename=d["filename"])
-            except IngestError as e:
-                err = f"IngestError:{getattr(e, 'status', '')}:{str(e)[:160]}"
-            except Exception as e:
-                err = f"{type(e).__name__}:{str(e)[:160]}"
-            wall = time.perf_counter() - t0
+
+            def run_doc(data=data, d=d):
+                t0 = time.perf_counter()
+                doc, err = None, None
+                try:
+                    doc = ingest(data, filename=d["filename"])
+                except IngestError as e:
+                    err = f"IngestError:{getattr(e, 'status', '')}:{str(e)[:160]}"
+                except Exception as e:
+                    err = f"{type(e).__name__}:{str(e)[:160]}"
+                wall = time.perf_counter() - t0
+                page_text: dict[int, str] = defaultdict(str)
+                non_local = 0
+                if doc is not None:
+                    for s in doc.segments:
+                        kind = getattr(s.kind, "value", s.kind)
+                        if kind == "ocr" and s.page:
+                            page_text[s.page] += doc.text[s.start:s.end] + "\n"
+                            if getattr(s, "derived_by", None) not in (None, "local_ocr"):
+                                non_local += 1
+                return {"err": err, "wall": wall, "page_text": {str(k): v for k, v in page_text.items()}, "non_local": non_local,
+                        "limitations": [str(x) for x in list(getattr(doc, "limitations", []) or [])[:5]] if doc is not None else None,
+                        "derivation_method": str(getattr(getattr(doc, "derivation", None), "method", None)) if doc is not None else None}
+
+            res = ck.get(d["id"], run_doc)
+            err, wall, non_local = res["err"], res["wall"], res["non_local"]
+            page_text = {int(k): v for k, v in res["page_text"].items()}
+            print(f"  pdf {d['id']} err={err} {wall:.1f}s pages_with_ocr={sorted(page_text)}", flush=True)
             calls.append({"status": "error" if err else "ok", "wall_s": wall})
-            page_text: dict[int, str] = defaultdict(str)
-            non_local = 0
-            if doc is not None:
-                for s in doc.segments:
-                    kind = getattr(s.kind, "value", s.kind)
-                    if kind == "ocr" and s.page:
-                        page_text[s.page] += doc.text[s.start:s.end] + "\n"
-                        if getattr(s, "derived_by", None) not in (None, "local_ocr"):
-                            non_local += 1
             doc_rows.append({"id": d["id"], "source": d["source"], "error": err, "wall_s": round(wall, 2), "n_pages": d["n_pages"],
                              "ocr_pages_found": sorted(page_text), "non_local_segments": non_local,
-                             "limitations": list(getattr(doc, "limitations", []) or [])[:5] if doc is not None else None,
-                             "derivation_method": getattr(getattr(doc, "derivation", None), "method", None) if doc is not None else None})
-            for p in d["pages"]:
+                             "limitations": res["limitations"], "derivation_method": res["derivation_method"]})
+            for pos, p in enumerate(d["pages"], 1):  # position in the e2e PDF; p["page"] is the SOURCE page (None for synthetic)
                 truth = (HERE / p["truth_file"]).read_text(encoding="utf-8")
                 if err:
                     call = {"status": "error", "text": None, "wall_s": wall / d["n_pages"], "error": err}
-                elif p["page"] in page_text and page_text[p["page"]].strip():
-                    call = {"status": "ok", "text": page_text[p["page"]], "wall_s": wall / d["n_pages"]}
+                elif pos in page_text and page_text[pos].strip():
+                    call = {"status": "ok", "text": page_text[pos], "wall_s": wall / d["n_pages"]}
                 else:
                     call = {"status": "unreadable", "text": None, "wall_s": wall / d["n_pages"], "error": "no OCR segment text for page"}
-                r = score_item({"id": f"{d['id']}-p{p['page']}"}, call, truth)
+                r = score_item({"id": f"{d['id']}-p{pos}"}, call, truth)
                 r["source"] = p["source"]
                 e2e_rows.append(r)
                 outputs[r["id"]] = call["text"]
@@ -309,4 +358,5 @@ if __name__ == "__main__":
     ap.add_argument("--allow-uncommitted", action="store_true")
     ap.add_argument("--check-only", action="store_true", help="verify manifest/data hashes and exit; never calls the engine")
     ap.add_argument("--expect-manifest-sha", default=None)
+    ap.add_argument("--resume", action="store_true", help="continue results/<label>.ckpt.tmp from an interrupted run (same manifest, engine file and timeout)")
     run(ap.parse_args())
