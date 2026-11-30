@@ -1,0 +1,195 @@
+dev-000 clean True 1.0 []
+dev-001 rotation90 True 1.0 []
+dev-002 rotation180 True 1.0 []
+dev-003 rotation270 True 1.0 []
+dev-004 skew7 True 1.0 []
+dev-005 skew-6 True 1.0 []
+dev-006 blur True 1.0 []
+dev-007 noise True 1.0 []
+dev-008 jpeg True 1.0 []
+dev-009 low_contrast True 1.0 []
+dev-010 small_text True 1.0 []
+dev-011 combined True 0.959 []
+dev-012 clean True 1.0 []
+dev-013 rotation90 True 1.0 []
+dev-014 rotation180 True 1.0 []
+dev-015 rotation270 True 1.0 []
+dev-016 skew7 True 1.0 []
+dev-017 skew-6 True 1.0 []
+dev-018 blur True 1.0 []
+dev-019 noise True 1.0 []
+dev-020 jpeg True 1.0 []
+dev-021 low_contrast True 1.0 []
+dev-022 small_text True 1.0 []
+dev-023 combined True 0.973 []
+dev-024 clean True 1.0 []
+dev-025 rotation90 True 1.0 []
+dev-026 rotation180 True 1.0 []
+dev-027 rotation270 True 1.0 []
+dev-028 skew7 True 1.0 []
+dev-029 skew-6 True 1.0 []
+dev-030 blur True 1.0 []
+dev-031 noise True 1.0 []
+dev-032 jpeg True 1.0 []
+dev-033 low_contrast True 1.0 []
+dev-034 small_text True 1.0 []
+dev-035 combined True 1.0 []
+dev-036 clean True 1.0 []
+dev-037 rotation90 True 1.0 []
+dev-038 rotation180 True 1.0 []
+dev-039 rotation270 True 1.0 []
+dev-040 skew7 True 1.0 []
+dev-041 skew-6 True 1.0 []
+dev-042 blur True 1.0 []
+dev-043 noise True 1.0 []
+dev-044 jpeg True 1.0 []
+dev-045 low_contrast True 1.0 []
+dev-046 small_text True 1.0 []
+dev-047 combined True 0.959 []
+dev-048 clean True 1.0 []
+dev-049 rotation90 True 1.0 []
+dev-050 rotation180 True 1.0 []
+dev-051 rotation270 True 1.0 []
+dev-052 skew7 True 1.0 []
+dev-053 skew-6 True 1.0 []
+dev-054 blur True 1.0 []
+dev-055 noise True 1.0 []
+dev-056 jpeg True 1.0 []
+dev-057 low_contrast True 1.0 []
+dev-058 small_text True 1.0 []
+dev-059 combined True 1.0 []
+dev-060 clean True 1.0 []
+dev-061 rotation90 True 1.0 []
+dev-062 rotation180 True 1.0 []
+dev-063 rotation270 True 1.0 []
+dev-064 skew7 True 1.0 []
+dev-065 skew-6 True 1.0 []
+dev-066 blur True 1.0 []
+dev-067 noise True 1.0 []
+dev-068 jpeg True 1.0 []
+dev-069 low_contrast True 1.0 []
+dev-070 small_text True 1.0 []
+dev-071 combined False 0.973 ['st-4471']
+{
+  "n": 72,
+  "passes": 71,
+  "rate": 0.9861111111111112,
+  "wilson95": [
+    0.9254339785252411,
+    0.997544048117094
+  ],
+  "availability": 1.0,
+  "p50": 1.9501244999992196,
+  "p95": 5.988179399995715,
+  "critical_recall": 0.9989316239316239,
+  "mean_cer": 0.02931397367240314,
+  "breakdown": {
+    "degradation": {
+      "blur": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 1.6137783499943907,
+        "p95": 2.2537262000114424
+      },
+      "clean": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 1.7417111000031582,
+        "p95": 9.249111800003448
+      },
+      "combined": {
+        "n": 6,
+        "passes": 5,
+        "rate": 0.8333333333333334,
+        "p50": 1.5446528000029502,
+        "p95": 2.0201436999923317
+      },
+      "jpeg": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 1.3924289499991573,
+        "p95": 2.050863299999037
+      },
+      "low_contrast": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 1.6709775499984971,
+        "p95": 1.8418416000058642
+      },
+      "noise": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 1.513479749999533,
+        "p95": 1.862182999990182
+      },
+      "rotation180": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 4.128588400002627,
+        "p95": 9.527801900010672
+      },
+      "rotation270": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 3.6247891499951947,
+        "p95": 5.988179399995715
+      },
+      "rotation90": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 3.9038742999982787,
+        "p95": 8.344916700007161
+      },
+      "skew-6": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 4.6057630499999505,
+        "p95": 5.1064123999967705
+      },
+      "skew7": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 4.516415749996668,
+        "p95": 5.798656700004358
+      },
+      "small_text": {
+        "n": 6,
+        "passes": 6,
+        "rate": 1.0,
+        "p50": 1.3440060499924584,
+        "p95": 1.9734911999985343
+      }
+    },
+    "source": {
+      "synthetic": {
+        "n": 72,
+        "passes": 71,
+        "rate": 0.9861111111111112,
+        "p50": 1.9501244999992196,
+        "p95": 5.988179399995715
+      }
+    }
+  },
+  "engine": {
+    "ok": true,
+    "engine": "windows.media.ocr",
+    "engine_version": "Windows 10.0.26200; winrt-runtime 4.2.1; OCR 4!10.0.28000.2957",
+    "languages": [
+      "en-GB",
+      "en-US",
+      "fr-CA",
+      "zh-Hans-CN"
+    ],
+    "reason": null
+  }
+}

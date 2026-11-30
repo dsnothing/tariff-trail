@@ -21,11 +21,17 @@ export type Start = number;
 export type End = number;
 export type SegmentKind = 'text' | 'ocr' | 'visible_text' | 'observation' | 'limitation';
 export type Page = number | null;
+export type DerivedBy = ('local_ocr' | 'provider_ocr' | 'provider_vision') | null;
 export type Segments = TextSegment[];
-export type Method = 'none' | 'html_to_text' | 'pdf_text_layer' | 'provider_ocr' | 'provider_vision' | 'mixed';
+export type Method =
+  'none' | 'html_to_text' | 'pdf_text_layer' | 'provider_ocr' | 'provider_vision' | 'local_ocr' | 'mixed';
 export type Provider = string | null;
 export type Model = string | null;
 export type At = string | null;
+export type Engine = string | null;
+export type EngineVersion = string | null;
+export type Language = string | null;
+export type Local = boolean | null;
 export type Limitations = string[];
 export type HasOriginal = boolean;
 
@@ -56,10 +62,15 @@ export interface TextSegment {
   end: End;
   kind: SegmentKind;
   page?: Page;
+  derived_by?: DerivedBy;
 }
 export interface Derivation {
   method: Method;
   provider?: Provider;
   model?: Model;
   at?: At;
+  engine?: Engine;
+  engine_version?: EngineVersion;
+  language?: Language;
+  local?: Local;
 }

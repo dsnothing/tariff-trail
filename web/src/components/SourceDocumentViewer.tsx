@@ -164,7 +164,7 @@ function formatOriginLabel(doc: SourceDocument): string {
     const model = doc.derivation?.model?.trim();
     return model
       ? `Product photo — described by ${model}`
-      : 'Product photo — model description';
+      : 'Product photo';
   }
   return 'Pasted text';
 }

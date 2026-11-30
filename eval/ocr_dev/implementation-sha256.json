@@ -1,0 +1,48 @@
+{
+  "role": "Codex L3 builder",
+  "skills": [
+    "karpathy-guidelines",
+    "pdf",
+    "systematic-debugging"
+  ],
+  "capability_gaps": [
+    "Windows-only recognizer; installed OCR language required",
+    "Independent evaluator data intentionally inaccessible"
+  ],
+  "constraints": [
+    "No eval/ocr_bench access",
+    "No provider requests or secrets reads",
+    "No git writes or server restarts"
+  ],
+  "files": {
+    "engine/ingest/ocr.py": "66392ebe671a147e7767c6b910da24c0c1a67e48a8f47cb877c7f7239ca1f74a",
+    "engine/ingest/pdf.py": "99637d520d44bab620936c5de3309112109c8da929837d5729d94baa5a85af3f",
+    "engine/ingest/photo.py": "92665d46a070f021af0543cd6f17ff58e1eb4f55ab2131eb969d65e569b98a44",
+    "contracts/models.py": "99f3dcaf4addef522b8648078b4ca4e35f557573784ff80abead730fec7f6c81",
+    "contracts/schemas/SourceDocument.schema.json": "9fda987933d1fc94703d839838618e86ed24ebcd39eb4e1253423246025b5d39",
+    "requirements.txt": "e12588fe8e05916721db153274a32d68a484cbd3238f44b4f7180928fd9a5059",
+    "README.md": "267f2dbbae142c7d93da44a633055462cb768fde9a74d66480427768002f2b7c",
+    "tests/test_ocr10.py": "e657f373a938fa7ba66c7be8815be269fc9cb7388d989162eb2cbcc41848e354",
+    "tests/test_ingestion08.py": "96c26a7877dd79cdc68c1ad041646894fb608839be6fefc997006d3c46a6696d",
+    "web/src/components/SourceDocumentViewer.tsx": "b2a8e6f6f602a8781be187e37a1fa62a22e2618e93df992da837938bad9f062e",
+    "web/src/types/generated/SourceDocument.ts": "0fa7ebfb41332cb989e062e0c3204e138649c7e08ac643632a4fe3c699164328",
+    "eval/ocr_dev/generate.py": "693b5b2b80612f7bc2863c99b4b0e1946a8c912c1dc7706f0addadf1eb444da9",
+    "eval/ocr_dev/run.py": "33e763d429b795eda557be27e7e664e86f738598d3ab58555bd41fce90f2854f",
+    "eval/ocr_dev/score.py": "de304cc62f02bd317adbd9dbbc4f70506435caf713cb32746fb8dad99cd531e1",
+    "eval/ocr_dev/manifest.json": "b05fecce7304668cc14eb007e40e5fee9a7f1675523c0029f6da0af338c25781",
+    "handoffs/CODEX-10.md": "4c196a00368f56efb4592e57575e4b28c7aa39b4ce374f43e901f8aa7d769a45"
+  },
+  "instruction_paths": [
+    "briefs/ocr-10-plan.md",
+    "../../hub/WORKFLOW.md",
+    "../../hub/BOARD.md",
+    "C:/Users/ds980_ugnlatu/OneDrive/Documents/ChatGPT/Skills & Efficiency/USER-PREFERENCES.md",
+    "C:/Users/ds980_ugnlatu/OneDrive/Documents/ChatGPT/Skills & Efficiency/CONTEXT-POLICY.md",
+    "C:/Users/ds980_ugnlatu/OneDrive/Documents/ChatGPT/Skills & Efficiency/WORKFORCE-SKILLS.md"
+  ],
+  "skill_paths": [
+    "C:/Users/ds980_ugnlatu/.agents/skills/karpathy-guidelines/SKILL.md",
+    "C:/Users/ds980_ugnlatu/.agents/skills/pdf/SKILL.md",
+    "C:/Users/ds980_ugnlatu/.agents/skills/systematic-debugging/SKILL.md"
+  ]
+}

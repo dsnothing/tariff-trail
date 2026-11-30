@@ -1,0 +1,156 @@
+dev-000 clean True 1.0 []
+dev-001 rotation90 True 1.0 []
+dev-002 rotation180 True 1.0 []
+dev-003 rotation270 True 1.0 []
+dev-004 skew7 True 1.0 []
+dev-005 skew-6 True 1.0 []
+dev-006 blur True 1.0 []
+dev-007 noise True 1.0 []
+dev-008 jpeg True 1.0 []
+dev-009 low_contrast True 1.0 []
+dev-010 small_text True 1.0 []
+dev-011 combined True 0.973 []
+dev-012 clean True 1.0 []
+dev-013 rotation90 True 1.0 []
+dev-014 rotation180 True 1.0 []
+dev-015 rotation270 True 1.0 []
+dev-016 skew7 True 1.0 []
+dev-017 skew-6 True 1.0 []
+dev-018 blur True 1.0 []
+dev-019 noise True 1.0 []
+dev-020 jpeg True 1.0 []
+dev-021 low_contrast True 1.0 []
+dev-022 small_text True 1.0 []
+dev-023 combined False 0.946 ['65%', 'st-4423']
+dev-024 clean True 1.0 []
+dev-025 rotation90 True 1.0 []
+dev-026 rotation180 True 1.0 []
+dev-027 rotation270 True 1.0 []
+dev-028 skew7 True 1.0 []
+dev-029 skew-6 True 1.0 []
+dev-030 blur True 1.0 []
+dev-031 noise True 1.0 []
+dev-032 jpeg True 1.0 []
+dev-033 low_contrast True 1.0 []
+dev-034 small_text True 1.0 []
+dev-035 combined False 0.986 ['65%']
+dev-036 clean True 1.0 []
+dev-037 rotation90 True 1.0 []
+dev-038 rotation180 True 0.986 []
+dev-039 rotation270 True 1.0 []
+dev-040 skew7 True 1.0 []
+dev-041 skew-6 True 1.0 []
+dev-042 blur True 1.0 []
+dev-043 noise True 1.0 []
+dev-044 jpeg True 1.0 []
+dev-045 low_contrast True 1.0 []
+dev-046 small_text True 1.0 []
+dev-047 combined False 0.973 ['65%']
+dev-048 clean True 1.0 []
+dev-049 rotation90 True 1.0 []
+dev-050 rotation180 True 0.986 []
+dev-051 rotation270 True 1.0 []
+dev-052 skew7 True 1.0 []
+dev-053 skew-6 True 1.0 []
+dev-054 blur True 1.0 []
+dev-055 noise True 1.0 []
+dev-056 jpeg True 1.0 []
+dev-057 low_contrast True 1.0 []
+dev-058 small_text True 1.0 []
+dev-059 combined False 0.944 ['35%', '65%', 'st-4459']
+dev-060 clean True 1.0 []
+dev-061 rotation90 True 1.0 []
+dev-062 rotation180 True 1.0 []
+dev-063 rotation270 True 1.0 []
+dev-064 skew7 True 1.0 []
+dev-065 skew-6 True 1.0 []
+dev-066 blur True 1.0 []
+dev-067 noise True 1.0 []
+dev-068 jpeg True 1.0 []
+dev-069 low_contrast True 1.0 []
+dev-070 small_text True 1.0 []
+dev-071 combined False 0.944 ['65%']
+{
+  "n": 72,
+  "passes": 67,
+  "rate": 0.9305555555555556,
+  "wilson95": [
+    0.8475202051632678,
+    0.9699746184342293
+  ],
+  "availability": 1.0,
+  "p50": 2.286257299994759,
+  "p95": 5.259821700004977,
+  "critical_recall": 0.9914529914529915,
+  "mean_cer": 0.02710123065169759,
+  "breakdown": {
+    "degradation": {
+      "blur": {
+        "n": 6,
+        "passes": 6
+      },
+      "clean": {
+        "n": 6,
+        "passes": 6
+      },
+      "combined": {
+        "n": 6,
+        "passes": 1
+      },
+      "jpeg": {
+        "n": 6,
+        "passes": 6
+      },
+      "low_contrast": {
+        "n": 6,
+        "passes": 6
+      },
+      "noise": {
+        "n": 6,
+        "passes": 6
+      },
+      "rotation180": {
+        "n": 6,
+        "passes": 6
+      },
+      "rotation270": {
+        "n": 6,
+        "passes": 6
+      },
+      "rotation90": {
+        "n": 6,
+        "passes": 6
+      },
+      "skew-6": {
+        "n": 6,
+        "passes": 6
+      },
+      "skew7": {
+        "n": 6,
+        "passes": 6
+      },
+      "small_text": {
+        "n": 6,
+        "passes": 6
+      }
+    },
+    "source": {
+      "synthetic": {
+        "n": 72,
+        "passes": 67
+      }
+    }
+  },
+  "engine": {
+    "ok": true,
+    "engine": "windows.media.ocr",
+    "engine_version": "Windows 10.0.26200; winrt-runtime 4.2.1; OCR 4!10.0.28000.2957",
+    "languages": [
+      "en-GB",
+      "en-US",
+      "fr-CA",
+      "zh-Hans-CN"
+    ],
+    "reason": null
+  }
+}

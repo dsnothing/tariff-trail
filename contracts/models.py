@@ -132,13 +132,18 @@ class TextSegment(_Model):
     end: int = Field(ge=0)
     kind: SegmentKind
     page: int | None = Field(default=None, ge=1)  # 1-based PDF page, if any
+    derived_by: Literal['local_ocr', 'provider_ocr', 'provider_vision'] | None = None
 
 
 class Derivation(_Model):
-    method: Literal["none", "html_to_text", "pdf_text_layer", "provider_ocr", "provider_vision", "mixed"]
+    method: Literal["none", "html_to_text", "pdf_text_layer", "provider_ocr", "provider_vision", "local_ocr", "mixed"]
     provider: str | None = None  # e.g. "google"; set whenever a model produced text
     model: str | None = None
     at: datetime | None = None
+    engine: str | None = None
+    engine_version: str | None = None
+    language: str | None = None
+    local: bool | None = None
 
 
 class SourceDocument(_Model):

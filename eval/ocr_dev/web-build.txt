@@ -1,0 +1,18 @@
+
+> tariff-trail-web@0.1.0 build
+> npm run generate:types && tsc -b && vite build
+
+
+> tariff-trail-web@0.1.0 generate:types
+> node scripts/generate-types.mjs
+
+Generated 9 TypeScript contract files and synced 4 fixtures.
+vite v6.4.6 building for production...
+transforming...
+✓ 46 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.81 kB │ gzip:  0.45 kB
+dist/assets/index-RLhLcI3b.css   20.40 kB │ gzip:  4.55 kB
+dist/assets/index-DZtsyJKE.js   312.71 kB │ gzip: 95.32 kB
+✓ built in 1.71s

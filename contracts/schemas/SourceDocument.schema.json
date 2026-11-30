@@ -10,6 +10,7 @@
             "pdf_text_layer",
             "provider_ocr",
             "provider_vision",
+            "local_ocr",
             "mixed"
           ],
           "title": "Method",
@@ -51,6 +52,54 @@
           ],
           "default": null,
           "title": "At"
+        },
+        "engine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine"
+        },
+        "engine_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine Version"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "local": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Local"
         }
       },
       "required": [
@@ -123,6 +172,23 @@
           ],
           "default": null,
           "title": "Page"
+        },
+        "derived_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "local_ocr",
+                "provider_ocr",
+                "provider_vision"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Derived By"
         }
       },
       "required": [

@@ -1,0 +1,650 @@
+[
+  {
+    "id": "dev-000",
+    "file": "items/item-000.png",
+    "truth": "Product specification - Item 21\nStyle ST-4400 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 170 gsm\nWidth: 120 cm Length: 80 cm\nNet weight: 2.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "clean",
+    "layout": "label",
+    "sha256": "52f68dfc432460a5772b76bade475cf7ea9977f813a888aaf0e51581bba434f1"
+  },
+  {
+    "id": "dev-001",
+    "file": "items/item-001.png",
+    "truth": "Product specification - Item 22\nStyle ST-4401 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 171 gsm\nWidth: 121 cm Length: 81 cm\nNet weight: 3.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation90",
+    "layout": "label",
+    "sha256": "1596970859d0b0f25cf362282adef57aacde4ada4b0437665783bbb47a44b4c6"
+  },
+  {
+    "id": "dev-002",
+    "file": "items/item-002.png",
+    "truth": "Product specification - Item 23\nStyle ST-4402 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 172 gsm\nWidth: 122 cm Length: 82 cm\nNet weight: 4.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation180",
+    "layout": "label",
+    "sha256": "c4688f29819424d266dbf689b608dc3fa6abd1162dbd5cbf25df9b208d8ca618"
+  },
+  {
+    "id": "dev-003",
+    "file": "items/item-003.png",
+    "truth": "Product specification - Item 24\nStyle ST-4403 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 173 gsm\nWidth: 123 cm Length: 83 cm\nNet weight: 5.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation270",
+    "layout": "table",
+    "sha256": "a8b8b407005ebe02e216f5663dd43ee228b3cf45376194d8855b39ed705a14b3"
+  },
+  {
+    "id": "dev-004",
+    "file": "items/item-004.png",
+    "truth": "Product specification - Item 25\nStyle ST-4404 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 174 gsm\nWidth: 124 cm Length: 84 cm\nNet weight: 6.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew7",
+    "layout": "table",
+    "sha256": "40d91a22512fbb11ce1169cae9a6cd9929834b0493601390e614842440e62d21"
+  },
+  {
+    "id": "dev-005",
+    "file": "items/item-005.png",
+    "truth": "Product specification - Item 26\nStyle ST-4405 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 175 gsm\nWidth: 125 cm Length: 85 cm\nNet weight: 7.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew-6",
+    "layout": "table",
+    "sha256": "eb3e52808e985142f3394a46087382ccb95f699fcccba1f3cc0be2755bb1260b"
+  },
+  {
+    "id": "dev-006",
+    "file": "items/item-006.png",
+    "truth": "Product specification - Item 27\nStyle ST-4406 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 176 gsm\nWidth: 126 cm Length: 86 cm\nNet weight: 8.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "blur",
+    "layout": "columns",
+    "sha256": "e4087ea9714528e7fef5eb0c350bf7a0aeed53c8502d3298db12c5c1c0bf8419"
+  },
+  {
+    "id": "dev-007",
+    "file": "items/item-007.png",
+    "truth": "Product specification - Item 28\nStyle ST-4407 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 177 gsm\nWidth: 127 cm Length: 87 cm\nNet weight: 9.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "noise",
+    "layout": "columns",
+    "sha256": "5df6b5f77d8da09a16de6144c762b602f291a4ee5362c8394e3e07e525df034e"
+  },
+  {
+    "id": "dev-008",
+    "file": "items/item-008.jpg",
+    "truth": "Product specification - Item 29\nStyle ST-4408 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 178 gsm\nWidth: 128 cm Length: 88 cm\nNet weight: 10.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "jpeg",
+    "layout": "columns",
+    "sha256": "e395d29ee34a78c33b0d6b3abc000978f3e0029b56f8250ba44f305274b77511"
+  },
+  {
+    "id": "dev-009",
+    "file": "items/item-009.png",
+    "truth": "Product specification - Item 30\nStyle ST-4409 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 179 gsm\nWidth: 129 cm Length: 89 cm\nNet weight: 11.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "low_contrast",
+    "layout": "label",
+    "sha256": "71ffdfbb670e59b67cee06e55dc7bbf5eece427a7e76aa7e4810807fa9817f45"
+  },
+  {
+    "id": "dev-010",
+    "file": "items/item-010.png",
+    "truth": "Product specification - Item 31\nStyle ST-4410 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 180 gsm\nWidth: 130 cm Length: 90 cm\nNet weight: 12.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "small_text",
+    "layout": "label",
+    "sha256": "2afaea211afa616ce78b7d6530f31980f85c0243ee8c60aac679af8a7a54c1e9"
+  },
+  {
+    "id": "dev-011",
+    "file": "items/item-011.jpg",
+    "truth": "Product specification - Item 32\nStyle ST-4411 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 181 gsm\nWidth: 131 cm Length: 91 cm\nNet weight: 13.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "combined",
+    "layout": "label",
+    "sha256": "df77eb03315f2420a211fb337047449e43c9abacddd405702ae84db926ed2da0"
+  },
+  {
+    "id": "dev-012",
+    "file": "items/item-012.png",
+    "truth": "Product specification - Item 33\nStyle ST-4412 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 182 gsm\nWidth: 132 cm Length: 92 cm\nNet weight: 14.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "clean",
+    "layout": "table",
+    "sha256": "75830ffa14e7b503f26a93593c65da6a8d133d67f9e977c939f1f48c443d7047"
+  },
+  {
+    "id": "dev-013",
+    "file": "items/item-013.png",
+    "truth": "Product specification - Item 34\nStyle ST-4413 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 183 gsm\nWidth: 133 cm Length: 93 cm\nNet weight: 15.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation90",
+    "layout": "table",
+    "sha256": "344aa197c26f76f87b8323d25e1b2b4b6edac9fba0ad2e42d27722c9600d5e74"
+  },
+  {
+    "id": "dev-014",
+    "file": "items/item-014.png",
+    "truth": "Product specification - Item 35\nStyle ST-4414 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 184 gsm\nWidth: 134 cm Length: 94 cm\nNet weight: 16.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation180",
+    "layout": "table",
+    "sha256": "897b586e8da6dc443d295c5e19bcc753994b3aae44a4eeffdce664ff0c38033e"
+  },
+  {
+    "id": "dev-015",
+    "file": "items/item-015.png",
+    "truth": "Product specification - Item 36\nStyle ST-4415 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 185 gsm\nWidth: 135 cm Length: 95 cm\nNet weight: 17.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation270",
+    "layout": "columns",
+    "sha256": "b23dfb517ad040492c6795fd60da28a2306df8fd4dd81f358d4ad6d5a95a4a05"
+  },
+  {
+    "id": "dev-016",
+    "file": "items/item-016.png",
+    "truth": "Product specification - Item 37\nStyle ST-4416 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 186 gsm\nWidth: 136 cm Length: 96 cm\nNet weight: 18.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew7",
+    "layout": "columns",
+    "sha256": "3d36308ea85f310374130cc24fdbf0f4848a2775f4ad04f4967e2736d22dc475"
+  },
+  {
+    "id": "dev-017",
+    "file": "items/item-017.png",
+    "truth": "Product specification - Item 38\nStyle ST-4417 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 187 gsm\nWidth: 137 cm Length: 97 cm\nNet weight: 19.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew-6",
+    "layout": "columns",
+    "sha256": "8df6b53aa06e8890006480e05e6cf05be7d3c01e4d4b1630aa003cc5c4508401"
+  },
+  {
+    "id": "dev-018",
+    "file": "items/item-018.png",
+    "truth": "Product specification - Item 39\nStyle ST-4418 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 188 gsm\nWidth: 138 cm Length: 98 cm\nNet weight: 20.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "blur",
+    "layout": "label",
+    "sha256": "04f9c7ebac2a18f04ed055fa93f0fb38385f7ff83cb7b54c2f0422cc224d4d9f"
+  },
+  {
+    "id": "dev-019",
+    "file": "items/item-019.png",
+    "truth": "Product specification - Item 40\nStyle ST-4419 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 189 gsm\nWidth: 139 cm Length: 99 cm\nNet weight: 21.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "noise",
+    "layout": "label",
+    "sha256": "c9575d2b37a06f1d3b2cc5c61a42e1701435d4159eb1a941f442756f03c75e90"
+  },
+  {
+    "id": "dev-020",
+    "file": "items/item-020.jpg",
+    "truth": "Product specification - Item 41\nStyle ST-4420 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 190 gsm\nWidth: 140 cm Length: 100 cm\nNet weight: 22.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "jpeg",
+    "layout": "label",
+    "sha256": "61a76384477546937055013cea34bca289b7bf7bf100019dc660d3d1c9da1273"
+  },
+  {
+    "id": "dev-021",
+    "file": "items/item-021.png",
+    "truth": "Product specification - Item 42\nStyle ST-4421 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 191 gsm\nWidth: 141 cm Length: 101 cm\nNet weight: 23.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "low_contrast",
+    "layout": "table",
+    "sha256": "572ff50f0a4cefe1c01d50aefbd8a69b0dda5b452dfbf4113d20c86f2f9644be"
+  },
+  {
+    "id": "dev-022",
+    "file": "items/item-022.png",
+    "truth": "Product specification - Item 43\nStyle ST-4422 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 192 gsm\nWidth: 142 cm Length: 102 cm\nNet weight: 24.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "small_text",
+    "layout": "table",
+    "sha256": "6dde551ae0bc750c149747b33e5f7a0e9a3cdcc0abbff79b0aec41c58b692e94"
+  },
+  {
+    "id": "dev-023",
+    "file": "items/item-023.jpg",
+    "truth": "Product specification - Item 44\nStyle ST-4423 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 193 gsm\nWidth: 143 cm Length: 103 cm\nNet weight: 25.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "combined",
+    "layout": "table",
+    "sha256": "e38c4677a85978b6c9da1670e4e81edaad62fe5bc3984633156d371cbb81ac38"
+  },
+  {
+    "id": "dev-024",
+    "file": "items/item-024.png",
+    "truth": "Product specification - Item 45\nStyle ST-4424 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 194 gsm\nWidth: 144 cm Length: 104 cm\nNet weight: 26.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "clean",
+    "layout": "columns",
+    "sha256": "7c25bf259dfd176091bf39c457fc33742b7d8931b47999bcdc0341f5cf45b34a"
+  },
+  {
+    "id": "dev-025",
+    "file": "items/item-025.png",
+    "truth": "Product specification - Item 46\nStyle ST-4425 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 195 gsm\nWidth: 145 cm Length: 105 cm\nNet weight: 27.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation90",
+    "layout": "columns",
+    "sha256": "4ae9988858944cbc9ee1f394dc40a6e2ef8a709b4c3429ba1229c391c73beb9a"
+  },
+  {
+    "id": "dev-026",
+    "file": "items/item-026.png",
+    "truth": "Product specification - Item 47\nStyle ST-4426 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 196 gsm\nWidth: 146 cm Length: 106 cm\nNet weight: 28.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation180",
+    "layout": "columns",
+    "sha256": "f455163d4802a3f419ec0f17307ba77959c0a3152318d13ec790866480909a26"
+  },
+  {
+    "id": "dev-027",
+    "file": "items/item-027.png",
+    "truth": "Product specification - Item 48\nStyle ST-4427 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 197 gsm\nWidth: 147 cm Length: 107 cm\nNet weight: 29.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation270",
+    "layout": "label",
+    "sha256": "81e78942728650493cb0b661b8ee5d4bac1f5b527217acda8987da4868c8d11b"
+  },
+  {
+    "id": "dev-028",
+    "file": "items/item-028.png",
+    "truth": "Product specification - Item 49\nStyle ST-4428 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 198 gsm\nWidth: 148 cm Length: 108 cm\nNet weight: 30.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew7",
+    "layout": "label",
+    "sha256": "dfc476f3763609b6bd8a0cef3dcc8f63ad5402cec5a86dc85e925cb14fc575c1"
+  },
+  {
+    "id": "dev-029",
+    "file": "items/item-029.png",
+    "truth": "Product specification - Item 50\nStyle ST-4429 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 199 gsm\nWidth: 149 cm Length: 109 cm\nNet weight: 31.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew-6",
+    "layout": "label",
+    "sha256": "eeefe3ab7f8b13585d6fccc17f74f6423715a1924ce47a7ed952405dfd19c472"
+  },
+  {
+    "id": "dev-030",
+    "file": "items/item-030.png",
+    "truth": "Product specification - Item 51\nStyle ST-4430 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 200 gsm\nWidth: 150 cm Length: 110 cm\nNet weight: 32.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "blur",
+    "layout": "table",
+    "sha256": "3c3de5731f0a72f2154c907e7dd760d4730936f7679b5619ec906bf849c02920"
+  },
+  {
+    "id": "dev-031",
+    "file": "items/item-031.png",
+    "truth": "Product specification - Item 52\nStyle ST-4431 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 201 gsm\nWidth: 151 cm Length: 111 cm\nNet weight: 33.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "noise",
+    "layout": "table",
+    "sha256": "0262010b49d85cfdb3c064bc2d897fb8dfbf0b12b294853937675de1f766869f"
+  },
+  {
+    "id": "dev-032",
+    "file": "items/item-032.jpg",
+    "truth": "Product specification - Item 53\nStyle ST-4432 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 202 gsm\nWidth: 152 cm Length: 112 cm\nNet weight: 34.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "jpeg",
+    "layout": "table",
+    "sha256": "7d139ff063d724bec0d14a345bb1ed26485a62fade4cc74e253537fe9de8d847"
+  },
+  {
+    "id": "dev-033",
+    "file": "items/item-033.png",
+    "truth": "Product specification - Item 54\nStyle ST-4433 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 203 gsm\nWidth: 153 cm Length: 113 cm\nNet weight: 35.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "low_contrast",
+    "layout": "columns",
+    "sha256": "86e6c58942f00b3a8c76ab552811e54d2ffd4f13d8e0e17187a0a935889586ed"
+  },
+  {
+    "id": "dev-034",
+    "file": "items/item-034.png",
+    "truth": "Product specification - Item 55\nStyle ST-4434 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 204 gsm\nWidth: 154 cm Length: 114 cm\nNet weight: 36.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "small_text",
+    "layout": "columns",
+    "sha256": "6bdb3be5531506d6d5aba99ccc842dac8d4edd4b966710f2630e15911154c6f4"
+  },
+  {
+    "id": "dev-035",
+    "file": "items/item-035.jpg",
+    "truth": "Product specification - Item 56\nStyle ST-4435 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 205 gsm\nWidth: 155 cm Length: 115 cm\nNet weight: 37.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "combined",
+    "layout": "columns",
+    "sha256": "a3b48f0c50de27316c4361a4948e934c03f40e7aaaaca4488a3b6646d1107e92"
+  },
+  {
+    "id": "dev-036",
+    "file": "items/item-036.png",
+    "truth": "Product specification - Item 57\nStyle ST-4436 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 206 gsm\nWidth: 156 cm Length: 116 cm\nNet weight: 38.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "clean",
+    "layout": "label",
+    "sha256": "34aa27e72072b93725b5231e9f323d0b7bd51c5372f1a5c6ff1c1e9c404294c4"
+  },
+  {
+    "id": "dev-037",
+    "file": "items/item-037.png",
+    "truth": "Product specification - Item 58\nStyle ST-4437 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 207 gsm\nWidth: 157 cm Length: 117 cm\nNet weight: 39.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation90",
+    "layout": "label",
+    "sha256": "c4add25dbf93c79ee1f3c77aae8270b1462e33133b036e4475c31e7067421e60"
+  },
+  {
+    "id": "dev-038",
+    "file": "items/item-038.png",
+    "truth": "Product specification - Item 59\nStyle ST-4438 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 208 gsm\nWidth: 158 cm Length: 118 cm\nNet weight: 40.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation180",
+    "layout": "label",
+    "sha256": "45803de120f54139c9d86b67771cfc45b25944cafc6914b17af38e3a4575dc7e"
+  },
+  {
+    "id": "dev-039",
+    "file": "items/item-039.png",
+    "truth": "Product specification - Item 60\nStyle ST-4439 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 209 gsm\nWidth: 159 cm Length: 119 cm\nNet weight: 41.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation270",
+    "layout": "table",
+    "sha256": "d77d9a865d6be29a446ec0f8563435c10f67d221fc29ef478809d86faa6348c4"
+  },
+  {
+    "id": "dev-040",
+    "file": "items/item-040.png",
+    "truth": "Product specification - Item 61\nStyle ST-4440 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 210 gsm\nWidth: 160 cm Length: 120 cm\nNet weight: 42.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew7",
+    "layout": "table",
+    "sha256": "ba5e36d45dd9957669babe9fb115106ad313492ab5d551f2ec004f0b009ab873"
+  },
+  {
+    "id": "dev-041",
+    "file": "items/item-041.png",
+    "truth": "Product specification - Item 62\nStyle ST-4441 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 211 gsm\nWidth: 161 cm Length: 121 cm\nNet weight: 43.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew-6",
+    "layout": "table",
+    "sha256": "36c7a57422c3879d7f4d958583c8fda01e59881f720f196e4710a448473f63c1"
+  },
+  {
+    "id": "dev-042",
+    "file": "items/item-042.png",
+    "truth": "Product specification - Item 63\nStyle ST-4442 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 212 gsm\nWidth: 162 cm Length: 122 cm\nNet weight: 44.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "blur",
+    "layout": "columns",
+    "sha256": "fda59585fc6ad1f52261666e34404a826938d0e487c5e6fa90e098760937f821"
+  },
+  {
+    "id": "dev-043",
+    "file": "items/item-043.png",
+    "truth": "Product specification - Item 64\nStyle ST-4443 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 213 gsm\nWidth: 163 cm Length: 123 cm\nNet weight: 45.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "noise",
+    "layout": "columns",
+    "sha256": "ba37b6a435f58d313e177c308a2e34bec0a670e83dd20665f390ba7fdc72ce08"
+  },
+  {
+    "id": "dev-044",
+    "file": "items/item-044.jpg",
+    "truth": "Product specification - Item 65\nStyle ST-4444 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 214 gsm\nWidth: 164 cm Length: 124 cm\nNet weight: 46.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "jpeg",
+    "layout": "columns",
+    "sha256": "64593369f492785b693e98d2ec31075419d05eddb5aba109336b94b7aa4eb9b6"
+  },
+  {
+    "id": "dev-045",
+    "file": "items/item-045.png",
+    "truth": "Product specification - Item 66\nStyle ST-4445 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 215 gsm\nWidth: 165 cm Length: 125 cm\nNet weight: 47.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "low_contrast",
+    "layout": "label",
+    "sha256": "5cd901ef8ee96aad411eb073a5b2175d463fd415877965e7b369bc372a3823bb"
+  },
+  {
+    "id": "dev-046",
+    "file": "items/item-046.png",
+    "truth": "Product specification - Item 67\nStyle ST-4446 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 216 gsm\nWidth: 166 cm Length: 126 cm\nNet weight: 48.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "small_text",
+    "layout": "label",
+    "sha256": "c9c96f7f9595e8844b7144b99adf9e722b2c448967c91f2e209072517b5742de"
+  },
+  {
+    "id": "dev-047",
+    "file": "items/item-047.jpg",
+    "truth": "Product specification - Item 68\nStyle ST-4447 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 217 gsm\nWidth: 167 cm Length: 127 cm\nNet weight: 49.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "combined",
+    "layout": "label",
+    "sha256": "1d5f7e7856ae6791f5c867773d57163e219caf8e0d927e0edc70f3a8c59b6395"
+  },
+  {
+    "id": "dev-048",
+    "file": "items/item-048.png",
+    "truth": "Product specification - Item 69\nStyle ST-4448 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 218 gsm\nWidth: 168 cm Length: 128 cm\nNet weight: 50.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "clean",
+    "layout": "table",
+    "sha256": "8f740db41ea5d3fe66905e516051749046726e5e8fab79f0c0329ec644637279"
+  },
+  {
+    "id": "dev-049",
+    "file": "items/item-049.png",
+    "truth": "Product specification - Item 70\nStyle ST-4449 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 219 gsm\nWidth: 169 cm Length: 129 cm\nNet weight: 51.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation90",
+    "layout": "table",
+    "sha256": "245b99bad927ac20d08b6f37efb43145a7f091b6f4ff7c961e90e507fedbb1b3"
+  },
+  {
+    "id": "dev-050",
+    "file": "items/item-050.png",
+    "truth": "Product specification - Item 71\nStyle ST-4450 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 220 gsm\nWidth: 170 cm Length: 130 cm\nNet weight: 52.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation180",
+    "layout": "table",
+    "sha256": "04e75d7d28fbd701e7272c72b3495f964fbab14c411e82ca3268e2652c5b6087"
+  },
+  {
+    "id": "dev-051",
+    "file": "items/item-051.png",
+    "truth": "Product specification - Item 72\nStyle ST-4451 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 221 gsm\nWidth: 171 cm Length: 131 cm\nNet weight: 53.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation270",
+    "layout": "columns",
+    "sha256": "3e6f55e68961dd1e174a7f388beb42248de66e7e4a73ed8a8fd2b763f56e3ad2"
+  },
+  {
+    "id": "dev-052",
+    "file": "items/item-052.png",
+    "truth": "Product specification - Item 73\nStyle ST-4452 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 222 gsm\nWidth: 172 cm Length: 132 cm\nNet weight: 54.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew7",
+    "layout": "columns",
+    "sha256": "059c549d711ed62e681e17f780514fe236d165031c511d78ea4ab815efdba9ea"
+  },
+  {
+    "id": "dev-053",
+    "file": "items/item-053.png",
+    "truth": "Product specification - Item 74\nStyle ST-4453 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 223 gsm\nWidth: 173 cm Length: 133 cm\nNet weight: 55.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew-6",
+    "layout": "columns",
+    "sha256": "33c45e5ab574cbe32f5c372bceb6581b3644118a1853c4e4d38226dd3dea7d71"
+  },
+  {
+    "id": "dev-054",
+    "file": "items/item-054.png",
+    "truth": "Product specification - Item 75\nStyle ST-4454 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 224 gsm\nWidth: 174 cm Length: 134 cm\nNet weight: 56.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "blur",
+    "layout": "label",
+    "sha256": "89d923f8ae83f8882af345fa5f3edc1cdcb6055982910c8ea2a7b1a900ff00c6"
+  },
+  {
+    "id": "dev-055",
+    "file": "items/item-055.png",
+    "truth": "Product specification - Item 76\nStyle ST-4455 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 225 gsm\nWidth: 175 cm Length: 135 cm\nNet weight: 57.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "noise",
+    "layout": "label",
+    "sha256": "c9c67ac39c22c7352f9671a38b122ccbdc530a2bf82f5054f68cbdd0ebb33a25"
+  },
+  {
+    "id": "dev-056",
+    "file": "items/item-056.jpg",
+    "truth": "Product specification - Item 77\nStyle ST-4456 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 226 gsm\nWidth: 176 cm Length: 136 cm\nNet weight: 58.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "jpeg",
+    "layout": "label",
+    "sha256": "0c44a571b4a866e4db3f5caf5a3637ff942b89571a6a507da7fe954547550863"
+  },
+  {
+    "id": "dev-057",
+    "file": "items/item-057.png",
+    "truth": "Product specification - Item 78\nStyle ST-4457 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 227 gsm\nWidth: 177 cm Length: 137 cm\nNet weight: 59.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "low_contrast",
+    "layout": "table",
+    "sha256": "653c2e2b39d7b3676ea8f3541e226dad866b387cf22d75df2c07c5c299fe6f44"
+  },
+  {
+    "id": "dev-058",
+    "file": "items/item-058.png",
+    "truth": "Product specification - Item 79\nStyle ST-4458 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 228 gsm\nWidth: 178 cm Length: 138 cm\nNet weight: 60.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "small_text",
+    "layout": "table",
+    "sha256": "f112118a3e01df7b714af1a5bdb6129d53519ad2bafb00ad6c76dec9cbda8c41"
+  },
+  {
+    "id": "dev-059",
+    "file": "items/item-059.jpg",
+    "truth": "Product specification - Item 80\nStyle ST-4459 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 229 gsm\nWidth: 179 cm Length: 139 cm\nNet weight: 61.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "combined",
+    "layout": "table",
+    "sha256": "fdf44f027b2174334e53da9a49b2f9c9395d71badeb0522d8765495a2abcca56"
+  },
+  {
+    "id": "dev-060",
+    "file": "items/item-060.png",
+    "truth": "Product specification - Item 81\nStyle ST-4460 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 230 gsm\nWidth: 180 cm Length: 140 cm\nNet weight: 62.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "clean",
+    "layout": "columns",
+    "sha256": "3596e7906313e83a47f6cd682f753c7e97a3e8283098be66a0a15d1a18e3ca0c"
+  },
+  {
+    "id": "dev-061",
+    "file": "items/item-061.png",
+    "truth": "Product specification - Item 82\nStyle ST-4461 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 231 gsm\nWidth: 181 cm Length: 141 cm\nNet weight: 63.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation90",
+    "layout": "columns",
+    "sha256": "efe453d2820a904be285a7fa09a52eea73b75c43b29a6feee2a5e1c75fd3bffa"
+  },
+  {
+    "id": "dev-062",
+    "file": "items/item-062.png",
+    "truth": "Product specification - Item 83\nStyle ST-4462 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 232 gsm\nWidth: 182 cm Length: 142 cm\nNet weight: 64.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation180",
+    "layout": "columns",
+    "sha256": "dbc6fb4d29404f74e748ccc40e48e24b7647cce673a034751f0b47a3d4d1e54a"
+  },
+  {
+    "id": "dev-063",
+    "file": "items/item-063.png",
+    "truth": "Product specification - Item 84\nStyle ST-4463 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 233 gsm\nWidth: 183 cm Length: 143 cm\nNet weight: 65.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "rotation270",
+    "layout": "label",
+    "sha256": "c7e1747d7e9716f80e364ed8df69392866f5de022b0b805a9cc56187b8576bf8"
+  },
+  {
+    "id": "dev-064",
+    "file": "items/item-064.png",
+    "truth": "Product specification - Item 85\nStyle ST-4464 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 234 gsm\nWidth: 184 cm Length: 144 cm\nNet weight: 66.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew7",
+    "layout": "label",
+    "sha256": "26df5bd8a453e15e0705c7b039e9d9daa92f9b824bf12d55949fd911f787c666"
+  },
+  {
+    "id": "dev-065",
+    "file": "items/item-065.png",
+    "truth": "Product specification - Item 86\nStyle ST-4465 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 235 gsm\nWidth: 185 cm Length: 145 cm\nNet weight: 67.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "skew-6",
+    "layout": "label",
+    "sha256": "92dcbc9f3b930092d60625b0bb7b19c6c83ba4c56585802f966aec23b08ee4d9"
+  },
+  {
+    "id": "dev-066",
+    "file": "items/item-066.png",
+    "truth": "Product specification - Item 87\nStyle ST-4466 textile sample\nComposition: 65% cotton 35% polyamide\nFabric weight: 236 gsm\nWidth: 186 cm Length: 146 cm\nNet weight: 68.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "blur",
+    "layout": "table",
+    "sha256": "f4c49e4fd96f7cfdd195d6623cd7f37ea84a4b7e3ff2ec9d50877ac455e174aa"
+  },
+  {
+    "id": "dev-067",
+    "file": "items/item-067.png",
+    "truth": "Product specification - Item 88\nStyle ST-4467 textile sample\nComposition: 65% polyester 35% polyamide\nFabric weight: 237 gsm\nWidth: 187 cm Length: 147 cm\nNet weight: 69.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "noise",
+    "layout": "table",
+    "sha256": "8b3cf869886c21bebb149576517ff0176e57774b5caec810bbc237dc1103d176"
+  },
+  {
+    "id": "dev-068",
+    "file": "items/item-068.jpg",
+    "truth": "Product specification - Item 89\nStyle ST-4468 textile sample\nComposition: 65% nylon 35% polyamide\nFabric weight: 238 gsm\nWidth: 188 cm Length: 148 cm\nNet weight: 70.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "jpeg",
+    "layout": "table",
+    "sha256": "35450a4a9ebcd3ea786b709445f848c236dae8bc4da93862dea46ce527c5c92a"
+  },
+  {
+    "id": "dev-069",
+    "file": "items/item-069.png",
+    "truth": "Product specification - Item 90\nStyle ST-4469 textile sample\nComposition: 65% viscose 35% polyamide\nFabric weight: 239 gsm\nWidth: 189 cm Length: 149 cm\nNet weight: 71.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "low_contrast",
+    "layout": "columns",
+    "sha256": "33729517cc6f20ec4f43cd66c9498c70a9995a5cd2d83c351b2d07eda6d72a2b"
+  },
+  {
+    "id": "dev-070",
+    "file": "items/item-070.png",
+    "truth": "Product specification - Item 91\nStyle ST-4470 textile sample\nComposition: 65% wool 35% polyamide\nFabric weight: 240 gsm\nWidth: 190 cm Length: 150 cm\nNet weight: 72.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "small_text",
+    "layout": "columns",
+    "sha256": "9fcbccbc7be5368c6fa0cb399e8038aa645a6d81f23d07ef307f1ba25f5bf3c0"
+  },
+  {
+    "id": "dev-071",
+    "file": "items/item-071.jpg",
+    "truth": "Product specification - Item 92\nStyle ST-4471 textile sample\nComposition: 65% linen 35% polyamide\nFabric weight: 241 gsm\nWidth: 191 cm Length: 151 cm\nNet weight: 73.5 kg\nMachine wash cold. Do not bleach.\nSupplier confirms printed specifications.",
+    "source": "synthetic",
+    "degradation": "combined",
+    "layout": "columns",
+    "sha256": "dc7601d72232c1ddf3ed788a4145f373b3e9fdfa6b628a15214986f4096260b7"
+  }
+]

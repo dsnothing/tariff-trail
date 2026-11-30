@@ -76,6 +76,7 @@ def pdf(pages=1,encrypted=False):
     out=io.BytesIO(); writer.write(out); return out.getvalue()
 
 def test_pdf_ocr(monkeypatch):
+    monkeypatch.setenv('TT_OCR_ENGINE','provider')
     doc=ingest(pdf(),client=Vision())
     assert doc.page_count==1 and doc.segments[0].kind=='ocr' and doc.segments[0].page==1
     assert doc.text[doc.segments[0].start:doc.segments[0].end].startswith('A scanned')
@@ -148,6 +149,7 @@ def text_pdf(scanned=False):
     out=io.BytesIO();writer.write(out);return out.getvalue()
 
 def test_text_pdf_and_mixed(monkeypatch):
+    monkeypatch.setenv('TT_OCR_ENGINE','provider')
     monkeypatch.delenv('TT_LLM_PROVIDER',raising=False)
     doc=ingest(text_pdf(True))
     assert doc.text.startswith('Knit shirt specification') and doc.limitations
@@ -242,7 +244,8 @@ def test_real_socket_deadline(mode):
         stop.set(); server.close(); worker.join(1)
 
 
-def test_pdf_render_and_tokens():
+def test_pdf_render_and_tokens(monkeypatch):
+    monkeypatch.setenv('TT_OCR_ENGINE','provider')
     from PIL import Image
     class Capture(Vision):
         def complete_json(self,**kwargs):
@@ -260,7 +263,8 @@ def test_pdf_render_and_tokens():
     ingest(b'\x89PNG\r\n\x1a\n',client=Photo())
 
 
-def test_empty_ocr_limitation():
+def test_empty_ocr_limitation(monkeypatch):
+    monkeypatch.setenv('TT_OCR_ENGINE','provider')
     class Empty(Vision):
         def complete_json(self,**kwargs): return {'text':''}
     doc=ingest(text_pdf(True),client=Empty())
