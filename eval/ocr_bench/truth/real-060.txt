@@ -1,0 +1,26 @@
+Unit Pricing Guide (2015)
+40
+• A combination package is a package intended for retail sale, containing two or
+more individual packages or units of dissimilar commodities. The declaration
+of net quantity for a combination package shall contain an expression of
+weight, volume, measure, or count, a combination thereof, as appropriate, for
+each individual package or unit, provided the quantity statements for identical
+packages, or units shall be combined.
+Summary of Best Practice Requirements for
+UUPR Exemptions to the Units of Measure
+EXEMPTION REQUIREMENT
+Small Packages Quantities < 28 g (1 oz) or 29 mL (1 fl oz) or total retail is
+50 cents or less, but the best practice is to provide the unit price.
+Single Items
+Only one brand in only one size is offered for sale, but the best
+practice is to provide the unit price.
+Infant Formula
+Unit price information may be based on the reconstituted
+volume.
+Variety and
+Combination Packages
+Provide the unit of measure that would be most helpful and
+meaningful to consumers in making price and value
+comparison.
+Note: Although technically a store is exempt under these situations under the UUPR, it is
+the recommendation of this guide that a unit price be provided in all possible situations.

@@ -1,0 +1,83 @@
+Orient Garments Ltd.
+Tirana, Albania   Tel: +24 14 4949 6573
+SIZE CHART AND BILL OF MATERIALS  KN-5854
+Ref: TS-2024-0107   Rev 04   Issued 2025-06-03
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+S
+95
+88
+96
+64
+60
+M
+100
+93
+108
+70
+65
+L
+105
+94
+112
+66
+62
+XL
+110
+103
+118
+64
+63
+XXL
+115
+105
+118
+72
+67
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+100% Nylon
+FB-9876
+2.53
+m
+Rib trim
+Polyester jersey
+RB-265
+0.39
+m
+Main label
+Woven polyester
+LB-741
+1
+pc
+Care label
+Printed satin
+CL-377
+1
+pc
+Thread
+Polyester core spun
+TH-732
+250
+m
+Zipper
+Nylon coil
+ZP-115
+56
+cm
+Polybag
+LDPE 0.04 mm
+PB-924
+1
+pc
+All measurements +/- 0.7 cm. Approved 2025-01-15

@@ -1,0 +1,39 @@
+Classification of Coated and Water Resistant Apparel
+January 2008
+VISIBLY COATED
+Headings 6113 and 6210 refer to garments made up of fabrics of heading 5903,
+5906 or 5907, which in turn apply to coated fabrics. The question, then, is what
+qualifies as a coated fabric. Legal Notes 2(a)(1) and 5(a) in HTSUS Chapter 59 state
+that for fabrics to be considered visibly coated, the coating must be visible to the naked
+eye other than by change of color. CBP has ruled that the criterion for visibility is
+satisfied by any one of the following:
+• A change in the surface character of the fabric (HQ 082219, November 11, 1988)
+• The coating fills the interstices where the yarns intersect (HQ 961172, August 6,
+1998)
+• The coating blurs or obscures the weave (HQ 089772, September 11, 1991)
+No account should be taken of any resulting change in only shine, reflectivity,
+dullness or other property which causes the viewer to see the effect rather than
+presence of plastic material. See HQ 967884, dated October 26, 2005.
+USE OF MAGNIFICATION
+In ruling HQ 082219, dated November 21, 1998, CBP stated that the coating
+must be visibly distinguishable from the fabric without the use of magnification.
+Because there are a number of processing treatments that can alter the surface
+character of a fabric, and because some fabrics have a distinctly different face and
+back, magnification may be used in confirming whether what the naked eye sees is in
+fact a coating, or is some other process. Magnification may not be used as a substitute
+for the ability to see the coating with the naked eye.
+In ruling HQ 082644, dated March 2, 1990, CBP stated:
+We ruled that magnification is allowable as an aid in determining whether what
+could be seen on the surface of a fabric was a coating or merely the textile itself.
+Nevertheless, before using magnification, it is Customs' practice to examine
+textiles with the naked eye alone in order to ascertain whether a coating is
+present. If nothing resembling a coating is observed, the fabric will not be
+considered coated for classification purposes. Nevertheless, if a visual
+examination suggests the presence of a coating, it is within Customs' discretion
+to examine the fabric under magnification to confirm or refute the initial
+observation.
+Each of these standards is by its nature a subjective determination complicated
+by the restriction that the visibility be “other than by change of color.” Thus, for
+example, a fabric that may be seen from across the room to be a different color or
+shade on the side with a plastics coating will not necessarily be considered coated for
+9

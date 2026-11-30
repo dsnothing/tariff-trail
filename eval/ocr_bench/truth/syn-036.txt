@@ -1,0 +1,73 @@
+Sunrise Garments Ltd.
+Istanbul, Turkey   Tel: +23 93 6693 6408
+SIZE CHART AND BILL OF MATERIALS  ST-5620
+Ref: TS-2026-0509   Rev 03   Issued 2025-12-11
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+XS
+84
+77
+84
+66
+63
+S
+89
+82
+92
+61
+60
+M
+94
+81
+97
+62
+64
+L
+99
+89
+100
+68
+67
+XL
+104
+91
+104
+70
+63
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Rib trim
+Cotton rib
+RB-923
+0.40
+m
+Main label
+Woven polyester
+LB-219
+1
+pc
+Care label
+Printed satin
+CL-272
+1
+pc
+Thread
+Polyester core spun
+TH-975
+250
+m
+Polybag
+LDPE 0.04 mm
+PB-224
+1
+pc
+All measurements +/- 0.9 cm. Approved 2025-11-12

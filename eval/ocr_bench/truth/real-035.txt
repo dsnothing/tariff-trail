@@ -1,0 +1,37 @@
+Unit Pricing Guide (2015)
+2
+Providing unit pricing is in the spirit of the Fair Packaging and Labeling Act (FPLA)4
+. One
+excerpt reads:
+“Informed consumers are essential to the fair and efficient functioning of a free
+market economy. Packages and their labels should enable consumers to obtain
+accurate information as to the quantity of the contents and should facilitate value
+comparison. Therefore, it is hereby declared to be the policy of the Congress to
+assist consumers and manufacturers in reaching these goals in the marketing of
+consumer goods.”
+The development of this guide has taken into account several existing resources. These include:
+the existing state mandatory unit pricing regulations
+5
+, the UUPR from NIST Handbook 1306
+,
+research and surveys done by Consumer Reports7 (May 2012 issue), the National Consumers
+League8
+, the Australian Queensland Consumers Association, a Canadian Report on Unit
+Pricing9
+, researchers at Michigan State University and the University of South Australia, and the
+knowledge and expertise of the Unit Pricing Best Practices Workgroup (see participants listed on
+page vii).
+Definition of Unit Pricing
+Unit pricing is the cost per unit of measure of goods, such as the cost per milliliter or per ounce.
+Unit pricing information is most commonly displayed on in-store shelf labels and/or signs. It can
+be in a paper or electronic format (i.e., electronic shelf labels). Unit pricing can also be
+displayed in internet selling sites and in advertisements.
+4 Fair Packaging and Labeling Act Title 15, CHAPTER 39 – 1451,
+http://www.fda.gov/regulatoryinformation/legislation/ucm148722.htm
+5 A Guide to Retail Pricing Laws and Regulations, http://nist.gov./pml/wmd/metric/pricing-laws.cfm
+6 NIST Handbook 130 - “Uniform Laws and Regulations in the areas of legal metrology and engine fuel quality”
+http://www.nist.gov/pml/wmd/pubs/hb130-14.cfm
+7 Consumer Reports http://www.consumerreports.org
+8 National Consumers League, http://www.nclnet.org
+9
+Australian Queensland Consumers Association, a Canadian Report on Unit Pricing, http://optionconsommateurs.org/documents/principal/en/File/rapports/commercial_practices/oc_ic_rr_unit_pricing_201010.pdf

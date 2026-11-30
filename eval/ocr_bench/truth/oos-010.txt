@@ -1,0 +1,73 @@
+Lakeside Trading Co.
+Lima, Peru   Tel: +47 98 2781 3124
+SIZE CHART AND BILL OF MATERIALS  JK-5428
+Ref: TS-2025-0577   Rev 04   Issued 2025-08-18
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+36
+97
+93
+98
+61
+63
+38
+102
+93
+110
+71
+62
+40
+107
+103
+112
+71
+65
+42
+112
+105
+116
+63
+67
+44
+117
+106
+123
+72
+64
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+100% Wool
+FB-6983
+1.46
+m
+Rib trim
+Polyester jersey
+RB-781
+0.34
+m
+Care label
+Printed satin
+CL-386
+1
+pc
+Thread
+Polyester core spun
+TH-205
+230
+m
+Zipper
+Nylon coil
+ZP-766
+45
+cm
+All measurements +/- 1.4 cm. Approved 2026-09-21

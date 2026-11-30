@@ -1,0 +1,73 @@
+Cedar Industries Inc.
+Porto, Portugal   Tel: +24 57 7410 6806
+SIZE CHART AND BILL OF MATERIALS  TR-7984
+Ref: TS-2025-0599   Rev 04   Issued 2025-01-01
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+36
+100
+87
+101
+64
+60
+38
+105
+101
+109
+68
+60
+40
+110
+102
+113
+67
+62
+42
+115
+104
+116
+70
+65
+44
+120
+106
+120
+73
+65
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Rib trim
+Polyester jersey
+RB-771
+0.35
+m
+Main label
+Woven polyester
+LB-487
+1
+pc
+Care label
+Printed satin
+CL-569
+1
+pc
+Thread
+Polyester core spun
+TH-912
+220
+m
+Zipper
+Nylon coil
+ZP-500
+56
+cm
+All measurements +/- 1.1 cm. Approved 2026-09-17

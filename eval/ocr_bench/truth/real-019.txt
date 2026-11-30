@@ -1,0 +1,82 @@
+This document highlights important U.S. product safety information intended to help the reader better understand requirements
+for introducing consumer products into commerce in the United States. The text is not a comprehensive statement of legal
+requirements or policy and should not be relied upon for that purpose. Moreover, with the passage of time, the document might
+not reflect the latest information. Readers should consult official versions of U.S. statutes and regulations when making decisions
+that could affect the safety and compliance of products. This document was prepared by CPSC Staff. It has not been reviewed
+or approved by the Commission and may not reflect its views.
+The regulation establishes three classes of flammability based
+on the time of flame spread.
+(1) Class 1 textiles have a flame spread time of 3.5 seconds or
+more for plain surface fabrics, of more than 7 seconds for
+raised surface fabrics, or 0-7 seconds for raised surface
+fabrics with no ignition or melting of the base fabric
+(generally when the fuzzy surface fibers of raised fiber
+fabrics exhibit a "surface flash"). Class 1 textiles exhibit
+normal flammability and are acceptable for use in
+clothing.
+(2) Class 2 applies only to fabrics with raised fiber surfaces.
+Class 2 textiles have a flame spread time from 4 to 7
+seconds, inclusive, and a base fabric that ignites or melts.
+These fabrics exhibit intermediate flammability and may
+be used in clothing. However, you should use caution
+when you make garments from Class 2 fabrics because the
+characteristics of those fabrics can cause their
+flammability test results to vary.
+(3) Class 3 textiles have a flame spread time of less than 3.5
+seconds for smooth plain surface fabrics, and less than 4
+seconds for raised surface fabrics with a base fabric that
+melts or burns from other than the igniting flame. Class 3
+textiles exhibit rapid and intense burning and are
+dangerously flammable. You are not permitted to use
+Class 3 textiles in clothing for the U.S. market.
+Fabrics likely to be classified as Class 2 or Class 3 textiles
+include sheer rayon or silk, rayon chenille, reverse fleece or
+sherpa of cotton or cotton blend, and certain cotton terry cloth.
+Which fabrics consistently meet the requirements of this
+regulation?
+Years of flammability testing has shown that the following
+fabrics consistently pass as Class 1 textiles and are exempt from
+the reasonable and representative testing requirements for firms
+issuing a flammability guaranty on these fabrics:
+(1) plain surface fabrics, regardless of fiber content, weighing
+2.6 ounces /73 grams per square yard or more; and
+(2) all fabrics (both plain surface and raised-fiber surface)
+regardless of weight, made entirely from any of the
+following fibers or entirely from a combination of these
+fibers: acrylic, modacrylic, nylon, olefin, polyester, and
+wool.
+How can garment manufacturers, importers, distributors,
+or retailers be sure that the fabrics or garments they sell
+are not dangerously flammable?
+(1) You should purchase fabrics or garments made
+from the exempt fabrics listed above.
+(2) You should conduct reasonable and
+representative testing yourself on fabric (before
+cutting and sewing it into garments) or on
+finished garments,
+(3) You should purchase fabrics or garments from a
+supplier who issues a guarantee that they comply
+with these flammability requirements. To issue a
+guarantee, a supplier must conduct reasonable and
+representative tests on each item that the guarantee
+covers and must maintain records of the tests that
+support the guarantee (except for exempt fabrics
+listed above). Please refer to the regulation for
+more detailed information on guarantees and
+record keeping requirements. We recommend that
+anyone relying on a guarantee take steps to
+confirm that the supplier issuing the guarantee has
+in fact tested the guaranteed product, and to
+confirm periodically that appropriate testing
+continues.
+Are there any other requirements for wearing apparel?
+Yes. There are additional requirements for children’s
+apparel for third-party testing, (CFR part 1110) and
+separately, for children’s sleepwear (CFR parts 1615 &
+1616). Also, the Federal Trade Commission (FTC)
+http://www.ftc.gov has labeling laws that apply to
+wearing apparel.
+Where can I find additional information from CPSC?
+Go to CPSC Business Education:
+https://www.cpsc.gov/Business--Manufacturing or email
+international@cpsc.gov.

@@ -1,0 +1,28 @@
+NAFTA for Textiles and Textile Articles
+May 2008
+An example would be cotton grown in Mexico, or a sweater made entirely in the NAFTA
+territory from cotton grown in Mexico.
+B. Foreign materials meet tariff change rules (but note that none of the textile
+rules involve Regional Value Content).
+We will see many examples of this rule later in this chapter. It is important to note at
+this point that no matter how much value has been added to foreign materials in the
+NAFTA territory, the good will not meet this rule unless it undergoes the specified
+change in tariff classification. The amount of “value added” is irrelevant for textiles.
+C. Made entirely from originating materials.
+If the exporter can prove that all of the materials used to make the goods were already
+originating (i.e., each material became an originating NAFTA good on its own), there is
+no need to worry about satisfying the tariff change rule for the finished good.
+Note that Rule D does not apply to chapters 61-63. And since it involves parts, it is
+unlikely to apply very often to chapters 50-60, since few, if any, products in those
+chapters (primarily fibers, yarns and fabrics) would ever involve parts. So, for practical
+purposes, we will also cross Rule D off our list.
+There are other things to remember about the basic Rules of Origin:
+• For textile goods classified in Chapters 50 through 63, the de minimis rule allows
+a good to qualify as originating, as long as the fibers or yarns that fail the
+required tariff change are not more than 7% of the weight of the component that
+determines the tariff classification.
+• Also remember that for all products, disregard shipment packing and retail
+packing in considering whether a good underwent the required tariff changes.
+Now let's take a look at different textile product groups and see how they are treated by
+the Specific Rules of Origin (the ones that Rule B refers to).
+10

@@ -1,0 +1,38 @@
+Apparel Terminology
+June 2008
+series. These include NAFTA for Textiles and Textile Articles, Marking Requirements
+for Apparel, Fiber Trade Names, Textile & Apparel Rules of Origin, Children's Apparel,
+Gloves, Mittens and Mitts, and Knit to Shape Apparel.
+Another useful source of information for classifying merchandise under the HTSUS is
+the Explanatory Notes. As stated previously, the Explanatory Notes constitute the
+official interpretation of the Harmonized System at the international level. As such, they
+apply at the 4-digit (heading) level and the 6-digit (subheading) level. Although not
+legally binding, the Explanatory Notes should be consulted for guidance and considered
+as persuasive authority in interpreting the Harmonized System.
+NOTES ON GENDER AND AGE
+For purposes of these HTSUS chapters, “babies” are defined as young children of a
+body height not exceeding 86 centimeters. Assuming the outcome is reasonable, this
+equates to a size range of 0-24 months. See HTSUS Chapter 61, Note 6, Chapter 62,
+Note 4, and HQ Ruling 082762 of March 19, 1990.
+Regarding gender, HTSUS Chapter 61, Note 9 and Chapter 62, Note 8 describe the
+manner to determine the sex of the wearer. If a garment has a front opening with a
+directional closure (e.g., buttons), a garment that closes left over right is considered to
+be for men or boys; a garment that closes right over left is considered to be for women
+or girls. This rule holds unless the cut of the garment indicates that it is for the other
+sex. These notes pertain to all garments.
+Garments which cannot be identified as either men's or boys' garments or as women's
+or girls' garments are to be classified in the headings covering women's or girls'
+garments.
+NOTES ON GARMENTS MADE OF MULTIPLE MATERIALS
+Generally, garments made up of fabrics, or garments knit to shape of yarns, containing
+a mixture of two or more textile materials, such as yarns of different fibers or yarns of
+blended fibers, are classified according to the fiber that is in “chief weight.” In other
+words, they are classified according to the fiber that predominates by weight over each
+other single textile fiber. See HTSUS Section XI Note 2 and Subheading Note 2 for
+details.
+A garment that is made of a 50/50 blend of fibers (e.g., 50% cotton, 50% polyester) is
+classified using HTSUS Section XI Note 2(A) and Subheading Note 2(A). It will be
+classified as if it consisted wholly of that one textile material which is covered by the
+heading that occurs last in numerical order among those which equally merit
+consideration. However, Customs may elect to check the fiber content via laboratory
+8

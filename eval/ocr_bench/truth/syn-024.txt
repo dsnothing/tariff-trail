@@ -1,0 +1,83 @@
+Silverline Textiles Co., Ltd.
+Karachi, Pakistan   Tel: +29 56 4443 3471
+SIZE CHART AND BILL OF MATERIALS  MX-2223
+Ref: TS-2024-0491   Rev 06   Issued 2025-01-11
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+36
+85
+77
+91
+62
+60
+38
+90
+84
+92
+62
+64
+40
+95
+84
+95
+72
+63
+42
+100
+95
+104
+72
+66
+44
+105
+99
+109
+74
+65
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+88% Polyester 12% Elastane
+FB-8320
+1.90
+m
+Rib trim
+Cotton rib
+RB-166
+0.26
+m
+Main label
+Woven polyester
+LB-121
+1
+pc
+Care label
+Printed satin
+CL-327
+1
+pc
+Thread
+Polyester core spun
+TH-913
+180
+m
+Zipper
+Nylon coil
+ZP-849
+43
+cm
+Polybag
+LDPE 0.04 mm
+PB-305
+1
+pc
+All measurements +/- 1.1 cm. Approved 2025-07-15

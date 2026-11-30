@@ -1,0 +1,38 @@
+NAFTA for Textiles and Textile Articles
+May 2008
+weight of fine animal hair and not less than 15 per cent by weight of
+man-made staple fibers; or
+(E) Batiste fabrics of subheadings 5513.11 or 5513.21, of square
+construction, of single yarns exceeding 76 metric count, containing
+between 60 and 70 warp ends and filling picks per square
+centimeter, of a weight not exceeding 110 grams per square meter.
+This rule says that garments of these specific fabrics only have to be cut and sewn in
+one or more of the NAFTA territories. Thus, if a good is classifiable in Chapter 62 and
+is cut and sewn in one of the territories from one of these fabrics, the garment
+originates. These fabrics have been referred to as “Short Supply” fabrics because they
+are not produced in great quantities in the U.S. And the fact that they are in short
+supply here is the reason why garments made of these fabrics have a liberal “cut and
+sew” rule rather than the general “yarn forward” rule.
+G. Applying NAFTA “Rule C” to Apparel
+Of course, all of the above examples we've been going through illustrate rule B of the
+Rules or Origin. That is what we'll be spending most of our time on. But a textile
+product might also qualify under rule C.
+To review, rule C states:
+they are goods produced entirely in the territory of Canada, Mexico and/or
+the United States exclusively from originating materials;
+Thus, if you have a raw material, an intermediate product, and a final product, the final
+product will qualify if the intermediate product, by its Specific Rule of Origin, becomes
+an originating good.
+In the textile and apparel chapters, this type of situation is rare. The originating rules
+are written, in general, so that both the intermediate products and final products have
+similar rules.
+H. Specific Rules Pertaining to Articles
+Knowing the general “yarn forward” approach to apparel, we can look at other articles
+and see that the pattern is generally (but not always) the same. Let's look at examples
+of some specific products.
+Example 12:
+Curtains (HTSUSA 6303.12) are cut and sewn from fabric (HTSUSA
+6005.32) which is knitted in Canada from yarns (HTSUSA 5509.21)
+spun in Mexico from polyester fiber (HTSUSA 5503.20) imported
+from China.
+22

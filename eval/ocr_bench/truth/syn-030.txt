@@ -1,0 +1,73 @@
+Nova Garments Ltd.
+Ho Chi Minh City, Vietnam   Tel: +54 86 9790 5555
+SIZE CHART AND BILL OF MATERIALS  TR-5896
+Ref: TS-2025-0609   Rev 04   Issued 2025-03-07
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+36
+100
+93
+101
+61
+59
+38
+105
+101
+112
+70
+60
+40
+110
+104
+117
+69
+63
+42
+115
+105
+122
+72
+67
+44
+120
+109
+124
+74
+62
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Rib trim
+Polyester rib
+RB-376
+0.23
+m
+Care label
+Printed satin
+CL-658
+1
+pc
+Thread
+Polyester core spun
+TH-197
+310
+m
+Zipper
+Nylon coil
+ZP-647
+43
+cm
+Polybag
+LDPE 0.04 mm
+PB-955
+1
+pc
+All measurements +/- 1.5 cm. Approved 2025-05-28

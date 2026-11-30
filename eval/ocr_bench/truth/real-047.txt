@@ -1,0 +1,42 @@
+Classification of Coated and Water Resistant Apparel
+January 2008
+tariff purposes. Other standards, such as the ability to feel the coating, or the
+perception of stiffness in the fabric, will not render an item coated for tariff purposes.
+One of the above standards must be met.
+COMPLETELY OBSCURED
+The above criteria for visibility should be distinguished from the classification
+criteria of subheadings within 6113 and 6210 that provide for garments with a rubber or
+plastics coating on the outer surface that “completely obscures the underlying fabric.”
+These provisions require not only that the coating be on the outer surface, but
+additionally that the textile underneath cannot be visible or, to put it another way, that
+the textile character be totally eliminated from the outer surface. These conditions are
+much more restrictive than the definitions for coated fabrics at the 4-digit heading level.
+Thus, a garment may be within 6113 or 6210 even if (1) the coating does not appear on
+the outer surface and (2) the textile remains detectable. They simply cannot be
+classified within the subheadings for “completely obscured.”
+LAMINATED OR BONDED CONSTRUCTION
+Most garments made from coated fabrics are back-side coated. In trying to
+determine the presence of a coating we may turn the fabric over. When fabrics are
+assembled in layers (bonded fabrics), this presents a problem. Unless one of the
+fabrics used is an open construction such as a tricot knit or mesh that permits us to see
+the coating through it, the coating will not be detectable in the usual way. In this
+situation, we are directed by the Explanatory Notes to look for the visible coating or
+laminating material in the cross-section. This standard is most commonly met when a
+plastic film is used between the layers of fabric and can be seen as a distinct layer in
+the center. However, see the discussion on pile construction below for an important
+exception.
+CHAPTER 61 V. CHAPTER 62
+An important technological change in the recent past is the increase in coated
+knit garments. Previously, most coated garments were woven, but these cannot
+provide the same high performance functions demanded in many active outdoor
+pursuits that take place in changing weather conditions. Many people who are
+accustomed to working under the incorrect assumption that the terms “coated” and
+“water resistant” are either interchangeable or indistinguishable may be surprised to find
+out that there are no provisions for water resistance in Chapter 61, HTSUS. Coated knit
+garments must fall within the scope of heading 6113, or else they will be treated in the
+same manner as any other knit garment. There is no fallback water resistant provision
+for an item that does not qualify as coated. This is a particularly unpleasant discovery
+for anyone assuming that the generally lower duty rates for coated goods will apply to
+their product one way or another, only to find that they are subject to the often high
+rates found in many synthetic or man-made fiber garment subheadings.
+10

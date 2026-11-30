@@ -1,0 +1,73 @@
+Blue Ridge Trading Co.
+Lima, Peru   Tel: +23 40 7897 4287
+SIZE CHART AND BILL OF MATERIALS  KN-1032
+Ref: TS-2026-0108   Rev 08   Issued 2025-04-11
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+36
+89
+82
+92
+70
+61
+38
+94
+84
+94
+61
+59
+40
+99
+93
+104
+64
+62
+42
+104
+93
+106
+66
+61
+44
+109
+96
+115
+74
+65
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+80% Wool / 20% Nylon
+FB-6748
+2.37
+m
+Rib trim
+Polyester jersey
+RB-148
+0.23
+m
+Main label
+Woven polyester
+LB-369
+1
+pc
+Thread
+Polyester core spun
+TH-372
+310
+m
+Zipper
+Nylon coil
+ZP-944
+66
+cm
+All measurements +/- 1.2 cm. Approved 2026-11-03

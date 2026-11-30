@@ -1,0 +1,39 @@
+NAFTA for Textiles and Textile Articles
+May 2008
+The Specific Rule of Origin states:
+A change to heading 6303 from any other chapter, except from headings
+5106 through 5113, 5204 through 5212, 5307 through 5308 or 5310
+through 5311, chapters 54 through 55, or headings 5801 through 5802 or
+6001 through 6006, provided that the good is both cut (or knit to shape)
+and sewn or otherwise assembled in the territory of one or more of the
+NAFTA parties.
+Reading the rule and trying to apply it to this curtain, we realize that the key shift here -
+from 5503 fiber to 6303 curtains - is not allowed under this rule. So in effect, at least for
+curtains of man-made fibers, the rule is fiber forward, not yarn forward. The fibers
+would have to be extruded in the NAFTA territory in order for these curtains to originate.
+This differs from the rule for apparel we looked at earlier - that rule would have allowed
+a shift from non-originating fiber to finished good. This points up the importance of
+always consulting the Specific Rule of Origin in HTSUSA General Note 12(t).
+In the Specific Rules of Origin for chapter 57 (carpets), just as for the sweaters, there
+are stricter Rules of Origin for carpets from Mexico:
+A change to headings 5701 through 5705 from any other chapter, except
+from headings 5106 through 5113, 5204 through 5212, 5308 or 5311,
+chapter 54, or headings 5508 through 5516; provided that for purposes of
+trade between the United States and Mexico, a good of chapter 57 shall
+be treated as an originating good only if any of the following changes in
+tariff classification were satisfied within the territory of one or more of the
+parties:
+(a) A change to subheadings 5703.20 or 5703.30 or heading 5704
+from any heading outside chapter 57 other than headings 5106
+through 5113, 5204 through 5212, 5308, 5311 or any headings of
+chapters 54 or 55; or
+(b) A change to any other heading or subheading of chapter 57 from
+any heading outside that chapter other than headings 5106 through
+5113, 5204 through 5212, 5308, 5311, any heading of chapter 54
+or headings 5508 through 5516.
+In a nutshell, this rule says:
+The Specific Rule of Origin for U.S. or Mexican man-made fiber tufted or
+felt carpets is fiber forward rather than yarn forward, which means that for
+the carpet to originate, the man-made fibers cannot be made outside of
+the NAFTA territory.
+23

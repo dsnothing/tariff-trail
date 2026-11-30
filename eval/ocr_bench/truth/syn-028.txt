@@ -1,0 +1,83 @@
+Riverstone Knitwear Co.
+Tiruppur, India   Tel: +48 53 7458 9165
+SIZE CHART AND BILL OF MATERIALS  WV-5254
+Ref: TS-2026-0787   Rev 04   Issued 2026-03-07
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+S
+102
+93
+107
+63
+62
+M
+107
+96
+112
+61
+65
+L
+112
+102
+112
+64
+66
+XL
+117
+109
+118
+66
+64
+XXL
+122
+113
+123
+68
+66
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+100% Cotton
+FB-3179
+2.47
+m
+Rib trim
+Polyester jersey
+RB-260
+0.36
+m
+Main label
+Woven polyester
+LB-526
+1
+pc
+Care label
+Printed satin
+CL-414
+1
+pc
+Thread
+Polyester core spun
+TH-903
+140
+m
+Zipper
+Nylon coil
+ZP-735
+70
+cm
+Polybag
+LDPE 0.04 mm
+PB-334
+1
+pc
+All measurements +/- 1.2 cm. Approved 2025-05-02

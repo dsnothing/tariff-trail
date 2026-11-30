@@ -1,0 +1,61 @@
+This document highlights important U.S. product safety information intended to help the reader better understand requirements
+for introducing consumer products into commerce in the United States. The text is not a comprehensive statement of legal
+requirements or policy and should not be relied upon for that purpose. Moreover, with the passage of time, the document might
+not reflect the latest information. Readers should consult official versions of U.S. statutes and regulations when making decisions
+that could affect the safety and compliance of products. This document was prepared by CPSC Staff. It has not been reviewed
+or approved by the Commission and may not reflect its views.
+What is the purpose of the general wearing apparel
+flammability regulation?
+The purpose of this regulation is to keep dangerously
+flammable textiles and garments made of these textiles out
+of commerce. It provides methods of testing the
+flammability of clothing and textiles intended to be used for
+clothing by classifying fabrics into three classes of
+flammability, based on their speed of burning. Class 3
+textiles, the most dangerously flammable fabrics, are
+unsuitable for use in clothing because of their rapid and
+intense burning.
+Where can I find the requirements for clothing
+flammability?
+The regulations are published in the Code of Federal
+Regulations in Title 16, part 1610.
+What is considered wearing apparel?
+Wearing apparel includes any costume or article of clothing
+that people wear. The regulation applies to all textiles used
+in adult and children’s wearing apparel. Most children’s
+sleepwear must also meet more stringent flammability
+requirements. Most hats, gloves, footwear, and fabrics used
+between the linings and outer fabrics of garments are
+exempted from this requirement.
+How do you test fabrics or garments to ensure that they
+comply with the flammability requirements?
+What follows provides a general overview of the testing
+requirements. For detailed information about the test
+equipment and procedure, selecting specimens, and other
+requirements, please refer to the regulation, or contact the
+agency’s Office of International Programs at:
+international@cpsc.gov.
+Five specimens measuring 2-inches (51mm) by 6-inches
+(153mm) are used for each test. The specimens are tested
+before and after dry cleaning and washing. The
+specimens are mounted in a specimen holder and placed
+in the test cabinet, as specified in the regulations.
+Textiles with raised fiber surfaces, such as chenille,
+fleece, and terry cloth, are brushed prior to testing.
+After specimens are conditioned (oven dried and desiccator
+cooled), each specimen is placed in the test
+cabinet at a 45 degree angle. The lower surface of the
+specimen (not the edge) is exposed to a gas flame for 1
+second. The specimen is allowed to burn upward until the
+flame burns through the stop cord releasing the weight and
+stopping the timer or extinguishes.
+Test Cabinet
+To arrive at the time of flame spread, average the times at which
+the timer stopped for all five specimens. If that time is less than
+3.5 seconds for plain surface fabrics or less than 4 seconds for
+fabrics with a raised fiber surface, or if the specimens do not burn
+at all, or if only one specimen has a burn time, test a second
+sample of five specimens. When a second sample is tested, the
+time of flame spread is the average of the times for all 10
+specimens tested.
+Summary Information for Clothing Textiles, 16 C.F.R. Part 1610 March 2023

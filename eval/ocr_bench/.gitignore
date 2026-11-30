@@ -1,0 +1,5 @@
+data/
+sources/
+results/*.tmp
+__pycache__/
+results/*.outputs.json

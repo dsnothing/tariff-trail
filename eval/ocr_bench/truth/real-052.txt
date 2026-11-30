@@ -1,0 +1,41 @@
+Unit Pricing Guide (2015)
+4
+Current Regulations – Mandatory and Voluntary
+There is no federal mandate that requires unit pricing. Unit pricing is voluntary unless mandated
+by state laws or regulations. Currently, nine states have mandatory unit pricing regulations:
+Connecticut, Maryland, Massachusetts, New Hampshire, New Jersey, New York, Oregon, Rhode
+Island, Vermont, and the District of Columbia.
+10 State or territory mandatory requirements
+must be met before the recommended best practice requirements in this guide can be
+implemented. Be sure to check with legal counsel to ensure that any practices adopted from this
+guide comply with the state or territory laws that apply to the jurisdiction in which business is
+done.
+Some counties or cities within a state may also have unique requirements, regardless of whether
+the state has mandatory unit pricing or not. It is best to contact the state’s Weights and Measures
+Director11 in the state in which you plan to provide unit pricing to determine if state and/or local
+requirements apply. In addition, 10 other states (Arkansas, California, Florida, Hawaii,
+Mississippi, Montana, Nevada, Virginia, Washington, and West Virginia) and 2 territories
+(Puerto Rico, Virgin Islands) adopt the UUPR from NIST Handbook 13012”
+The UUPR only applies when stores voluntarily provide unit pricing information. If a company
+(or store) decides to provide unit pricing in a state that adopts the UUPR, the company (store) is
+required to meet all the requirements of the UUPR. The UUPR is the best means for providing a
+uniform national approach to unit pricing. This guide is not intended to conflict with the
+UUPR or state unit pricing regulations. When providing unit pricing in a state or territory
+that is under the UUPR or mandatory state regulations, the UUPR or mandatory
+regulations should be consulted to ensure requirements are met before the recommended
+best practice requirements in this guide are implemented.
+Consumer and Retailer Benefits
+Consumers
+Unit pricing is one of the best tools available to consumers to facilitate value and price
+comparison. This is especially important and helpful in today’s economy and in an environment
+where “downsizing” of packages is prevalent. Package downsizing is a practice where the
+package content is reduced without changing the package or the price of the product.
+Retailers
+Some of the benefits retailers have reported are:
+• Unit pricing offers a means of customer service, satisfaction, and improves the shopping
+experience.
+• It provides a tool to provide stock keeping and health information.
+10 A Guide to Retail Pricing Laws and Regulations http://nist.gov./pml/wmd/metric/pricing-laws.cfm
+11 State Weights and Measures Directors http://www.nist.gov/pml/wmd/state-directors-ac.cfm
+12NIST Handbook 130, “Uniform Laws and Regulations in the areas of legal metrology and engine fuel quality”
+http://www.nist.gov/pml/wmd/pubs/hb130.cfm

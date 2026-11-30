@@ -1,0 +1,59 @@
+Unit Pricing Guide (2015)
+20
+Label Using U.S. Customary Units of Measurement
+(Label is not to scale and for example purposes only.)
+Best Brand Filtered Water 16.9 FL OZ
+Retail Price
+$ 1.05
+Unit Price
+6¢ per fl oz
+Retailer barcode goes here along with other retailer data
+(order code, pack size, UPC number…)
+Product identity, brand,
+and size should be clear,
+conspicuous, and bold.
+Print should be in black
+with a white background
+for all “blocks.” The unit
+price should have a color
+background.
+Use of upper and lower
+case for all text is
+recommended.
+Use correct abbreviations
+for units.
+The words “Retail Price”
+or similar words should
+be printed above actual
+retail price.
+Use correct display of
+dollars and cents.
+Words “Unit Price” should
+be above the actual unit
+price.
+Use the word “per” to link
+the price per unit.
+A color background should
+be provided in this block to
+help differentiate (contrast)
+it from the retail price. A
+white background is
+acceptable.
+Correct units and
+abbreviations must be used
+and must be uniform across
+all commodities of like
+products.
+Use correct display of
+dollars and cents.
+Use a space between
+quantity and unit (e.g.,
+16.9 FL OZ not 16.9FL OZ)
+in the product identity and
+unit price.
+Retailer specific information should be less prominent (i.e., not bolded,
+smaller font size) than required information on the other three “blocks.”
+Exceptions can be made in instances where state requirements may
+dictate terms such as a WIC (Woman Infant Children) logo or when
+information such as the barcode (i.e., self-scan) is directly utilized by
+consumers.

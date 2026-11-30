@@ -1,0 +1,40 @@
+Unit Pricing Guide (2015)
+6
+o Bottled water could be unit priced by the liter or 100 mL if unit priced in metric,
+or unit priced by the gallon, quart, pint, or fluid ounce if in the U.S. customary
+system, in accordance with the UUPR. All bottled water must be unit priced in
+the same unit of measure to enable value comparison. For example, all water may
+be unit priced per 100 mL or all bottled water may be unit priced per fluid ounce.
+What must be avoided is to have some bottled water unit priced per liter and other
+bottled priced by the 100 mL, or some bottled water unit priced per quart and
+other bottled waters being unit priced per fluid ounce.
+• Placement and Contrast
+Placement of required and optional information should follow the suggested “graphic
+alignment principle” or “block” format as outlined in this document.
+o The unit price “block” is often color coded to distinguish itself from the retail
+price. The color chosen should provide a clear contrast from the color
+background used for the rest of the label.
+• Selling and Unit Price Identical
+Even if the selling price and unit price are the same, a unit price should still be provided
+to maximize consumer use of unit prices and minimize confusion.
+• Sale Signs, Loyalty Card Promotions, and Other Promotional Signing
+Unit prices should be displayed on all sale signs (i.e., club card promotions) as well as
+the regular shelf label.
+• Bottom Shelf Labels
+Consideration should be given to providing larger unit price labels on the bottom shelf (if
+practical, feasible, and cost effective) as compared to unit price labels on higher shelves.
+This will allow for larger and bolder fonts to be printed for viewing at greater (lower)
+distances, especially for the lower shelves. Consumers have complained that labels on
+bottom shelves are difficult to read due to the viewing distance. Retailers generally will
+need software that can support “flagging” items merchandised on the bottom shelf so the
+correct size unit price label can be generated for the store. Using the largest label
+possible as well as the largest font size feasible is important to the consumers’ ability to
+read bottom shelf labels.
+• Viewing and Display
+Care should be taken to ensure unit price labels are displayed so that all information can
+be easily seen and read. Viewing angle can greatly influence the noticeability and
+readability of information. Therefore, great care should be taken to ensure that labels in
+difficult viewing situations, for example lower and upper shelves, are angled to assist the
+reader. Placing labels at vertical or near vertical position should be avoided. Care
+should also be taken to ensure that sign holders and other shelf attachments do not
+obscure the unit price information.

@@ -1,0 +1,83 @@
+Evergreen Clothing Factory
+Tirana, Albania   Tel: +54 29 1355 6020
+SIZE CHART AND BILL OF MATERIALS  WV-4857
+Ref: TS-2024-0974   Rev 04   Issued 2026-12-28
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+36
+97
+87
+104
+66
+63
+38
+102
+88
+102
+65
+64
+40
+107
+100
+109
+71
+61
+42
+112
+102
+118
+70
+63
+44
+117
+103
+119
+71
+65
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+60% Cotton 40% Polyester
+FB-1383
+1.97
+m
+Rib trim
+Cotton jersey
+RB-788
+0.13
+m
+Main label
+Woven polyester
+LB-677
+1
+pc
+Care label
+Printed satin
+CL-654
+1
+pc
+Thread
+Polyester core spun
+TH-710
+180
+m
+Zipper
+Nylon coil
+ZP-964
+48
+cm
+Polybag
+LDPE 0.04 mm
+PB-400
+1
+pc
+All measurements +/- 1.2 cm. Approved 2026-07-11

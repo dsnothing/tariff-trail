@@ -1,0 +1,40 @@
+NAFTA for Textiles and Textile Articles
+May 2008
+tariff change requirements set out in the rule for that good. If the rule
+requires that the good must also satisfy the tariff change requirements for
+visible lining fabrics listed in chapter rule 1 for this chapter, such
+requirement shall only apply to the visible lining fabric in the main body of
+the garment, excluding sleeves, which covers the largest surface area,
+and shall not apply to removable linings.
+This rule is composed of two parts. The first part of this rule is concerned with garments
+made up of differing components; the other part contains additional information on
+linings. Since we have just been considering the topic of linings, we will look at the
+second part first. This rule contains several additional facts about linings:
+• The lining rules do not apply to removable linings.
+• If a lining is made up of more than one fabric, only the fabric of the main body of
+the garment is to be considered - sleeves are excluded.
+• If the main body of the garment, excluding sleeves, contains two or more
+different fabrics, the lining rule applies to the fabric that covers the greatest
+surface area.
+Example 10:
+An otherwise qualifying denim jacket of 6201.92.20 is lined with a
+wholly Mexican cotton flannel (5209.32) in the main body of the
+garment and a Korean woven acetate lining in the sleeves.
+The Specific Rule of Origin for subheadings 6201.91-6201.93 requires:
+A change to subheadings 6201.91 through 6201.93 from any other
+chapter, except from headings 5106 through 5113, 5204 through 5212,
+5307 through 5308 or 5310 through 5311, chapter 54, or headings 5508
+through 5516, 5801 through 5802 or 6001 through 6006, provided that:
+(A) the good is both cut and sewn or otherwise assembled in the
+territory of one or more of the NAFTA parties, and
+(B) the visible lining fabric listed in chapter rule 1 for chapter 62
+satisfies the tariff change requirements provided therein.
+Because of part B of this rule, we must at least consider the lining rule. However, only
+the acetate sleeve lining is from a non-NAFTA source. Chapter 62 rule 3 says that we
+need not consider this lining because it is not in the main body of the garment. Hence,
+this jacket is originating.
+4. Rules for Garments with Multiple Components
+The first part of Chapter 61 rule 2 (which is identical to Chapter 62 rule 3) concerns the
+origin determination of garments constructed from differing components. It states that
+“the rule applicable to the good shall only apply to the component that determines the
+19

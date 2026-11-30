@@ -1,0 +1,36 @@
+Unit Pricing Guide (2015)
+29
+APPENDIX A.
+Unit Pricing Checklist
+Design Unit Price Label Layout
+□ Retail price on left – unit price on right. Numerals should be in bold type.
+□ The unit price should be displayed consistently with a color background different from
+that of the retail price.
+□ The minimum height of the unit price should be a minimum of 6 mm or 0.24 in, but no
+less than 50 % of the retail price. Effort should be used to display a font size that will
+“fill up” the block.
+□ Unit Price should have term “Unit Price” above the numeral(s) and Retail Price should
+have the term “Retail Price,” “You Pay,” or something similar above the numeral(s).
+□ The term “per” should appear below the numeral unit price to designate the unit price
+“per” unit of measure.
+□ The product description and size should be prominently displayed.
+□ Other information (e.g., order code, bar code, etc.) may be included on the label or sign,
+but only so as to not interfere with or diminish the prominence and clarity of the selling
+price, unit price and product description.
+□ All information should be clear, prominent, and conspicuous. Consumer information
+should stand out from retailer information.
+□ Spacing between the quantity and unit in the product identity and unit price (e.g., 100 g
+not 100g; 3.5 oz not 3.5oz).
+Ongoing Maintenance
+□ Determine the correct unit of measure and the price per unit of measure for each item and
+the category in which it belongs. The unit price measure must be consistent for all
+products in like categories.
+□ Develop automated system checks and audits.
+□ Ensure correct symbols and abbreviations are being used.
+□ Determine whether rounding will occur to the whole cent or tenth of cent.
+□ Unit pricing should be provided on labels and sale signs.
+Other Considerations
+□ Retailers should consider an audit program to ensure consistent and accurate item (price)
+and unit pricing. This includes correct calculations of the unit price, consistent and
+proper units of measure across like items and that all items are unit priced.
+□ Retailers should consider an education and outreach program to consumers.

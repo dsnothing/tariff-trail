@@ -1,0 +1,63 @@
+Unit Pricing Guide (2015)
+19
+Label Using Metric Units of Measurement
+(Label is not to scale and is for example purposes only.)
+Best Brand Filtered Water 500 mL
+Retail Price
+$ 1.05
+Unit Price
+$ 2.10 per liter
+Retailer barcode goes here along with other retailer data
+(order code, pack size, UPC number…)
+Product identity, brand, and
+size should be clear,
+conspicuous, and bold.
+Use of upper and lower case
+for all text is recommended.
+Units should be in metric
+and represent the quantity
+on the package.
+Correct abbreviations for
+units should be used.
+The words “Retail Price”
+or similar words should
+be printed.
+All information should be
+in bold font.
+Use correct display of
+dollars and cents.
+Font size for Unit Price should
+be as large as possible but no
+less than 0.24 in or 6 mm. The
+font size of the unit price
+should not be less than 50 % of
+the retail price font size.
+All information should be in
+bold font.
+The words “Unit Price” and
+“per” should be printed.
+A color background should be
+provided in this block to help
+differentiate it from the retail
+price. A white background is
+acceptable.
+Correct units and abbreviations
+must be in metric and uniform
+across all commodities of like
+products.
+Please be advised that states
+with mandatory regulations
+may have provisions requiring
+units be in U.S. customary
+units only.
+Use a space between quantity
+and unit (e.g., 500 mL not
+500mL) in the product identity
+and unit price.
+Use correct display of dollars
+and cents.
+Retailer specific information should be less prominent (i.e., not
+bolded, smaller font size) than required information on the other three
+“blocks.” Exceptions can be made in instances where state
+requirements may dictate terms such as a WIC (Woman Infant
+Children) logo or when information such as the barcode (i.e., selfscan) is directly utilized by consumers.

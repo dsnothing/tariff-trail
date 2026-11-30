@@ -1,0 +1,39 @@
+Textile & Apparel Rules of Origin
+April 2004
+The result is that the determination of the country of origin is defined in objective
+tariff classification shifts rather than subjective terms such as “substantial
+assembly” or “new commercial product.” By using HTS classifications, there is no doubt
+when a change in the country of origin occurs. If a shipper knows the classification of a
+textile product he is exporting, he merely has to locate the classification in the tariff shift
+rules to see if the required change of classifications occurred when the product was
+produced or manufactured. If the tariff shift has occurred and any other listed
+requirement is met, then the country of origin is changed by the processing.
+For example, the tariff classification for 5204 through 5207 (cotton yarns) states
+that the tariff shift must be from any other heading provided that the change or shift
+results from a spinning process. This defines the country of origin for spun yarns (see
+above). The tariff shift for 5208 through 5212 requires a shift from classifications for
+yarns, fibers or filaments that results from a fabric making process. Similarly, shifts for
+6302 require that the country of origin of certain linens must be from the fabric forming
+process, i.e., the country in which the fabric was woven and not the country in which the
+fabric for the linens were cut and sewn, while certain other linens may originate in the
+country where the fabric comprising the good was both dyed and printed when
+accompanied by two or more specified finishing operations.
+3. Textile or apparel products for which the major parts are knit-to-shape.
+4. Textile or apparel products wholly assembled in one country except for
+the 16 specified exceptions.
+When the product is manufactured in two or more countries and the country of
+origin cannot be determined by the four rules above, the country of origin is:
+5. The country in which the most important assembly or manufacturing
+process occurs, and, if that cannot be determined,
+6. The last country in which an important assembly or manufacturing
+process occurs.
+REMEMBER: Cutting will almost never confer country of origin. For garments, the
+above rules are based on assembly operations, not on cutting.
+SPECIAL EXCEPTIONS & CONSIDERATIONS
+Israel Free Trade Agreement
+Israel is an exception to the country of origin rules. The country of origin for
+textile and apparel products from Israel will continue to be determined by the rules set
+forth in § 12.130 (19 CFR § 12.130), e.g., the origin of most garments is the country in
+which the components are cut to shape, although for tailored or complex garments, the
+origin is the country in which the garments are wholly assembled. In T.D. 96-58,
+15

@@ -1,0 +1,83 @@
+Sapphire Textiles Co., Ltd.
+Cairo, Egypt   Tel: +95 35 5104 4837
+SIZE CHART AND BILL OF MATERIALS  KN-5831
+Ref: TS-2025-0667   Rev 04   Issued 2026-10-01
+Finished garment measurements
+Size
+Chest cm
+Waist cm
+Hip cm
+Length cm
+Sleeve cm
+XS
+104
+92
+105
+63
+61
+S
+109
+96
+115
+70
+64
+M
+114
+109
+119
+64
+62
+L
+119
+114
+120
+64
+63
+XL
+124
+112
+124
+69
+65
+Bill of materials
+Component
+Material
+Code
+Qty
+Unit
+Shell fabric
+80% Wool, 20% Nylon
+FB-9017
+1.47
+m
+Rib trim
+Cotton jersey
+RB-954
+0.17
+m
+Main label
+Woven polyester
+LB-375
+1
+pc
+Care label
+Printed satin
+CL-206
+1
+pc
+Thread
+Polyester core spun
+TH-855
+240
+m
+Zipper
+Nylon coil
+ZP-925
+63
+cm
+Polybag
+LDPE 0.04 mm
+PB-494
+1
+pc
+All measurements +/- 0.8 cm. Approved 2025-04-19
