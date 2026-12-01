@@ -6,7 +6,8 @@
 - No account/key/install required; refresh resets the session. Four sample scenarios are included.
 - Video copied from the existing captioned recording into ignored web/public/tariff-trail-workflow.webm before build.
 - Build: clear VITE_API_BASE, then npm.cmd run build --prefix web from the repo root.
-- Deploy: npx.cmd vercel deploy web/dist --name tariff-trail-demo --prod --yes.
+- After each build, link explicitly: npx.cmd vercel link --project tariff-trail-demo --yes --cwd web/dist.
+- Remove web/dist/.env.local if the CLI created it, then npx.cmd vercel deploy web/dist --prod --yes.
 - Seven Playwright browser tests passed (workflow, correction, permissions, revert, audit, ingestion refusal, responsive checks).
 - Public deployment opened successfully in an incognito browser without authentication.
 - Existing staged backend changes were preserved; deployment contains only the frontend static build.
