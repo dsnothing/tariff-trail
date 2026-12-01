@@ -4,6 +4,8 @@ __pycache__/
 .pytest_cache/
 node_modules/
 web/dist/
+web/public/tariff-trail-workflow.webm
+.vercel/
 .env
 *.sqlite
 *.sqlite3

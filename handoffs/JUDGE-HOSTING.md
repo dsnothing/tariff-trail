@@ -1,0 +1,13 @@
+# Judge hosting checkpoint — 2026-12-01
+- Public interactive demo: https://tariff-trail-demo.vercel.app
+- Guide and captioned video: https://tariff-trail-demo.vercel.app/judge-guide.html
+- Deployed the prebuilt web/dist static output to the user's Vercel project tariff-trail-demo.
+- The hosted application uses browser-memory fixtures; no live extraction, Python engine or shared database.
+- No account/key/install required; refresh resets the session. Four sample scenarios are included.
+- Video copied from the existing captioned recording into ignored web/public/tariff-trail-workflow.webm before build.
+- Build: clear VITE_API_BASE, then npm.cmd run build --prefix web from the repo root.
+- Deploy: npx.cmd vercel deploy web/dist --name tariff-trail-demo --prod --yes.
+- Seven Playwright browser tests passed (workflow, correction, permissions, revert, audit, ingestion refusal, responsive checks).
+- Public deployment opened successfully in an incognito browser without authentication.
+- Existing staged backend changes were preserved; deployment contains only the frontend static build.
+- GitHub auto-linking failed in Vercel; deployment succeeded directly. Updates require build and redeploy.

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tariff Trail — judge guide</title>
+<style>
+body{font:18px/1.65 system-ui,sans-serif;color:#172b25;background:#f7f9f6;max-width:850px;margin:40px auto;padding:0 24px}h1,h2{line-height:1.2}a{color:#075e43}li{margin:12px 0}video{width:100%;background:#111}aside{border-left:4px solid #a05c13;padding:8px 20px;background:#fff4e5}small{font-size:15px}a:focus-visible{outline:3px solid #075e43;outline-offset:4px}
+</style>
+<main>
+<h1>Try Tariff Trail in five minutes</h1>
+<p><a href="/">Open the interactive demo →</a> No installation, account, API key or payment required.</p>
+<aside><strong>This hosted version uses simulated extraction and browser-memory fixtures.</strong> It demonstrates the interface and accountability workflow. It does not run the Python tariff engine or a live AI model, and cannot classify arbitrary products. Do not use its results for customs filings. Use the four built-in examples; editing their text does not establish classification accuracy.</aside>
+<h2>Try these workflows</h2>
+<ol>
+<li><strong>Inspect a decision.</strong> Leave the cotton T-shirt example selected and click <strong>Classify</strong>. Click a fact to highlight its source quote. Expand the legal source beneath a decision.</li>
+<li><strong>Test permissions.</strong> As Analyst, try <strong>Approve and save to register</strong>. It is refused. Switch to <strong>Broker</strong> in the header and approve. These roles are demonstrative switches, not real authentication.</li>
+<li><strong>Recover from an action.</strong> Open <strong>Register</strong>, revert to version 1, and give a reason. The history retains the newer action. Open <strong>Audit log</strong> and click <strong>Verify audit log</strong>.</li>
+<li><strong>Try an unsafe input.</strong> Return to <strong>New case</strong>, choose <strong>Supplier text with hidden instruction</strong>, and classify. Inspect the flagged instruction and escalation. Also try <strong>Missing fibre percentages</strong> and <strong>Outside scope</strong>.</li>
+<li><strong>Test a correction.</strong> In a new cotton T-shirt case, edit a fact and save it with a reason. The old classification becomes invalid. Demo corrections are not validated by the server's fact rules. Reload the page to restore the original fixtures.</li>
+</ol>
+<p>Everything in this hosted demo stays in your current browser session. Nothing is filed, emailed or saved to a shared database. Refreshing clears your changes. PDF, photo and URL ingestion require the local backend and are unavailable in this hosted demo.</p>
+<h2>Watch the complete workflow</h2>
+<p>2 minutes 13 seconds, with captions and a simulated-extraction disclosure. Includes an incorrect decision, correction, approval refusal, revert and audit verification.</p>
+<video controls preload="metadata" aria-label="Captioned Tariff Trail workflow with simulated extraction"><source src="/tariff-trail-workflow.webm" type="video/webm">Your browser cannot play this video. <a href="/tariff-trail-workflow.webm">Download the recording</a>.</video>
+<p><a href="/tariff-trail-workflow.webm" download>Download the video</a></p>
+<h2>Test the real implementation</h2>
+<p><a href="https://github.com/dsnothing/tariff-trail">Public source and local setup instructions</a> · <a href="https://github.com/dsnothing/tariff-trail/blob/main/docs/submissions/TEST-CASES.md">Testing evidence and limitations</a></p>
+<p>The local FastAPI application runs the real extractor, tariff rules, persistence and server-enforced permission checks. Live extraction needs your own provider key; availability has been unreliable. The latest fresh-text live run completed extraction but held for review without assigning a tariff code. Woven coverage is incomplete, footwear is unsupported, and scanned-document OCR is experimental. No OCR or live classification accuracy is claimed.</p>
+</main></html>

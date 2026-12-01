@@ -13,6 +13,18 @@ results. Every number below points to a file in `evidence/` or `eval/`.
 
 Tariff Trail
 
+## Judge access
+
+Interactive workflow demo: https://tariff-trail-demo.vercel.app
+
+Five-minute guide and captioned workflow video: https://tariff-trail-demo.vercel.app/judge-guide.html
+
+No login, installation or API key required. This hosted version uses simulated extraction
+and browser-memory fixtures to demonstrate decision inspection, permission refusals,
+approval, correction, revert and audit verification. It does not run the Python tariff engine
+or live AI extraction; use its four supplied scenarios. Reload to reset. Real backend setup
+and evidence are available at https://github.com/dsnothing/tariff-trail.
+
 ## One-line summary
 
 An agent that proposes US import tariff codes for clothing as a chain of small, inspectable

@@ -207,7 +207,7 @@ export function App() {
             <code className="mono">VITE_API_BASE</code> is empty). Using canonical contract fixtures
             in browser memory. Demo corrections are not validated against the server's fact rules.
           </span>
-          <span>Live API calls activate automatically when VITE_API_BASE is set.</span>
+          <span><a href="/judge-guide.html">Judge guide &amp; recorded demo</a> · No account or API key needed. Reload to reset your session.</span>
         </div>
       )}
 

@@ -6,6 +6,21 @@ undo and evaluation against real US Customs rulings.
 
 Start with `PLAN.md`. Agent task briefs are in `briefs/`.
 
+## Judges: try it without setup
+
+**[Open the interactive demo](https://tariff-trail-demo.vercel.app)** ·
+**[Five-minute guide and captioned video](https://tariff-trail-demo.vercel.app/judge-guide.html)**
+
+No account, installation or API key is required. Choose one of the four built-in
+examples to inspect source evidence, try an analyst approval refusal, switch to
+Broker, approve, revert and verify the audit log. Reload to reset the session.
+
+The hosted demo uses **simulated extraction and in-memory fixtures**, not the
+Python classification engine or a live model. It demonstrates the workflow;
+arbitrary product text does not test model accuracy. PDF/photo/URL ingestion
+requires the local backend below. No shared database, filing or email service is
+connected. The video carries the same simulated-extraction disclosure.
+
 ## Setup (Windows, PowerShell)
 
     py -3.14 -m venv .venv
