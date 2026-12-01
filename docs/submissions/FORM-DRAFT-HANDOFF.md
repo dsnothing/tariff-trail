@@ -85,3 +85,11 @@
    - Full `git log -p` secret scan (`AIza|sk-|x-goog-api-key`): **0 real secret values** (174 code/doc pattern matches only).
    - `git ls-files` hygiene scan (`sqlite3|\.venv|node_modules|data/raw/cross/`): **0 disallowed tracked files**.
    - Targeted `pytest tests/eval/test_live_final.py -q`: **4 passed in 0.78s** (temp dir cleaned up).
+
+---
+
+## 5. Public GitHub Repository Published (02:57–02:58 AM EST)
+
+- **Repository URL:** `https://github.com/dsnothing/tariff-trail` (public, `main` pushed & tracking `origin/main`).
+- **Signed-out check:** `Invoke-WebRequest https://github.com/dsnothing/tariff-trail` returned **HTTP 200** with README visible (`HAS_README=True`).
+- **Synced to Devpost private draft:** Added `https://github.com/dsnothing/tariff-trail` to `"Try it out" links` and replaced the `[USER TO COMPLETE BEFORE SUBMIT — add public GitHub repository URL]` placeholder in `About the project`, saved draft (still `DRAFT`, terms unchecked, not submitted).

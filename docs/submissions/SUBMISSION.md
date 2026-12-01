@@ -124,7 +124,7 @@ development dataset.
 
 ## Source code and access
 
-**[USER]** Public repository URL (not yet published; see `docs/submissions/ACCESS-CHECKLIST.md`).
+Public repository: https://github.com/dsnothing/tariff-trail (verified accessible signed out).
 Run locally with the steps in `README.md`. Deployment: none (the rules require one only if
 available).
 
