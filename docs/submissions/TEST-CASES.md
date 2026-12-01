@@ -62,12 +62,14 @@ refused), which is the intended fail-safe behaviour.
 
 Earlier live evidence (29 Nov, `handoffs/LIVE-SMOKE-08.md`): product-photo reading succeeded
 twice end to end with Gemini (3.5 Flash and 3.8 Flash), keeping visual observations separate from
-printed text and refusing to infer fibre from a photo. **Live text extraction and OCR have not
-yet succeeded**; we do not claim them.
+printed text and refusing to infer fibre from a photo. At that time live text extraction and
+OCR had not succeeded; the final text run below supersedes the text-execution status only.
 
-**Final live run (pending, 1 Dec):** a capped run (at most 6 calls) on fresh inputs is being
-recorded in `evidence/submission/live-final/` with its `HANDOFF.md`. Until that file exists, the
-statement above stands. Results will be copied here only from that file.
+**Final live run (1 Dec):** five bounded Google calls on a fresh manufacturer excerpt produced
+one completed extraction: one fact accepted with an exact source quote, five assertions rejected.
+The real pipeline returned `needs_broker_review` and no tariff code. The other calls failed with
+503, timeout or MAX_TOKENS. This proves live execution and abstention, not classification
+accuracy or reliable extraction. Full evidence: `evidence/submission/live-final/HANDOFF.md`.
 
 ## Scanned-document OCR (experimental, no accuracy claim)
 

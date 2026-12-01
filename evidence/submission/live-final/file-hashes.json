@@ -1,0 +1,14 @@
+{
+  "scripts\\live_final.py": "9773bdae5ee9d68ba85ce705bcf72067457b3c0af896a658aa6de6386a49da8c",
+  "tests\\eval\\test_live_final.py": "f989c43ffd7ff2e3cd1265ad5c2129e58a73f2a200c9c9d5308359b30fe2b4d7",
+  "engine\\llm.py": "5b234029546b57add079660315f9c9c368a62e0dd040d0118e0da4333f8db7b0",
+  "engine\\extractor.py": "7c483eede9ec613efaa6929a5976fb6699ba778c16659a71d041700348c7c68d",
+  "evidence\\submission\\live-final\\DIAGNOSIS.md": "190820931c37768f84ba114cc7199c125013509bc67a60b7fa833cf4ef73d457",
+  "evidence\\submission\\live-final\\extraction-schema.json": "cb69229afa6cb655b1b65f0ad71ad12c2b5d3865315ea3f0f3c1cbeb936f8b3b",
+  "evidence\\submission\\live-final\\HANDOFF.md": "cefb034a225cb8aaa1f85401d9696c645c1a90f0878744a925086454f3e5491d",
+  "evidence\\submission\\live-final\\INPUT-PROVENANCE.md": "f76c3f8a2aba0b1b5858c6c3ad2c2bc9be057f42266d2c904a3535dcdac45233",
+  "evidence\\submission\\live-final\\report.json": "c255f89414240ec46d9879a667be9b777768fa6e3fd6d35ce50506aa6c7b2004",
+  "evidence\\submission\\live-final\\RESULT.md": "d15dec69b37747860d7415067e58e1a6693257979b806c98411958d57e3a4a6b",
+  "evidence\\submission\\live-final\\supplier-input.txt": "fb05b9026ae4d87c8a1305a3420f3b5a6451c5500eb8fb76848a4a449e5741e8",
+  "evidence\\submission\\live-final\\tests.log": "29e974e44d8e5f91c88cbd5326c2456ac9b4c3a55bc21e8d207f24a4e9afe261"
+}

@@ -1,0 +1,14 @@
+# Live-final implementation handoff ? 2026-12-01 UTC
+- Role: Codex L3; full skills read: karpathy-guidelines, systematic-debugging; initial credential gap resolved privately.
+- Status: live fresh-input hold DEMONSTRATED; no tariff-code/accuracy claim. Completed before 07:40 UTC deadline.
+- Changed: scripts/live_final.py, tests/eval/test_live_final.py, evidence/submission/live-final/**. No production engine/extractor or API changes.
+- Runner: --phase plain|tiny|extract, --model gemini-3.8-flash|gemini-3.5-flash; environment-only GEMINI_API_KEY; six-call ledger cap; hard worker deadline 58s; no automatic retry/fallback.
+- Actual live calls: 5. Plain3.8:503/UNAVAILABLE8.319s; tiny3.8:timeout45.121s; extract3.8:503/UNAVAILABLE2.027s; extract3.5/default:MAX_TOKENS21.937s; extract3.5/low:completed6.304s.
+- Fresh AS Colour manufacturer excerpt was selected before outputs; source/selection limits in INPUT-PROVENANCE.md; no held-out reads/input tuning.
+- Successful call: 1 accepted fact garment_category=Staple Tee, exact source quote offsets[0,10); 5 rejected assertions retained; no fabricated repairs.
+- Real pipeline: needs_broker_review; hts_code=null; missing fabric_construction/fibre_composition. Proof of live hold, not accurate classification.
+- Alias caveat: official docs route gemini-3.5-flash to3.6; served model version not retained. Single low-thinking success is not a causal reliability claim.
+- Evidence: report.json full sanitized input/output/errors/decisions; RESULT.md; DIAGNOSIS.md official docs; extraction-schema.json; file-hashes.json.
+- Tests: 10 passed0.88s, scoped live-runner and adapter diagnostics; tests.log. Default Windows pytest temp access denied initially; dedicated basetemp resolved setup.
+- No git mutations, deployment, ports, OCR, submission or external posting; original missing credential and unrelated secret never used.
+- Remaining: no live ten-digit classification or model accuracy benchmark; extraction rejected most returned assertions. Broker/provenance gates preserved.

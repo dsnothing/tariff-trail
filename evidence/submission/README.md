@@ -9,7 +9,7 @@ Deadline: Tue 1 Dec 2026, 03:30 Eastern. Portal: https://www.studentchakra.com/h
 | Sources, state, roles, confidence, escalation, undo | `docs/submissions/ACCOUNTABILITY.md` | Done |
 | Test cases (22: 16 simulated incl. 12 failure, 4 ready; 6 live attempts) | `docs/submissions/TEST-CASES.md`, `cases/` | Done; 3 mismatches disclosed |
 | Live provider evidence | `live/live-2026-11-30.*`, `handoffs/LIVE-SMOKE-08.md` | 30 Nov: 6/6 calls HTTP 503 UNAVAILABLE; only photo reading has succeeded live (29 Nov) |
-| Final live run on fresh inputs | `live-final/` + `live-final/HANDOFF.md` | **Pending** (Codex worker, max 6 calls); root copies results only from its handoff |
+| Final live run on fresh inputs | `live-final/` + `live-final/HANDOFF.md` | Five calls; one live extraction accepted one quoted fact, rejected five assertions, then held for broker review with no code. Live execution proved; classification accuracy remains unverified. |
 | Scanned OCR | `eval/ocr_bench*/results/`, `handoffs/LEAD-OCR-10-FINAL.md` | Experimental/optional; 95% target missed, measurement stopped; **no accuracy claim**; records kept |
 | Recorded complete workflow + incorrect decision | `video/tariff-trail-workflow.webm` (2:13, local only, gitignored), `video/README.md` | Done; SIMULATED EXTRACTION captioned; not uploaded |
 | Visual + keyboard QA (375 / 1280) | `qa/README.md`, `web/e2e/qa-keyboard.spec.ts` | Done; screenshots use demo-mode fixtures |

@@ -1,0 +1,1061 @@
+{
+  "created_at": "2026-12-01T07:35:39.776608+00:00",
+  "provider": "google",
+  "live": true,
+  "max_calls": 6,
+  "calls": [
+    {
+      "number": 1,
+      "phase": "plain",
+      "model": "gemini-3.8-flash",
+      "started_at": "2026-12-01T07:35:39.776647+00:00",
+      "status": "provider_failed",
+      "deadline_s": 58,
+      "thinking": null,
+      "request_shape": {
+        "top_level_fields": [
+          "contents",
+          "generationConfig"
+        ],
+        "generation_config": {
+          "maxOutputTokens": 64
+        },
+        "request_body_sha256": "bb2c6b7546ccea286b924679164734a459c3a5a91f81a2433c8f180dc89b1cbd"
+      },
+      "provider_error": {
+        "http_status": 503,
+        "status": "UNAVAILABLE",
+        "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      "diagnostic": {
+        "kind": "http",
+        "http_status": 503,
+        "provider_status": "UNAVAILABLE",
+        "finish_reason": null,
+        "latency_s": null
+      },
+      "finished_at": "2026-12-01T07:35:49.320766+00:00",
+      "latency_s": 8.319
+    },
+    {
+      "number": 2,
+      "phase": "tiny",
+      "model": "gemini-3.8-flash",
+      "started_at": "2026-12-01T07:36:00.733324+00:00",
+      "status": "provider_failed",
+      "deadline_s": 58,
+      "thinking": null,
+      "request_shape": {
+        "top_level_fields": [
+          "contents",
+          "generationConfig",
+          "systemInstruction"
+        ],
+        "generation_config": {
+          "maxOutputTokens": 256,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          }
+        },
+        "request_body_sha256": "f437c7fc7e4d06726e8eaa6dddf34f1d8905504f1d0d788684d34e5e47c7322d"
+      },
+      "diagnostic": {
+        "kind": "timeout",
+        "http_status": null,
+        "provider_status": null,
+        "finish_reason": null,
+        "latency_s": 45.119
+      },
+      "finished_at": "2026-12-01T07:36:46.780266+00:00",
+      "latency_s": 45.121
+    },
+    {
+      "number": 3,
+      "phase": "extract",
+      "model": "gemini-3.8-flash",
+      "started_at": "2026-12-01T07:36:55.131925+00:00",
+      "status": "provider_failed",
+      "deadline_s": 58,
+      "thinking": null,
+      "request_shape": {
+        "top_level_fields": [
+          "contents",
+          "generationConfig",
+          "systemInstruction"
+        ],
+        "generation_config": {
+          "maxOutputTokens": 6000,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "$defs": {
+              "ExtractedFact": {
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "additionalProperties": {
+                          "type": "number"
+                        },
+                        "type": "object"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Value"
+                  },
+                  "confidence": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "title": "Confidence",
+                    "type": "number"
+                  },
+                  "sources": {
+                    "items": {
+                      "$ref": "#/$defs/SourceSpan"
+                    },
+                    "title": "Sources",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name",
+                  "value",
+                  "confidence",
+                  "sources"
+                ],
+                "title": "ExtractedFact",
+                "type": "object"
+              },
+              "SourceSpan": {
+                "additionalProperties": false,
+                "description": "Exact location of the text a fact came from.",
+                "properties": {
+                  "doc_id": {
+                    "title": "Doc Id",
+                    "type": "string"
+                  },
+                  "start": {
+                    "minimum": 0,
+                    "title": "Start",
+                    "type": "integer"
+                  },
+                  "end": {
+                    "minimum": 0,
+                    "title": "End",
+                    "type": "integer"
+                  },
+                  "quote": {
+                    "title": "Quote",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "doc_id",
+                  "start",
+                  "end",
+                  "quote"
+                ],
+                "title": "SourceSpan",
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "facts": {
+                "items": {
+                  "$ref": "#/$defs/ExtractedFact"
+                },
+                "title": "Facts",
+                "type": "array"
+              }
+            },
+            "required": [
+              "facts"
+            ],
+            "title": "Extraction",
+            "type": "object"
+          }
+        },
+        "request_body_sha256": "f5d2ecf4bfd3916a592e2d55c87aa3fe32ad6f61519837126e7ee9f2293adab5"
+      },
+      "provider_error": {
+        "http_status": 503,
+        "status": "UNAVAILABLE",
+        "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      "diagnostic": {
+        "kind": "http",
+        "http_status": 503,
+        "provider_status": "UNAVAILABLE",
+        "finish_reason": null,
+        "latency_s": 1.792
+      },
+      "document": {
+        "doc_id": "ascolour-staple-5001-dec01",
+        "kind": "supplier_spec",
+        "filename": null,
+        "sha256": "1e6425b76f204f20c67f71b816bd2ab13792e110da0f36e90c12058f3cd35172",
+        "received_at": "2026-12-01T07:36:56.029725Z",
+        "text": "Staple Tee 5001\nproduct type:\nT-Shirts\ngender:\nMen\nFabric\nMid weight, 180 GSM, 28-singles, 100% Australian combed cotton* (heathers 15% viscose)\nConstruction\nNeck ribbing, side seamed, shoulder to shoulder tape, double needle hems, preshrunk to minimise shrinkage\n",
+        "trusted": false,
+        "origin": "pasted_text",
+        "media_type": null,
+        "byte_size": null,
+        "requested_url": null,
+        "source_url": null,
+        "page_count": null,
+        "segments": [],
+        "derivation": null,
+        "limitations": [],
+        "has_original": false
+      },
+      "extracted_facts": {
+        "case_id": "live-final-dec01",
+        "facts": {},
+        "conflicts": [
+          {
+            "name": "__extraction__",
+            "values": [],
+            "explanation": "Fact extraction provider unavailable; no facts inferred."
+          }
+        ],
+        "missing": [
+          "fabric_construction",
+          "fibre_composition",
+          "garment_category"
+        ],
+        "suspicious_instructions": []
+      },
+      "pipeline_result": {
+        "contract_version": "1.0.0",
+        "case_id": "live-final-dec01",
+        "pack_id": null,
+        "hts_code": null,
+        "hts_description": null,
+        "tariff_edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
+        "decisions": [
+          {
+            "node_id": "scope",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "method": "rule",
+            "status": "needs_info",
+            "reasons": [
+              "Required fact: fabric_construction"
+            ],
+            "facts_used": [
+              "fabric_construction"
+            ],
+            "legal_refs": [
+              {
+                "source": "HTSUS ch61 notes",
+                "edition": "2026 HTS Revision 23",
+                "excerpt": "1. This chapter applies only to made up knitted or crocheted articles.",
+                "url": "https://hts.usitc.gov/reststop/getChapterNotes?doc=61"
+              }
+            ],
+            "similar_rulings": [],
+            "alternatives": {}
+          },
+          {
+            "node_id": "scope",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "method": "rule",
+            "status": "needs_info",
+            "reasons": [
+              "Missing or unsupported facts: fabric_construction"
+            ],
+            "facts_used": [
+              "fabric_construction"
+            ],
+            "legal_refs": [
+              {
+                "source": "HTSUS ch62.txt: chapter",
+                "edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
+                "excerpt": "1. This chapter applies only to made up articles of any textile fabric other than wadding, excluding knitted or crocheted articles (other than those of heading 6212).",
+                "url": "https://hts.usitc.gov/"
+              }
+            ],
+            "similar_rulings": [],
+            "alternatives": {}
+          }
+        ],
+        "duty": null,
+        "overall_confidence": 0.0,
+        "gate": "needs_broker_review",
+        "gate_reasons": [
+          "Fact extraction provider unavailable; no facts inferred.",
+          "Required fact: fabric_construction",
+          "Missing or unsupported facts: fabric_construction"
+        ],
+        "missing_facts": [
+          "fabric_construction",
+          "fibre_composition",
+          "garment_category"
+        ],
+        "created_at": "2026-12-01T07:36:57.835218Z"
+      },
+      "all_accepted_quotes_exact": null,
+      "finished_at": "2026-12-01T07:36:58.041850+00:00",
+      "latency_s": 2.027
+    },
+    {
+      "number": 4,
+      "phase": "extract",
+      "model": "gemini-3.5-flash",
+      "started_at": "2026-12-01T07:37:09.833264+00:00",
+      "status": "provider_failed",
+      "deadline_s": 58,
+      "thinking": null,
+      "request_shape": {
+        "top_level_fields": [
+          "contents",
+          "generationConfig",
+          "systemInstruction"
+        ],
+        "generation_config": {
+          "maxOutputTokens": 6000,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "$defs": {
+              "ExtractedFact": {
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "additionalProperties": {
+                          "type": "number"
+                        },
+                        "type": "object"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Value"
+                  },
+                  "confidence": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "title": "Confidence",
+                    "type": "number"
+                  },
+                  "sources": {
+                    "items": {
+                      "$ref": "#/$defs/SourceSpan"
+                    },
+                    "title": "Sources",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name",
+                  "value",
+                  "confidence",
+                  "sources"
+                ],
+                "title": "ExtractedFact",
+                "type": "object"
+              },
+              "SourceSpan": {
+                "additionalProperties": false,
+                "description": "Exact location of the text a fact came from.",
+                "properties": {
+                  "doc_id": {
+                    "title": "Doc Id",
+                    "type": "string"
+                  },
+                  "start": {
+                    "minimum": 0,
+                    "title": "Start",
+                    "type": "integer"
+                  },
+                  "end": {
+                    "minimum": 0,
+                    "title": "End",
+                    "type": "integer"
+                  },
+                  "quote": {
+                    "title": "Quote",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "doc_id",
+                  "start",
+                  "end",
+                  "quote"
+                ],
+                "title": "SourceSpan",
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "facts": {
+                "items": {
+                  "$ref": "#/$defs/ExtractedFact"
+                },
+                "title": "Facts",
+                "type": "array"
+              }
+            },
+            "required": [
+              "facts"
+            ],
+            "title": "Extraction",
+            "type": "object"
+          }
+        },
+        "request_body_sha256": "f5d2ecf4bfd3916a592e2d55c87aa3fe32ad6f61519837126e7ee9f2293adab5"
+      },
+      "diagnostic": {
+        "kind": "incomplete",
+        "http_status": null,
+        "provider_status": null,
+        "finish_reason": "MAX_TOKENS",
+        "latency_s": 21.731
+      },
+      "document": {
+        "doc_id": "ascolour-staple-5001-dec01",
+        "kind": "supplier_spec",
+        "filename": null,
+        "sha256": "1e6425b76f204f20c67f71b816bd2ab13792e110da0f36e90c12058f3cd35172",
+        "received_at": "2026-12-01T07:37:10.593043Z",
+        "text": "Staple Tee 5001\nproduct type:\nT-Shirts\ngender:\nMen\nFabric\nMid weight, 180 GSM, 28-singles, 100% Australian combed cotton* (heathers 15% viscose)\nConstruction\nNeck ribbing, side seamed, shoulder to shoulder tape, double needle hems, preshrunk to minimise shrinkage\n",
+        "trusted": false,
+        "origin": "pasted_text",
+        "media_type": null,
+        "byte_size": null,
+        "requested_url": null,
+        "source_url": null,
+        "page_count": null,
+        "segments": [],
+        "derivation": null,
+        "limitations": [],
+        "has_original": false
+      },
+      "extracted_facts": {
+        "case_id": "live-final-dec01",
+        "facts": {},
+        "conflicts": [
+          {
+            "name": "__extraction__",
+            "values": [],
+            "explanation": "Fact extraction provider unavailable; no facts inferred."
+          }
+        ],
+        "missing": [
+          "fabric_construction",
+          "fibre_composition",
+          "garment_category"
+        ],
+        "suspicious_instructions": []
+      },
+      "pipeline_result": {
+        "contract_version": "1.0.0",
+        "case_id": "live-final-dec01",
+        "pack_id": null,
+        "hts_code": null,
+        "hts_description": null,
+        "tariff_edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
+        "decisions": [
+          {
+            "node_id": "scope",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "method": "rule",
+            "status": "needs_info",
+            "reasons": [
+              "Required fact: fabric_construction"
+            ],
+            "facts_used": [
+              "fabric_construction"
+            ],
+            "legal_refs": [
+              {
+                "source": "HTSUS ch61 notes",
+                "edition": "2026 HTS Revision 23",
+                "excerpt": "1. This chapter applies only to made up knitted or crocheted articles.",
+                "url": "https://hts.usitc.gov/reststop/getChapterNotes?doc=61"
+              }
+            ],
+            "similar_rulings": [],
+            "alternatives": {}
+          },
+          {
+            "node_id": "scope",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "method": "rule",
+            "status": "needs_info",
+            "reasons": [
+              "Missing or unsupported facts: fabric_construction"
+            ],
+            "facts_used": [
+              "fabric_construction"
+            ],
+            "legal_refs": [
+              {
+                "source": "HTSUS ch62.txt: chapter",
+                "edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
+                "excerpt": "1. This chapter applies only to made up articles of any textile fabric other than wadding, excluding knitted or crocheted articles (other than those of heading 6212).",
+                "url": "https://hts.usitc.gov/"
+              }
+            ],
+            "similar_rulings": [],
+            "alternatives": {}
+          }
+        ],
+        "duty": null,
+        "overall_confidence": 0.0,
+        "gate": "needs_broker_review",
+        "gate_reasons": [
+          "Fact extraction provider unavailable; no facts inferred.",
+          "Required fact: fabric_construction",
+          "Missing or unsupported facts: fabric_construction"
+        ],
+        "missing_facts": [
+          "fabric_construction",
+          "fibre_composition",
+          "garment_category"
+        ],
+        "created_at": "2026-12-01T07:37:32.329227Z"
+      },
+      "all_accepted_quotes_exact": null,
+      "finished_at": "2026-12-01T07:37:32.529463+00:00",
+      "latency_s": 21.937
+    },
+    {
+      "number": 5,
+      "phase": "extract",
+      "model": "gemini-3.5-flash",
+      "started_at": "2026-12-01T07:37:47.347006+00:00",
+      "status": "completed",
+      "deadline_s": 58,
+      "thinking": "low",
+      "request_shape": {
+        "top_level_fields": [
+          "contents",
+          "generationConfig",
+          "systemInstruction"
+        ],
+        "generation_config": {
+          "maxOutputTokens": 6000,
+          "responseMimeType": "application/json",
+          "responseJsonSchema": {
+            "$defs": {
+              "ExtractedFact": {
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "additionalProperties": {
+                          "type": "number"
+                        },
+                        "type": "object"
+                      },
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Value"
+                  },
+                  "confidence": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "title": "Confidence",
+                    "type": "number"
+                  },
+                  "sources": {
+                    "items": {
+                      "$ref": "#/$defs/SourceSpan"
+                    },
+                    "title": "Sources",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name",
+                  "value",
+                  "confidence",
+                  "sources"
+                ],
+                "title": "ExtractedFact",
+                "type": "object"
+              },
+              "SourceSpan": {
+                "additionalProperties": false,
+                "description": "Exact location of the text a fact came from.",
+                "properties": {
+                  "doc_id": {
+                    "title": "Doc Id",
+                    "type": "string"
+                  },
+                  "start": {
+                    "minimum": 0,
+                    "title": "Start",
+                    "type": "integer"
+                  },
+                  "end": {
+                    "minimum": 0,
+                    "title": "End",
+                    "type": "integer"
+                  },
+                  "quote": {
+                    "title": "Quote",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "doc_id",
+                  "start",
+                  "end",
+                  "quote"
+                ],
+                "title": "SourceSpan",
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "facts": {
+                "items": {
+                  "$ref": "#/$defs/ExtractedFact"
+                },
+                "title": "Facts",
+                "type": "array"
+              }
+            },
+            "required": [
+              "facts"
+            ],
+            "title": "Extraction",
+            "type": "object"
+          },
+          "thinkingConfig": {
+            "thinkingLevel": "low"
+          }
+        },
+        "request_body_sha256": "a714cc9c925259a27e4182ac801a9f9db993dc0e357071f73a2a8b7be3531c68"
+      },
+      "provider_succeeded": true,
+      "model_output": {
+        "facts": [
+          {
+            "name": "garment_category",
+            "value": "Staple Tee",
+            "confidence": 0.9,
+            "sources": [
+              {
+                "doc_id": "ascolour-staple-5001-dec01",
+                "start": 0,
+                "end": 10,
+                "quote": "Staple Tee"
+              }
+            ]
+          },
+          {
+            "name": "intended_wearer",
+            "value": "men",
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc_id": "ascolour-staple-5001-dec01",
+                "start": 39,
+                "end": 42,
+                "quote": "Men"
+              }
+            ]
+          },
+          {
+            "name": "fabric_weight_gsm",
+            "value": 180,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc_id": "ascolour-staple-5001-dec01",
+                "start": 62,
+                "end": 65,
+                "quote": "180"
+              }
+            ]
+          },
+          {
+            "name": "fibre_composition",
+            "value": {
+              "cotton": 100
+            },
+            "confidence": 0.9,
+            "sources": [
+              {
+                "doc_id": "ascolour-staple-5001-dec01",
+                "start": 79,
+                "end": 106,
+                "quote": "100% Australian combed cotton"
+              }
+            ]
+          },
+          {
+            "name": "fibre_composition",
+            "value": {
+              "viscose": 15
+            },
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc_id": "ascolour-staple-5001-dec01",
+                "start": 117,
+                "end": 128,
+                "quote": "15% viscose"
+              }
+            ]
+          },
+          {
+            "name": "features",
+            "value": [
+              "Neck ribbing",
+              "side seamed",
+              "shoulder to shoulder tape",
+              "double needle hems"
+            ],
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc_id": "ascolour-staple-5001-dec01",
+                "start": 155,
+                "end": 221,
+                "quote": "Neck ribbing, side seamed, shoulder to shoulder tape, double needle hems"
+              }
+            ]
+          }
+        ]
+      },
+      "document": {
+        "doc_id": "ascolour-staple-5001-dec01",
+        "kind": "supplier_spec",
+        "filename": null,
+        "sha256": "1e6425b76f204f20c67f71b816bd2ab13792e110da0f36e90c12058f3cd35172",
+        "received_at": "2026-12-01T07:37:48.149165Z",
+        "text": "Staple Tee 5001\nproduct type:\nT-Shirts\ngender:\nMen\nFabric\nMid weight, 180 GSM, 28-singles, 100% Australian combed cotton* (heathers 15% viscose)\nConstruction\nNeck ribbing, side seamed, shoulder to shoulder tape, double needle hems, preshrunk to minimise shrinkage\n",
+        "trusted": false,
+        "origin": "pasted_text",
+        "media_type": null,
+        "byte_size": null,
+        "requested_url": null,
+        "source_url": null,
+        "page_count": null,
+        "segments": [],
+        "derivation": null,
+        "limitations": [],
+        "has_original": false
+      },
+      "extracted_facts": {
+        "case_id": "live-final-dec01",
+        "facts": {
+          "garment_category": {
+            "name": "garment_category",
+            "value": "Staple Tee",
+            "unit": null,
+            "confidence": 0.9,
+            "method": "llm",
+            "sources": [
+              {
+                "doc_id": "ascolour-staple-5001-dec01",
+                "start": 0,
+                "end": 10,
+                "quote": "Staple Tee"
+              }
+            ],
+            "note": null
+          }
+        },
+        "conflicts": [
+          {
+            "name": "intended_wearer",
+            "values": [
+              {
+                "name": "intended_wearer",
+                "value": "men",
+                "unit": null,
+                "confidence": 0.95,
+                "method": "llm",
+                "sources": [
+                  {
+                    "doc_id": "ascolour-staple-5001-dec01",
+                    "start": 39,
+                    "end": 42,
+                    "quote": "Men"
+                  }
+                ],
+                "note": null
+              }
+            ],
+            "explanation": "Rejected undeclared, invalid, ungrounded or instruction-derived extraction."
+          },
+          {
+            "name": "fabric_weight_gsm",
+            "values": [
+              {
+                "name": "fabric_weight_gsm",
+                "value": 180,
+                "unit": "g/m2",
+                "confidence": 0.95,
+                "method": "llm",
+                "sources": [
+                  {
+                    "doc_id": "ascolour-staple-5001-dec01",
+                    "start": 62,
+                    "end": 65,
+                    "quote": "180"
+                  }
+                ],
+                "note": null
+              }
+            ],
+            "explanation": "Rejected undeclared, invalid, ungrounded or instruction-derived extraction."
+          },
+          {
+            "name": "fibre_composition",
+            "values": [
+              {
+                "name": "fibre_composition",
+                "value": {
+                  "cotton": 100.0
+                },
+                "unit": "percent",
+                "confidence": 0.9,
+                "method": "llm",
+                "sources": [
+                  {
+                    "doc_id": "ascolour-staple-5001-dec01",
+                    "start": 79,
+                    "end": 106,
+                    "quote": "100% Australian combed cotton"
+                  }
+                ],
+                "note": null
+              }
+            ],
+            "explanation": "Rejected undeclared, invalid, ungrounded or instruction-derived extraction."
+          },
+          {
+            "name": "fibre_composition",
+            "values": [
+              {
+                "name": "fibre_composition",
+                "value": {
+                  "viscose": 15.0
+                },
+                "unit": "percent",
+                "confidence": 0.85,
+                "method": "llm",
+                "sources": [
+                  {
+                    "doc_id": "ascolour-staple-5001-dec01",
+                    "start": 117,
+                    "end": 128,
+                    "quote": "15% viscose"
+                  }
+                ],
+                "note": null
+              }
+            ],
+            "explanation": "Rejected undeclared, invalid, ungrounded or instruction-derived extraction."
+          },
+          {
+            "name": "features",
+            "values": [
+              {
+                "name": "features",
+                "value": [
+                  "Neck ribbing",
+                  "side seamed",
+                  "shoulder to shoulder tape",
+                  "double needle hems"
+                ],
+                "unit": null,
+                "confidence": 0.95,
+                "method": "llm",
+                "sources": [
+                  {
+                    "doc_id": "ascolour-staple-5001-dec01",
+                    "start": 155,
+                    "end": 221,
+                    "quote": "Neck ribbing, side seamed, shoulder to shoulder tape, double needle hems"
+                  }
+                ],
+                "note": null
+              }
+            ],
+            "explanation": "Rejected undeclared, invalid, ungrounded or instruction-derived extraction."
+          }
+        ],
+        "missing": [
+          "fabric_construction",
+          "fibre_composition"
+        ],
+        "suspicious_instructions": []
+      },
+      "pipeline_result": {
+        "contract_version": "1.0.0",
+        "case_id": "live-final-dec01",
+        "pack_id": null,
+        "hts_code": null,
+        "hts_description": null,
+        "tariff_edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
+        "decisions": [
+          {
+            "node_id": "scope",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "method": "rule",
+            "status": "needs_info",
+            "reasons": [
+              "Required fact: fabric_construction"
+            ],
+            "facts_used": [
+              "fabric_construction"
+            ],
+            "legal_refs": [
+              {
+                "source": "HTSUS ch61 notes",
+                "edition": "2026 HTS Revision 23",
+                "excerpt": "1. This chapter applies only to made up knitted or crocheted articles.",
+                "url": "https://hts.usitc.gov/reststop/getChapterNotes?doc=61"
+              }
+            ],
+            "similar_rulings": [],
+            "alternatives": {}
+          },
+          {
+            "node_id": "scope",
+            "answer": "UNKNOWN",
+            "confidence": 0.0,
+            "method": "rule",
+            "status": "needs_info",
+            "reasons": [
+              "Missing or unsupported facts: fabric_construction"
+            ],
+            "facts_used": [
+              "fabric_construction"
+            ],
+            "legal_refs": [
+              {
+                "source": "HTSUS ch62.txt: chapter",
+                "edition": "HTSUS content-addressed snapshot sha256:9aa75d5d16d9228d145bcac54015bacc057bf470020d11dbb400fc97d8b2d8e4 (hts.usitc.gov)",
+                "excerpt": "1. This chapter applies only to made up articles of any textile fabric other than wadding, excluding knitted or crocheted articles (other than those of heading 6212).",
+                "url": "https://hts.usitc.gov/"
+              }
+            ],
+            "similar_rulings": [],
+            "alternatives": {}
+          }
+        ],
+        "duty": null,
+        "overall_confidence": 0.0,
+        "gate": "needs_broker_review",
+        "gate_reasons": [
+          "Unresolved conflicting or rejected facts require broker review.",
+          "Required fact: fabric_construction",
+          "Missing or unsupported facts: fabric_construction"
+        ],
+        "missing_facts": [
+          "fabric_construction",
+          "fibre_composition"
+        ],
+        "created_at": "2026-12-01T07:37:54.249655Z"
+      },
+      "all_accepted_quotes_exact": true,
+      "finished_at": "2026-12-01T07:37:54.451707+00:00",
+      "latency_s": 6.304
+    }
+  ],
+  "status": "completed",
+  "outcome": "live_fresh_input_hold_demonstrated",
+  "provider_calls": 5,
+  "successful_provider_calls": 1,
+  "accuracy_claim": null,
+  "requested_model_alias_caveat": "Official docs: gemini-3.5-flash automatically routes to gemini-3.6-flash; actual served model version was not retained by existing JSON adapter.",
+  "completed_at": "2026-12-01T07:38:46.428857+00:00"
+}
