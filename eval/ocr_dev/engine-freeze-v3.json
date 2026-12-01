@@ -1,0 +1,11 @@
+{
+  "files": {
+    "engine/ingest/ocr.py": "180ad120b5d5e77d94309d8e3acf09097a2ec20fd1886622d85e5a19381cd9e7",
+    "engine/ingest/pdf.py": "c209457dac965c9219b50503708ad4149062ef647ecb1fd9ac78603eedaac313",
+    "engine/ingest/photo.py": "1a930c210a9d1d9fcd543a140bd03b81344833e585df66cfc70c5185cf3c1d94",
+    "requirements.txt": "c429979230b8c7b82d36aff8e787fc39b507a064616bb0dd69fff8fb4bdbd64f"
+  },
+  "threshold": 0.98,
+  "selection": "whole numeric lines, engine confidence and coverage only",
+  "held_out_not_scored": true
+}

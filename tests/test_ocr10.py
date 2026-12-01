@@ -1,4 +1,4 @@
-﻿"""Windows OCR actual-engine and offline API coverage for wave 10."""
+"""Windows OCR actual-engine and offline API coverage for wave 10."""
 import base64
 from io import BytesIO
 from pathlib import Path
@@ -263,7 +263,7 @@ def test_timeout_bounds_worker(actual_engine, monkeypatch):
 @pytest.mark.parametrize('reason', ['missing_package','missing_language','unsupported_os'])
 def test_unavailable_no_hidden_pdf_provider(offline, monkeypatch, reason):
     calls = []
-    def unavailable(*args): raise ocr.OcrUnavailable(reason)
+    def unavailable(*args, **kwargs): raise ocr.OcrUnavailable(reason)
     monkeypatch.setattr('engine.ingest.pdf.ocr_image', unavailable)
     class Forbidden:
         def complete_json(self, **kwargs): calls.append(1); raise AssertionError()

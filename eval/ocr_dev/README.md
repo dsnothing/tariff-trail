@@ -1,3 +1,11 @@
+# Current representative measurement (v3)
+
+The current result is **27/48 held-out image passes (56.25%)**, with no engine errors/timeouts, p95 5.32 seconds, and 6/20 real-document-derived pages passing. The 95% goal is not met. Full scanned-PDF ingestion passed 1/8 preselected held-out pages. Read [REPORT-v3.md](REPORT-v3.md), not the historical easy synthetic-set result below.
+
+The frozen corpus has 97 unique images (41 federal pages, 56 synthetic). `manifest-v3.json`, `freeze-v3.json`, and `engine-freeze-v3.json` pin the data and implementation. `sources-v2.json` pins the six EPA/USGS/DOE source PDFs and public-domain attribution. `test-final-v3.json` and `test-windows-v3.json` are the actual blocked-network paired measurements. The secondary engine's weights are bundled in pinned rapidocr 3.9.2 and SHA-checked by the wrapper. No independent bench files were accessed.
+
+## Historical easy-set evidence (superseded)
+
 # Builder OCR development evidence
 
 This folder is entirely builder-owned synthetic development data. No independent

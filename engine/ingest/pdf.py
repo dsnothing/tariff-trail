@@ -1,4 +1,5 @@
-﻿import os
+import os
+import time
 from io import BytesIO
 from pypdf import PdfReader
 from . import IngestError
@@ -47,6 +48,7 @@ def extract(data, client=None):
         raise IngestError(422, 'Unreadable PDF.') from None
     text = ''; segments = []; limitations = []; ocr = 0
     used_local = None; used_provider = False; used_text = False; document = None
+    ocr_deadline = time.monotonic() + 90.0
     try:
         for n, value in enumerate(pages, 1):
             kind = 'text'; derived_by = None
@@ -56,6 +58,8 @@ def extract(data, client=None):
                     limitation = f'Page {n} appears to be scanned; OCR page limit reached, so it was not read.'
                 elif mode == 'off':
                     limitation = f'Page {n} appears to be scanned; OCR is disabled (TT_OCR_ENGINE=off), so it was not read.'
+                elif mode == 'local' and time.monotonic() >= ocr_deadline:
+                    limitation = f'Page {n} appears to be scanned; document OCR time limit reached, so it was not read.'
                 else:
                     ocr += 1
                     if mode == 'provider':
@@ -70,7 +74,10 @@ def extract(data, client=None):
                                 document = pdfium.PdfDocument(data)
                             image = _render(document, n, mode == 'local')
                             if mode == 'local':
-                                result = ocr_image(image)
+                                remaining = ocr_deadline - time.monotonic()
+                                if remaining <= 0:
+                                    raise OcrUnavailable('timeout')
+                                result = ocr_image(image, timeout_s=min(30., remaining))
                                 if result.status == 'ok':
                                     value = result.text; used_local = result; derived_by = 'local_ocr'
                             else:

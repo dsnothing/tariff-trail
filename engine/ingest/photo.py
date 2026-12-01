@@ -37,7 +37,7 @@ def extract(data, media, client=None):
         limitations.append(local_error)
     if local is not None and local.status != 'ok':
         limitations.append('Printed text appears blank or unreadable; local OCR returned no usable text.')
-    printed = ([local.text] if local.status == 'ok' else []) if local is not None else result['visible_text'] if mode != 'off' else []
+    printed = ([local.text] if local is not None and local.status == 'ok' else []) if mode == 'local' else result['visible_text'] if mode == 'provider' else []
     parts = [('limitation','Product photo observations:\n')]
     parts += [('observation',v+'\n') for v in result['observations'] if v.strip()]
     parts += [('limitation','Visible printed text:\n')]

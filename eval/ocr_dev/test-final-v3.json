@@ -1,0 +1,1327 @@
+{
+  "summary": {
+    "n": 48,
+    "passes": 27,
+    "rate": 0.5625,
+    "wilson95": [
+      0.42275017419828137,
+      0.6929873095934544
+    ],
+    "availability": 1.0,
+    "mean_cer": 0.06234393085490736,
+    "critical_recall": 0.9324726911618669,
+    "p50": 1.5451091000004453,
+    "p95": 5.3226942999999665,
+    "breakdown": {
+      "source": {
+        "real-document-derived": {
+          "n": 20,
+          "passes": 6,
+          "rate": 0.3,
+          "wilson95": [
+            0.1454772448676072,
+            0.5189728183535174
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.13785413360334717,
+          "critical_recall": 0.8402203856749312,
+          "p50": 2.802257500000451,
+          "p95": 7.100500800000191
+        },
+        "synthetic": {
+          "n": 28,
+          "passes": 21,
+          "rate": 0.75,
+          "wilson95": [
+            0.5664432968100157,
+            0.8732350508070645
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.008408071748878924,
+          "critical_recall": 0.984472049689441,
+          "p50": 1.187232600000243,
+          "p95": 1.7941788999996788
+        }
+      },
+      "degradation": {
+        "blur": {
+          "n": 3,
+          "passes": 0,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.561497031755032
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.01694084867270502,
+          "critical_recall": 0.90625,
+          "p50": 1.0605006000005233,
+          "p95": 3.148747199999889
+        },
+        "clean": {
+          "n": 4,
+          "passes": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.1500389891521544,
+            0.8499610108478456
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.17209659421351745,
+          "critical_recall": 0.7934782608695652,
+          "p50": 2.526819500000329,
+          "p95": 4.528033100000357
+        },
+        "combined": {
+          "n": 3,
+          "passes": 2,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.20765960080205476,
+            0.9385080552796012
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.11839576367692778,
+          "critical_recall": 0.967741935483871,
+          "p50": 1.1020366000002468,
+          "p95": 3.361955499999567
+        },
+        "jpeg30": {
+          "n": 3,
+          "passes": 0,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.561497031755032
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.024535493294835595,
+          "critical_recall": 0.9344262295081968,
+          "p50": 1.128347500000018,
+          "p95": 2.731623500000751
+        },
+        "jpeg70": {
+          "n": 4,
+          "passes": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.1500389891521544,
+            0.8499610108478456
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.024750251742463637,
+          "critical_recall": 0.9145299145299145,
+          "p50": 1.1079856499995913,
+          "p95": 5.3226942999999665
+        },
+        "low_contrast": {
+          "n": 3,
+          "passes": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1.0
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.007939478600675051,
+          "critical_recall": 1.0,
+          "p50": 1.1874724999997852,
+          "p95": 2.8728915000001507
+        },
+        "noise": {
+          "n": 4,
+          "passes": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.1500389891521544,
+            0.8499610108478456
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.0350494122809268,
+          "critical_recall": 0.9666666666666667,
+          "p50": 1.3965673500001685,
+          "p95": 1.9325208000000202
+        },
+        "perspective": {
+          "n": 3,
+          "passes": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449681,
+            1.0
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.00484880100855061,
+          "critical_recall": 1.0,
+          "p50": 1.0846301999999923,
+          "p95": 1.3039448999998058
+        },
+        "rotation180": {
+          "n": 3,
+          "passes": 2,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.20765960080205476,
+            0.9385080552796012
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.040310380935349305,
+          "critical_recall": 0.9387755102040817,
+          "p50": 1.6270760999996128,
+          "p95": 3.772567199999685
+        },
+        "rotation270": {
+          "n": 4,
+          "passes": 3,
+          "rate": 0.75,
+          "wilson95": [
+            0.30064184258241056,
+            0.9544127391902976
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.0160011629095047,
+          "critical_recall": 0.9622641509433962,
+          "p50": 1.9434005500002058,
+          "p95": 7.100500800000191
+        },
+        "rotation90": {
+          "n": 4,
+          "passes": 1,
+          "rate": 0.25,
+          "wilson95": [
+            0.04558726080970238,
+            0.6993581574175893
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.06483215482055689,
+          "critical_recall": 0.9518072289156626,
+          "p50": 1.9626806999999644,
+          "p95": 7.170473899999706
+        },
+        "shadow": {
+          "n": 4,
+          "passes": 3,
+          "rate": 0.75,
+          "wilson95": [
+            0.30064184258241056,
+            0.9544127391902976
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.0887800609606997,
+          "critical_recall": 0.9866666666666667,
+          "p50": 1.8010651500003405,
+          "p95": 2.553733900000225
+        },
+        "skew-7": {
+          "n": 3,
+          "passes": 2,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.20765960080205476,
+            0.9385080552796012
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.1747130624886136,
+          "critical_recall": 0.8533333333333334,
+          "p50": 1.6099382000002151,
+          "p95": 3.393066500000714
+        },
+        "skew8": {
+          "n": 3,
+          "passes": 2,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.20765960080205476,
+            0.9385080552796012
+          ],
+          "availability": 1.0,
+          "mean_cer": 0.0744728824306352,
+          "critical_recall": 0.9607843137254902,
+          "p50": 1.6540904000003138,
+          "p95": 1.8803426000004038
+        }
+      }
+    },
+    "split": "test",
+    "engine": "current",
+    "windows": {
+      "ok": true,
+      "engine": "windows.media.ocr",
+      "engine_version": "Windows 10.0.26200; winrt-runtime 4.2.1; OCR 4!10.0.28000.2957",
+      "languages": [
+        "en-GB",
+        "en-US",
+        "fr-CA",
+        "zh-Hans-CN"
+      ],
+      "reason": null
+    },
+    "network_blocked": true,
+    "manifest_sha256": "6076ccb7a693b3a8c0d7f23020353140ebd7230649b27ef5c3ebb176e08c9660"
+  },
+  "items": [
+    {
+      "id": "v2-000",
+      "source": "real-document-derived",
+      "degradation": "clean",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "U.S. Department of the Interior\nDAVID BERNHARDT, Acting Secretary\nU.S. Geological Survey\nJames F. Reilly II, Director\nU.S. Geological Survey, Reston, Virginia\nFirst release: April 1998, online as Techniques of Water-Resources Investigations\n(TWRI), book 9, chapter A6.3, version 1.0\nRevised: August 2005, online as TWRI, book 9, chapter A6.3, version 1.2\nRevised: February 2019, online as Techniques and Methods, book 9,\nchapter A6.3\nFor more information on the USGS\u2014the Federal source for science about the Earth, its natural and living\nresources, natural hazards, and the environment\u2014visit https://vwu.usgs.gov or call 1488\u2014ASK-USGS.\nFor an oven.'iew of USGS information products, including maps, imagery, and publications,\nvisit https://store.usgs.gov.\nAny use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the\nU.S. Government\nAlthough this information product, for the most part, is in the public domain, it also may contain copyrighted materials\nas noted in the text. Permission to reproduce copyrighted items must be secured from the copyright owner.\nSuggested citation:\nU.S. Geological Survey, 2019, Specific conductance: U.S. Geological Suvey Techniques and Methods, ook 9, chap.\nA6.3, 15 p., https://doi.org/10.3133/tmgA6.3.[Supersedes USGS Techniques of Water-Resources Investigations, book\n9, chap. A6.3, version 1.2.]",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9591836734693877,
+      "missing_critical": [
+        "1\u2013888\u2013ask\u2013usgs",
+        "2328-7055",
+        "https://doi.org/10.3133/tm9a6.3"
+      ],
+      "critical_count": 11,
+      "critical_hits": 8,
+      "cer": 0.034458509142053444,
+      "seconds": 4.077313800000411
+    },
+    {
+      "id": "v2-001",
+      "source": "real-document-derived",
+      "degradation": "rotation90",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "2 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 270,
+      "text": "iv\nConversion Factors\nInternational System of Units to U .S. customary units\nMultiply\ncen timeter (em)\ncubic centimeter (cm3)\ngram (g)\nkilogram (kg)\nBy\nLength\n0.3937\nVolume\n0.06102\nMass\n0.03527\n2.205\nTo obtain\ninch (in.)\ncubic inch (in;)\nounce, avoirdupois (oz)\npound, avoirdupois (lb)\nTemperature in degrees Celsius (oc) may be converted to degrees Fahrenheit (OF) as follows:\n.8xOC)+32\nSpecific conductance is reported in microsiemens per centimeter at 25 degrees Celsius (\u03bcS/cm\nat 25 \u00b0C). Siemens per centimeter are the equivalent of mhos per centimeter.\nMolality of a solution is the number of moles (mol) of a constituent per kilogram (kg) of solution.\nUnits of molality are reported in mol/kg.\nAbbreviations and Symbols\nABS\nASR\ncm\nDIW\nEDI\nEWI\nm\nwS/cm\nmol/kg\nNFM\nNFSS\nNIST\nNWIS\nNWU\nacrylonitrile butadiene styrene\nAnalytical Services Request\ncentimeter\nquality-assured deionized water with resistance greater than or equal to 18\nmegaohms (MQ)\nequal-discharge increment, isokinetic sampling method\nequal-width increment, isokinetic sampling method\nelectrical conductance\nHydrologic Instrumentation Facility at Stennis Space Center, Mississippi (USGS)\nliter\nmolality\nmicrosiemen per centimeter\nmole per kilogram\nNational Field Manual for the Collection of Water-duality Data (USGS)\nNational Field Supply Service, also referred to as \"One Stop\" (USGS)\nNational Institute of Standards and Technology\nNational Water Information System (USGS)\nNational Water Quality Laboratory (USGS)",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.936768149882904,
+      "missing_critical": [
+        "f=(1.8\u00d7\u00b0c)+32",
+        "in3"
+      ],
+      "critical_count": 11,
+      "critical_hits": 9,
+      "cer": 0.18533333333333332,
+      "seconds": 2.13118250000025
+    },
+    {
+      "id": "v2-003",
+      "source": "real-document-derived",
+      "degradation": "rotation270",
+      "engine": "windows.media.ocr",
+      "notes": [],
+      "rotation": 90,
+      "text": "vi\nRequirements and Recommendations\nAs used in the U.S. Geological Survey (USGS) \"National Field Manual for the Collection\nof Water-Quality Data\" (NFM), the terms \"required\" and \"recommended\" have the USGS-\nspecific meanings described below:\n\u2022 The terms \"require,\" \"required,\" and \"requirements\" in reference to USGS protocols\nindicate that USGS Water Mission Area (WMA) policy has been established on the\nbasis of research or consensus of the technical staff, and has been reviewed by water-\nquality specialists and other professionals having the appropriate expertise. Technical\nmemorandums and other documents that define USGS WMA policy are cited in the\nNFM. USGS field personnel are instructed to use required equipment and procedures\nas described in the NFM. Departure from or modifications to stipulated requirements,\nif necessary for accomplishing specific data-quality requirements or study objectives,\nmust be independently quality assured and documented (Office of Water Quality\nTechnical Memorandum 2002.13\u2014U.S. Geological Survey, 2002).\n\u2022 The terms \"recommend,\" \"recommended,\" and \"recommendation\" indicate that, on\nthe basis of research or consensus, there are several acceptable alternatives to a given\nprocedure or equipment selection in the NFM. Relevant technical memorandums and\npublications pertinent to such recommendations are cited in the NFM to the extent\nthat such documents are available. Specific requirements, data-quality objectives, or\nother constraints of a project may affect the choice of recommended equipment or\nprocedures. Selection from among the recommended alternatives should be based on\nreferenced research and sound field judgment, and reasons for the selection must be\ndocumented. Departures from or modifications to the recommended procedures must\nbe independently quality assured and documented (Office of Water Quality Technical\nMemorandum 2002.13\u2014U.S. Geological Survey, 2002).",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 0.9887218045112782,
+      "missing_critical": [],
+      "critical_count": 2,
+      "critical_hits": 2,
+      "cer": 0.021627188465499485,
+      "seconds": 2.002707599999667
+    },
+    {
+      "id": "v2-005",
+      "source": "real-document-derived",
+      "degradation": "skew-7",
+      "engine": "windows.media.ocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass."
+      ],
+      "rotation": 0,
+      "text": "2 Chapter A63. Specific Conductance\nBefore\nin the USGS Techniques of Water-Resources Investigations\nseries. Effective in 2018, new and revised NFM chapters\nare being released in the USGS Techniques and Methods\nseries, this series change does not affect the content and\nformat of the NFM. More information is in the general\nintroduction to the NFM (USGS Techniques and Methods,\nbook 9, chapter NO\u2014U.S. Geological Survey, 2018) at\nhttps\u2022]/doi.org/10.3133/tm9A0.The authoritative current\nversions of NFM chapters are available in the USGS\nPublications Warehouse at https:/lpubs.er.usgs.gov.\nThe electrical conductivity of a solution can be deter-\nmined by using the following equation:\nwhere K is the cell constant (in units of em-I). The cell con-\nstant is the ratio of the distance between two electrode plates\n(d) and their area (A). The units of electrical conductivity are\nsiemens per centimeter (Slcm), which is the equivalent of\nmhos per centimeter (mhos/cm). Most values reported prior to\n1971 were in units of mhos per centimeter.\nComments, questions, and suggestions related to the NFM can Electrical conductivity increases by 0.5 to 3 percent pet\nbe addressed to nfm@usgs.gov.\ndegree Celsius and varies depending on the ionic species\n1.1 Overview of Specific Conductance\nSpecific conductance is an indirect measure of the collec-\ntive concentration of dissolved ions in solution, and is defined\nas the electrical conductance of I cubic centimeter (cm3) of a\nsolution at 25 degrees Celsius (oc) (Hem, 1982). The terms\n\"specific conductance,\" \"specific electrical conductance,\" and\n\"electrical conductivity\" have been used interchangeably in\nthe literature to repott the same measurement. Because the\nterm \"electrical conductivity\" is not always referenced to a\nstandard temperature, the measurement or reference tempera-\nture must be reported with this parameter. The USGS National\nWater information System (NWIS) reports the measurement\nof electrical conductance as specific conductance at 25 oc,\nmeaning thm at any temperature for which the measurement\nis made, the value IS corrected to what it would be at 25 oc.\nThe term \"specific conductance\" is con\u2022ectly defined as the\nelectrical conductance of I cm3 of a solution at 25 oc. If the\npresent (Robinson and Stokes, 1970; McCleskey, 2013). For\nnatural waters, conductometric measurements are typically\nused to estimate the concentrations of total dissolved solids\n(TDS); therefore, the electrical conductivity is reported at\n25 oc (Kyec, which is equivalent to specific conductance), to\nfacilitate this estimation of TDS by removing the effects of\ntemperature. The value of is typically calculated by using\nthe following equation:\n1+a(t-2SOC)\nwhere u is the temperature-compensation factor and t is the\n(2)\nmeasured temperature in degrees Celsius. Modern specific\nconductance field meters typically have preprogrammed\ntemperature-compensation factors (u) and report specific\nconductance (or electrical conductivity) at 25 oc (Ky T).\nMost specifie conductance meters utilize either linear\n(0.019-0.020 per oc) or nonlinear (international Organiza-\ntion for Standardization, 1985) temperature-compensation\nelectrical conductance is measured at another temperature, the\nalgorithms that are applicable for most natural waters. The\nvalue is corrected to what it would be at 25 oc and reported as\ntemperature compensation used is likely described in the\nspecific conductance at 25 oc. Most modern specific con-\nmeter's manual or can be determined by using standard\nductance meters are temperature compensated and report the\ncorrected value automatically.\nThe term \"specific conductance\" is correctly defined as the\nelectrical conductance of I cubic centimeter of a solution at\n25 oc. If the electrical conductance is measured at another\ntemperature, the value is corrected to what it would be at\n2S oc and reported as specific conductance at 25 oc.\nIn aqueous solutions, electrical conductance (G, measured\nin siemens is the inverse of electrical resistance (R,\nsolutions and the method described by McCleskey (2013).\nConductance and tempenture can be measured accurately\nwith modem instrumentation, and temperature compensation\nis typically accurate to percent for water in the range from\n5 to 35 oc and whose pH is between 4 and I For low-pH\n(pH <4) waters, using the standard temperature-compensation\nfactors can result in errol\u00df as large as 50 percent, because\nthe transport properties of the hydrogen ion are different from\nthose of most other ions, and the hydrogen ion contributes sub-\nstantially to the electrieal conductance at low pH (McCleskey,\n2013). For low-pH waters, temperature comctions may\nrepresent the largest source of error. A temperature-compen-\nmeasured in ohms and is the capacity of water to conduct\nsation method applicable to low-pH waters is described in\nan electric current as a result of the movement of ions through\nsection 4.3 below and by McCleskey (2013). No temperature-\nthe solution. Electrical conductivity (K) is a measure of the\ncompensation method is available for waters with pH greater\nelectrical conductance (G) of a substance normalized to a unit\nthan I l; therefore, the specific conductance in high-pH waters\nlength and cross-sectional area.\nshould be checked by measuring at ambient temperature and",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9148148148148149,
+      "missing_critical": [
+        "0.019\u20130.020",
+        "1",
+        "11",
+        "125",
+        "2017",
+        "a0\u2014u.s",
+        "a6.3",
+        "cm-1",
+        "https://doi.org/10.3133/tm9a0",
+        "kg",
+        "\u03ba25"
+      ],
+      "critical_count": 29,
+      "critical_hits": 18,
+      "cer": 0.5241391874658408,
+      "seconds": 3.393066500000714
+    },
+    {
+      "id": "v2-007",
+      "source": "real-document-derived",
+      "degradation": "noise",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "4\nChapter A6.3. Specific Conductance\nof each meter should be followed, although most field meters\nin use today have auto-rangmg capability. Also, a conductiv-\nity probe with a suitable cell constant for the types of waters\nbeing measured should be used. The approximate ranges of\nspecific conductance for a variety of water types with the cor-\nresponding cell constants that would most likely produce accu-\nrate results are shown in figure 6.3\u20131. The user should check\nthe meter specifications to verify that the meter and probe\ncan be used to measure the entire range of expected specific\nconductance in the field.\n2.2 Equipment Maintenance\nMaintenance of specific conductance equipment includes\nperiodic inspections of meters and probes and checks on\ninstrument operation and performance.\n\u2022 To maintain the specific conductance meterin good\noperating condition\u2014\n\u2022 Protect the meter and probe from excessive heat\nand cold. Keep the equipment free from dust and\ntransport it in a designated case for protection during\ntransport\n\u2022 Keep all cable connectors do,' and free from dirt and\nsalts.\n\u2022 Ensure the batteries are adequately charged and cor-\nrosion free.\n\u2022 Keep the probes clean. Probes may build up dirt and\nconsion that can affect measurements; therefore,\nregular cleaning is required.\n2.2.1 Conductivity Probe Cleaning, Storage, and\nMaintenance\nAccurate and precise measurement of specific conduc-\ntance requires a well-maintained and clean conductivity probe.\nA probe that is difly or wet with solution other than the sample\nmay contaminate the measured solution and bias the mea-\nsurement of specific conductance. Conductivity probes must\nbe clean and the electrodes free from scratches to produce\naccuRite results. Refer to the manufacturer's instructions for\nstorage and additional maintenance information.\n\u2022 To clean conductivity probes\u2014\n\u2022 Clean the probe thoroughly by rinsing with copious\namounts of deionized water (DIW) before and after\nmaking a measurement. This is sutficient cleaning in\nmost cases.\n\u2022 Epoxy and graphite conductivity probes can be\ngently wiped with a clean laboratory tissue to\nremove any residues.\n\u2022 Never wipe or scour platinum-coated electrodes.\n\u2022 Remove oily residues or other chemical residues\nwith a detergent solution and then rinse thoroughly\nwith DIW Probes can soak in detergents for many\nhotl\u00df without damage.\nSpecific conductance (\u03bcS/cm at 25 \u00b0C)\nFigure 6.3-1. Diagram\nshowing general guidelines\nfor selecting an electrical\nconductivity probe with\nthe optimum cell constant\nModified from chartin the\nYSI Model 3200 Operations\nManual (YSI Incorporated,\n1999, p. 43). Definitions: cm\u2022l,\nper centimeter; COV carbon\ndioxide; gS/cm at25 oc,\nmicrosiemens per centimeter\nat 25 degrees Celsius.\n1\n30\n300\n3,000\n30,000\n50,000\n200,000\nDistilled water (CO2 saturated)\nDilute surface water\no\nSeawater\nBrines\nCell constant (cm- )\n0.1\n0.5\n1.0\n5.0",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9123649459783914,
+      "missing_critical": [
+        "cm-1"
+      ],
+      "critical_count": 11,
+      "critical_hits": 10,
+      "cer": 0.09744525547445256,
+      "seconds": 1.9325208000000202
+    },
+    {
+      "id": "v2-009",
+      "source": "real-document-derived",
+      "degradation": "jpeg70",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "19 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Chapter A6.3. Specific Conductance\n6\nTable 6.3\u20132. Electrical conductivity of molality-based primary KCl\nstandards.\n[gS/cm, microsiemens per centimeter; m, molality in mol/kg of solution;\nmol/kg, mole per kilogram; KCI, potassium chloride; oc, degrees Celsius;\nC02, carbon dioxide; 1--120, water; \u2014, not available]\nElectrical conductivity, in \u03bcS/cm\nMolality (m) of KCI solutions, in mol/kg\nTemperature,\n5\n10\n15\n18\n20\n25\n30\n35\n40\n45\n50\n0.01\n773.50\n891.64\n1014.7\n1142.3\n1220.9\n1274.0\n1409.3\n1547.8\n1689.1\n1832.7\n1978.1\n2125.0\n0.1\n7117.4\n8184.4\n9292.5\n10438\n11142\n11617\n12826\n14060\n15317\n16592\n17882\n19183\n63489\n72031\n80845\n89901\n99171\n108620\n118240\n127970\n137810\n147720\n157670\n'Data from Pratt and others (2001). Values represent CO2-saturated H2O.\nstandard solutions having specific conductance values of 500,\n1,413, or 12,900 \u03bcS/cm. Select the standard with a specific\nconductance that is closest to the expected specific conduc-\ntance of the samples. Once the cell constant is determined,\nthe conductivity of the environmental water sample is deter-\nmined by using equation I and the specific conductance is\ndetermined by using equation 2. The cell constant of many\nmodern specific conductance probes is nearly constant (\u00b12\npercent) over a wide range of concentration and temperature\nbecause the physical dimension of the cell does not change\nappreciably. Record and track the cell constant with each cali-\nbration, as changes in the cell constant that exceed 2 percent\nmay be the result of a contaminated standard or dirty probe.\nAfter the meter is calibrated, check the accuracy of the calibra-\ntion by measuring at least one additional specific conductance\nstandard that brackets the expected range of environmental\nvalues to be measured. Measurements of specific conductance\nstandards that are within \u00b15 \u03bcS/cm of the certified values for\nmeasurements \u2264100 \u03bcS/cm or \u00b13 percent of the certified val-\nues for measurements >100 \u03bcS/cm are considered accurate and\ndo not warrant recalibration.\n3.2Multipoint Calibration\nSome specific conductance meters utilize a multipoint\ncalibration method. For a multipoint calibration, the conduc-\ntance is determined for standards, and the conductivity of the\nsample is determined by interpolation to a standard curve.\nIf the meter allows the user to select conductivity standards,\nchoose standards that bracket the expected specific conduc-\ntance of the samples. Record and track the slope and intercept\nwith each calibration, as substantial changes may be the result\nof contaminated standards or a dirty probe. Bias can occur\nas a result of contamination as well as dilution from rinse\nwater. DLV and calibration standards with values less than\n200 \u03bcS/cm are susceptible to bias from dilution or contamina-\ntion and are difficult to measure accurately. Therefore, it is\nrecommended to calibrate specific conductance with stan-\ndards with values that are greater than 200 \u03bcS/cm. After the\nmeter is calibrated, check the accuracy of the calibration by\nmeasuring the specific conductance of at least one additional\nstandard near the expected range of environmental values to\nbe measured. Measurements of specific conductance standards\nthat are within \u00b15 \u03bcS/cm of the certified values for measure-\nments \u2264100 \u03bcS/cm or \u00b13 percent of the certified values for\nmeasurements >100 \u03bcS/cm are considered accurate and do not\nwarrant recalibration.\nDeionized water and calibration standards with specific\nconductance less than 200 \u03bcS/cm are susceptible to\nbias from dilution or contamination and are difficult to\nmeasure accurately. It is recommended to calibrate specific\nconductance with standards with values that are greater\nthan 200 \u03bcS/cm. After the meter is calibrated, check the\naccuracy of the calibration by measuring the specific\nconductance of standards near the expected range of\nenvironmental values to be measured.\n3.3Meter Calibration Procedure\nThe calibration procedure described in this section\napplies to most field specific conductance meters equipped\nwith a probe containing a dip-style conductivity cell and built-\nin temperature compensation. Refer to the meter's manual\nfor specific instructions. Calibration in the laboratory prior to\nfield measurement is recommended because the temperature\nis regulated and the standard solutions are less susceptible to\ncontamination. If calibration in the field is required, the same\nprocedure should be followed. Make certain the temperature\nof the standards is stable and between 5 and 35 \u00b0C.\nCalibration in the laboratory prior to field measurement\nis recommended because the temperature is regulated\nand the standard solutions are less susceptible to\ncontamination.\n\u2022 Meter calibration steps\u2014\nIf possible, select a probe with a conductivity cell\nthat will most accurately measure the expected\nspecific conductance (fig. 6.3\u20131). However, many\nmodern specific conductance meters and multipa-",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9550408719346049,
+      "missing_critical": [
+        "0",
+        "1",
+        "1.0",
+        "3.2",
+        "3.3",
+        "co2",
+        "h2",
+        "\u03bcs/cm1"
+      ],
+      "critical_count": 68,
+      "critical_hits": 60,
+      "cer": 0.0701151747827844,
+      "seconds": 5.3226942999999665
+    },
+    {
+      "id": "v2-011",
+      "source": "real-document-derived",
+      "degradation": "shadow",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "8 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Chapter A6.3. Specific Conductance\n8\n4.0 Measurement of Specific\nConductance\nIn situ measurements generally are preferred for deter-\nmining the specific conductance of surface water, and down-\nhole or flow-through cell measurements are preferred for\ngroundwater. Specific conductance is typically determined on\nan unfiltered sample.\n\u2022 The following precautions should be taken when\nmeasuring specific conductance\u2014\n\u2022 It is best to measure the specific conductance of the\nsample in situ because the specific conductance of\nwater can change over time as a result of chemi-\ncal and physical processes such as precipitation,\nadsorption, degassing, and oxidation.\n\u2022 Ifa measurement cannot be made in situ and the\nwater is highly susceptible to substantial gain or\nloss of dissolved gases, make the measurement\nfrom a composited or discrete subsample within a\ntriple-rinsed, gas-impermeable container fitted with\na stopper. Measure the specific conductance as soon\nas possible and try to maintain the sample at the\ntemperature at which it was collected. Gas-bubble\nformation on the probe surface or gases flowing over\nthe surface will result in an inaccurate reading.\n\u2022 When using multiparameter sondes, avoid\ncontamination from the pH electrode-filling solu-\ntion and calibration buffers. The pH buffers and\nfilling solutions have high ionic strengths and are a\npotential source of contamination. When calibrating\nmultiparameter sondes, calibrate specific conduc-\ntance before PH.\n\u2022 When measuring the specific conductance of flowing\nwater, make sure that the conductivity cell has no\ncavitation or air bubbles. If the water velocity is too\nhigh to measure the specific conductance accurately,\nrelocate the probe to an area with lower velocity or\nmeasure the specific conductance of a representative\nsubsample as soon as possible.\n\u2022 The stability criterion for recording a specific\nconductance measurement in the field is \u00b15 \u03bcS/cm\nfor measurements \u2264100 \u03bcS/cm or \u00b13 percent for\nmeasurements >100 \u03bcS/cm. A measurement outside\nthe criterion is likely the result of air or cavitation\nwithin the conductivity cell, a faulty meter, or poor\nmixing of the measured water, causing its composi-\ntion to change rapidly.\n\u2022 Standard temperature-compensation factors\n(either linear [0.019\u20130.020 per C] or nonlinear\n[International Organization for Standardization,\n1985]) should be utilized for samples with pH\nbetween 4 and 11 and temperature between\n5 and 35 oc.\n4.1 Measurement of Specific Conductance in\nSurface Water\nSpecific conductance of surface water should be\nmeasured in situ if practical; otherwise, measure specific con-\nductance in discrete samples collected from a sample splitter\nor compositing device.\n4.1.1 In Situ Measurement of Specific\nConductance in Surface Water\nMeasurements of specific conductance in flowing surface\nwater should represent the cross-sectional mean or median\nspecific conductance at the time of observation. Any deviation\nfrom this convention must be documented in the database and\nwith the published data. This requirement is especially impor-\ntant for poorly mixed streams at points downstream from a\nconvergence or source of drainage.\n\u2022 Before making a measurement of specific conduc-\ntance\u2014\nIf you are unfamiliar with the sample site, measure\na depth and cross-sectional specific conductance\nprofile to determine the degree of system variability.\nA dip-style conductivity probe works best for this\npurpose.\n\u2022 Refer to NFM A6.0 for information on which sam-\npling method to use.\n\u2022 To measure specific conductance in surface water\u2014\n2.\nCheck the accuracy of the specific conductance\nmeasurement at the field site by measuring the\nspecific conductance of a check standard. Select\na check standard with a specific conductance\nsimilar to that of the sample. The specific con-\nductance of check standards should be within\n\u00b15 \u03bcS/cm for measurements \u2264100 \u03bcS/cm or \u00b13\npercent for measurements >100 \u03bcS/cm. Recali-\nbrate if necessary.\nDetermine the variation of specific conductance\nalong a cross-sectional profile using an appropri-\nate measurement method (see NFM A6.0; use\nequal-width increment [E WI] or equal-discharge\nincrement [EDI] method if required):\na. Ifthe stream is flowing and wadable, wade\nto the location(s) where specific conductance\nis to be measured.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9597474348855565,
+      "missing_critical": [
+        "1"
+      ],
+      "critical_count": 16,
+      "critical_hits": 15,
+      "cer": 0.02487333026255182,
+      "seconds": 2.553733900000225
+    },
+    {
+      "id": "v2-013",
+      "source": "real-document-derived",
+      "degradation": "combined",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "6 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "IO\nChapter A6.3. Specific Conductance\n5.\n6.\n7.\n8.\n9.\nIO.\na. First, rinse the specific conductance probe\nand the container three times with DIW.\nb. Next, rinse the specific conductance probe\nand the container three times with sample\nwater.\nAllow the probe to equilibrate to sample temper-\nature, then discard the sample water. Pour fresh\nsample water into a container holding the probe,\nas described by the manufacturer to avoid fringe\nfield interferences.\nAllow the probe to thermally equilibrate to the\nwater temperature by monitoring the temperature.\nMeasure specific conductance.\na.\nb.\nc.\nd.\nRemove any air trapped in the sensor by\ngently swirling the probe up and down under\nthe water surface.\nRead the meter display.\nGently swirl the sensor up and down under\nthe water surface, and read the display again.\nRepeat the procedure until consecutive\nreadings are thc same. Consecutive measure-\nments should meet the stability criterion\n(\u00b15 \u03bcS/cm for measurements \u2264100 \u03bcS/cm or\n\u00b13 percent for measurements >100 \u03bcS/cm).\nRecord specific conductance and temperature\non the field sheet. Refer to section 6.0 below for\nreporting of specific conductance values.\nCollect replicates for quality control.\n4.2 Measurement of Specific Conductance in\nGroundwater\nMeasurements of specific conductance in groundwater\nmust be representative of aquifer conditions. Temperature and\nredox changes resulting from transporting a sample from the\naquifer to land surface can affect measurements of specific\nconductance.\n\u2022 To minimize environmental effects on measurements\nof specific conductance in wells\u2014\n\u2022 Measure specific conductance as close to the source\nas possible, using either a downhole or flow-through\nchamber sampling system (refer to NFM A6.0 for\ndetails).\nBailing or other methods for collecting discrete sam-\nples isolated from the source are not recommended\nas standard practice for the measurement of specific\nconductance, although such methods are sometimes\ncalled for owing to site characteristics or other study\nrequirements.\n\u2022 The well should be purged or in the process of purg-\ning before sample specific conductance is measured\nand recorded. During purging. confirm that readings\nof temperature and specific conductance have stabi-\nIized before proceeding with specific conductance\nmeasurements.\n4.2.1 Measurement of Specific Conductance in\na Well\n\u2022 For measurements of specific conductance downhole\nor in a flow-through chamber with water pumped\nfrom a well\u2014\na.\nb.\nc.\nRepeat steps 4b through 8 with at least two\nfresh subsamples, rinsing the probes only\nonce with sample water.\nSubsample values should be within\nH.S/cm for specific conductance\n00 \u03bcS/em or \u00b13 percent for specific con-\nductance > 100 gS/cm.\nIf criteria cannot be met, filter the samples,\nreport the value of specific conductance\nof three or more samples, and record this\ndifficulty in the field notes.\n2.\nRinse the probe and the container with DIW and\nstore the meter and probe as directed by the manu-\nfacturer in a protective case.\nCheck the accuracy of the specific conductance\nmeasurement at the field site by measuring\nthe specific conductance of a check standard.\nSelect a check standard with a specific conduc-\ntance similar to that of the sample. The specific\nconductance of check standards should be\nwithin \u00b15 \u03bcS/cm for measurements \u2264100 \u03bcS/cm\nor \u00b13 percent for measurements >100 \u03bcS/cm.\nRecalibrate if necessary.\nInstall the specific conductance probe.\na. For measurement in a downhole system\u2014\ni. Lower the probe to the sampling point.\nii. Remove air trapped in the conductiv-\nity cell by gently moving the probe up\nand down under the water; read the\nmeter display.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9619131975199291,
+      "missing_critical": [
+        "1",
+        "10"
+      ],
+      "critical_count": 16,
+      "critical_hits": 14,
+      "cer": 0.32828146143437076,
+      "seconds": 3.361955499999567
+    },
+    {
+      "id": "v2-015",
+      "source": "real-document-derived",
+      "degradation": "rotation90",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "16 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 270,
+      "text": "12\nChapter A6.3. Specific Conductance\nTECHNICAL NOTES:\nIfthe measurement is made on a sample in an open\ncontainer and readings do not stabilize within several\nminutes, the cause may be C02 degassing. Use a closed\nsystem to make the measurement.\nFilter a sample to measure specific conductance if clay\nor other suspended particles interfere with the stability\nof the readings.\n4.3 Measurement of Specific Conductance of a\nWater Sample with Low or High pH\nSpecific conductance (and electrical conductivity) data\nare reported at 25 \u00b0C. Most modern specific conductance\nmeters have the capability to compensate for temperature auto-\nmatically. Equation 2 is used most commonly to determine the\nspecific conductance at 25 \u00b0C and commercially available field\nspecific conductance meters typically use either a constant a\n(typically 0.019\u20130.020 per \u00b0C) or a nonlinear \u03b1 (International\nOrganization for Standardization, 1985). Whereas these com-\nmonly used temperature-compensation factors work well for\nwaters having a pH between 4 and 11, they can be the source\nof errors as large as 50 percent for low-pH samples.\n4.3.1 Measurement of Specific Conductance of\na Water Sample with Low pH (<4)\nThe specific conductance measurement error for low-pH\n(<4) waters can be large if the commonly used temperature-\ncompensation factors are used. To determine whether an alter-\nnative temperature-compensation method should be used for\nsamples with pH <4, the in situ specific conductance should\nbe compared to the specific conductance of a sample equili-\nbrated to 25 \u00b0C. If the measurements are comparable (within\n\u00b15 \u03bcS/cm for specific conductance \u2264100 \u03bcS/cm or \u00b13 percent\nfor specific conductance >100 \u03bcS/cm), then the temperature\nalgorithm used is likely sufficient. If a temperature-compen-\nsation factor is required for a water sample with pH <4, the\nmethod described by McCleskey (2013) is recommended.\n4.3.2 Measurement of Specific Conductance of\na Water Sample with High pH (>11)\nNo temperature-compensation method is available for\nwaters with high pH (>11); therefore, the specific conduc-\ntance should be checked by making a measurement at ambient\ntemperature and at 25 \u00b0C for waters with pH >11. At high pH,\nhydroxide becomes a major ion in the solution and its mobility\nis different than that of most other ions. However, the hydrox-\nide-equivalent conductivity is much lower than the hydrogen-\nequivalent conductivity and, unlike in low-pH waters, the stan-\ndard temperature-compensation approaches may be adequate.\nFurthermore, relatively few natural waters have a pH >11, so\nthis situation is fairly rare.\n5.0 Troubleshooting\nContact the instrument manufacturer if the actions sug-\ngested in table 6.3\u20133 fail to resolve the problem. One of the\nfirst things to check is the battery voltage. Always have fresh\nbatteries in meters and carry spares when taking meters out\ninto the field.\nCheck the voltage of batteries. Always have fresh batteries\nin field meters and carry spares.\n6.0 Reporting Specific Conductance in\nNatural Waters\n\u2022 Follow USGS standard protocols for reporting spe-\ncitic conductance in the National Water Information\nSystem (NWIS) database\u2014\nReport the value on the field forms to three signifi-\ncant figures for specific conductance \u2265100 \u03bcS/cm or\ntwo significant figures for specific conductance <100\ngS/cm.\nEnter field-determined specific conductance mea-\nsurements on the USGS National Water Quality\nLaboratory (NWQL) Analytical Services Request\n(ASR) form using the correct parameter code.\nReport the temperature-compensation factor in the\ncomment field if a nonstandard temperature com-\npensation is utilized (for example, if the low-pH\ntemperature-compensation method is used).\n6.1 Uncertainty in Measurements of Specific\nConductance\nThe primary sources of uncertainty for specific con-\nductance measurements are quality of calibration standards,\ntemperature compensation, quality of the specific conductance\nmeter and probe, and contamination of the sample during\nmeasurement. The uncertainty for most routine specific\nconductance measurements is estimated to be <5 \u03bcS/cm for\nspecific conductance \u2264100 \u03bcS/cm or <3 percent of the most\nprobable value for specific conductance >100 \u03bcS/cm. This\nuncertainty was estimated by using results from multiple inter-\nlaboratory comparison studies performed by the USGS QSB.\nComparison studies of specific conductance were conducted\nover 19 years, and included 74 SRSs whose specific conduc-\ntance ranged from 5 to 1,100 \u03bcS/cm; 16 to 93 laboratories\nparticipated in each SRS study. The QSB provides SRSs for\nspecific conductance quality-assurance testing. Additionally,\nall USGS WMA personnel who measure specific conductance",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9547088425593099,
+      "missing_critical": [
+        "co2"
+      ],
+      "critical_count": 26,
+      "critical_hits": 25,
+      "cer": 0.024667931688804556,
+      "seconds": 7.170473899999706
+    },
+    {
+      "id": "v2-017",
+      "source": "real-document-derived",
+      "degradation": "rotation270",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "23 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 90,
+      "text": "Chapter A6.3. Specific Conductance\n14\nin microsiemens per centimeter (gS/cm) where the mtio is\nexpected to be between 0.5 and 0.9 (Hem, 1985).\nTDS\n\u2248 0.5 to 0.9\nspecific conductance in gS/cm\nMeasurements of specific conductance are commonly used\nto estimate the salinity of water.\nAcknowledgments\nThe information included in the U.S. Geological Survey\n(USGS) National Field Manual (NFM) is based on existing\nmanuals, various reference documents, and a broad spectrum\nof expertise provided by USGS colleagues. Authors of previ-\nversions of NFM chapter A6.3 were D.B. Radtke, J.V.\nDavis, and F.D. Wilde, whose expertise and integrity provided\nthe groundwork for this and future versions of this chapter.\nThe persistence and spirit that all of our USGS colleagues\nbrought to the development of a national field manual were\ninvaluable.\nThe following USGS colleagues provided detailed techni-\ncal content and reviews that improved the quality of this repon:\nR. Blaine McCleskey, Gerolamo Casile, Joseph Domagalski,\nMichael Manning, Cherie Miller, Michael Rosen, Stanley\nSkrobialowski, and Teri Snazell. Editorial and production\nassistance from Marilyn Billone, Sandy Cooper, Elizabeth\nGood, Cathy Knutson, Katharine Schindler, and Dale Simmons\nis greatly appreciated. These individuals contributed to the\naccuracy, quality, and usability of the NFM, and demonstrated\nmuch patience as we traversed the difflcult task of developing\nthe new fonnat.\nSpecial thanks are extended to Fmnceska Wilde (USGS),\nwho led the effort for the NFM from its inception until her\nretirement in 2014; the USGS NFM Steering Committee\n(Gerolamo Casile, Michael Manning, Cherie Miller, Callie\nOblinger (retired), Timothy Oden, Lisa Olsen, Michael Rosen,\nand Stanley Skrobialowski); Cherie Miller, who led the effort\nfrom 2016 to 2018; and Gerolamo Casile, who assumed\nresponsibility for the NFM in 2018.\nReferences Cited\nBall, J.W., and Nordstrom, D.K., 1991, User's manual for\nWATEQ4F, with revised thermodynamic data base and\ntest cases for calculating speciation of major, trace, and\nredox elements in natural waters (ver. 2.0): U.S. Geological\nSurvey Open-File Report 91\u2013183, 189 p., accessed\nSeptember 11, 2017, at https://pubs.er.usgs.gov/publication/\nofr91183.\nHem, J.D., 1982, Conductance\u2014A collective measure of\ndissolved ions, in Minear, R.A., and Keith, L.H., eds., Water\nanalysis\u2014v. I Inorganic species, part l: Orlando, Fla., Aca-\ndemic Press, Inc., p. 137\u2013161.\nHem, J.D., 1985, Study and interpretation of the chemical\ncharacteristics of natural water (3d ed.): U.S. Geological\nSurvey Water-Supply Paper 2254, 264 p., accessed\nSeptember 11, 2017, at https://pubs.usgs.gov/wsp/wsp2254/.\nInternational Organization for Standardization, 1985,\nInternational Standard ISO\u20137888, Water quality\u2014\nDetermination of electrical conductivity: Geneva,\nSwitzerland, Intemational Organization for Standardization,\nLewis, E.L., 1980, The practical salinity scale 1978 and its\nantecedents: IEEE Journal of Oceanic Engineering, v. 5,\nno. 1, p. 3\u20138. [Also available at https://doi.org/10.1109/\nJOE.1980.1145448.]\nLind, C.J., 1970, Specific conductance as a means of esti-\nmating ionic strength, in Geological Survey Research\n1970: U.S. Geological Survey Professional Paper\n700\u2013D, p. D272\u2013D280, accessed September 11, 2017, at\nhttps://pubs.er.usgs.gov/publication/pp700D.\nMcCleskey, R.B., 2013, New method for electrical\nconductivity temperature compensation: Environmental\nscience and Technology, v. 47, no. 17, p. 9874-9881. [Also\navailable at https://doi.org/10.1021/es4021888r.]\nMcCleskey, R.B., Clor, L.E., Lowenstem, J.B., Evans,\nW.C., Nordstrom, D.K., Heasler, Henry, and Huebner,\nM.A., 2012a, Solute and geothermal flux monitoring\nusing electrical conductivity in the Madison, Firehole,\nand Gibbon Rive\u00df, Yellowstone National Park: Applied\nGeochemistry, v. 27, no. 12, p. 2370\u20132381. [Also available\nat https://doi.org/10.1016/j.apgeochem.2012.07.019.]\nMcCleskey, R.B., Nordstrom, D.K., Ryan, J.N., and Ball, J.w.,\n2012b, A new method of calculating electrical conductivity\nwith applications to natural waters: Geochimica et\nCosmochimica Acta, v. 77, p. 369\u2013382. [Also available at\nhttps:/1d0i.org/10.1016/j.gcm2011.lO.031.]\nParkhurst, D.L., and Appelo, C.A.J., 1999, User's guide to\nPHREEQC (ver. 2)\u2014A computer program for speciation,\nbatch-reaction, one-dimensional transport, and inverse\ngeochemical calculations: U.S. Geological Survey Water-\nResources Investigations Report 99\u20134259, 312 p., accessed\nSeptember 11, 2017, at https://pubs.er.usgs.gov/publication/\nwri994259.\nPratt, K.w., Koch, w.F., Wu, Y.c., and Berezansky, P.A.,\n2001, Molality-based primary standards of electrolytic\nconductivity: Pure and Applied Chemistry, v. 73, no. 11,\np. 1783\u20131793. [Also available at http://users.unimi.it/\nECEA/IUPAC.pdf.]",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9580093312597201,
+      "missing_critical": [
+        "3",
+        "6",
+        "9874\u20139881",
+        "https://doi.org/10.1016/j.gca.2011.10.031"
+      ],
+      "critical_count": 58,
+      "critical_hits": 54,
+      "cer": 0.031166700840680746,
+      "seconds": 7.100500800000191
+    },
+    {
+      "id": "v2-020",
+      "source": "real-document-derived",
+      "degradation": "blur",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "9 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Why regulate pH levels in industrial user discharges?\nBoth low and high levels of pH can cause corrosion of a wastewater collection and transmission system that\ncan lead to system failure. Wastewaters outside of a neutral pH can corrode metal, concrete, and collection\nsystem components. In addition, extremely low pH can cause toxic gases to form in the collection system\nwhich may threaten health and safety. To address these risks of interference with a POTW, the general\nprohibitions in the federal pretreatment regulations (40 CFR \u00a7 403.5(b)(2)) prohibit corrosive discharges to\nPOTWs. State or local pH limits can be more stringent than an available federal limitation in order to best\nprotect the POTW assets and its workers. EPA recommends that such state or local limits be adopted in\ncorresponding Rules and Regulations and that they have defensible justifications.\nIndustrial User Requirements for Control of pH\nWhat are the federal pretreatment requirements for pH in industrial user discharges?\nFederal pretreatment regulations prohibit the discharge of \"pollutants which will cause corrosive structural\ndamage to the POTW, but in no case discharges with pH lower than 5.0, unless the works is specifically\ndesigned to accommodate such discharges\" (40 CFR \u00a7 403.5(b)(2)).\nThis prohibition applies to all industrial users discharging wastewater\nFederal regulations\nto POTWs and refers to the entire POTW as defined in 40 CFR \u00a7\nprohibit discharges\n403.3(q), including conventional treatment, collection, and\ntransmission systems, as well as land-application or other zero-\nfrom industrial users\ndischarge systems.\nAdditionally, some EPA technology-based (\"categorical\") standards\nwith pH below 5.0.\ninclude minimum/maximum pH limits that must be applied to\nindustrial user discharges unless more stringent state or local limits are applicable.\nAre industrial users ever allowed excursions below pH 5.0?\nExcept as noted below, excursions below a pH of 5.0 are prohibited by 40 CFR \u00a7 403.5(b)(2). All excursions\nmust be reported by the industrial user, and the Control Authority must initiate enforcement responses for\nsuch excursions (see 40 CFR \u00a7\u00a7 403.8(f)(1)(vi) and 403.8(f)(2)(vi)). Aditionally, if a waste having a pH of 2.0 or\nless is hauled or otherwise discharged to a POTW, then the industrial user is required to report discharge of a\nhazardous waste (see 40 CFR \u00a7 403.12(p) and state/local regulations, and Hazardous Waste as it Relates to pH\nand the Pretreatment Program section below).\nIf a POTW is specifically designed to withstand low-pH industrial discharges (i.e., the POTW assets are 'tacid\ntolerant\u201d), and the Approval Authority has authorized a pH limit below 5.0 for the POTW, then a POTW may\nchoose to accept such discharges from users within the authorized limitations. EPA has advised how a POTW\nmay determine and document to the Approval Authority that its construction is acid tolerant.l\nIs there a maximum pH allowed to a POTW in the federal pretreatment regulations?\nThere is no prohibited upper threshold for pH in the federal pretreatment regulations; however, categorical\nusers may have standards established by EPA, and most Control Authorities seek to establish and apply an\nupper local limit for pH that is between 10 and 11.5. In all cases, if a waste with a pH of 12.5 or higher is\nhauled or otherwise discharged to a POTW, then it is classified as a hazardous waste under 40 CFR \u00a7\n1Federal Register, Volume 64, page 39569, July 22, 1999. Streamlining the General Pretreatment Regulations for Existing and New\nSources of Pollution.\n2",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9772520473157416,
+      "missing_critical": [
+        "1",
+        "39566",
+        "403.8(f)(2)(vii",
+        "tolerant.1"
+      ],
+      "critical_count": 18,
+      "critical_hits": 14,
+      "cer": 0.03512747875354107,
+      "seconds": 3.148747199999889
+    },
+    {
+      "id": "v2-022",
+      "source": "real-document-derived",
+      "degradation": "jpeg30",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "9 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Control Authority, using the prescribed procedures, all results of this monitoring must be included in the\nperiodic report per 40 CFR \u00a7 403.12(g)(6).\nHow should industrial users report that they were out of pH range several times in a day if\nthey have a continuous monitoring system?\nEach pH excursion must be reported to the Control Authority to determine the appropriate enforcement\nresponse, just as with any other exceedance of a permit limit. Industrial users must notify the Control\nAuthority within 24 hours of becoming aware of the violation, as required in 40 CFR \u00a7 403.12(g)(2). To ensure\nthat an industrial user can observe, mitigate, and notify the POTW of a pH exceedance, EPA recommends the\nControl Authorit\\/s permit or other control mechanism require the facility to install and maintain a continuous\nph monitoring alarm. The alarm will notify industrial user personnel of pH readings approaching limitations to\nimprove the mitigation response to the exceedance and expedite state and local notifications. EPA recognizes\nthat the Control Authority's appropriate response to an exceedance (including no further action, a phone call,\nor a notification letter) may vary with the terms of its Enforcement Response Plan authorized by the Approval\nAuthority.\npH Compliance Determination\nMay Control Authorities apply 40 CFR \u00a7 401.17 to determine compliance of industrial users\nusing continuous pH monitors?\nNo. Unless the POTW is acid tolerant, as described previously, any pH excursions (including instantaneous\nexcursions of any duration) under the 5.0 prohibition are pretreatment standard violations (40 CFR \u00a7\n403.5(b)(2)). The 40 CFR \u00a7 401.17 regulations are applicable only to direct dischargers that continuously\nmeasure the pH of wastewater under the National Pollutant Discharge Elimination System (NPDES) permit\nprogram and not to indirect discharges to POTWs regulated under the Part 403 pretreatment program.\nFor industries that have, or may have, direct discharges to waters of the United States, 40 CFR \u00a7 401.17\nestablishes NPDES requirements to maintain the pH of wastewater between 6.0 and 9.0 as set forth in the\napplicable effluent limitations guidelines. That required range must be maintained and must not be exceeded\nfor more than 7 hours and 26 minutes in any calendar month, with no individual excursion exceeding 60\nminutes. An excursion is defined for purposes of 40 CFR \u00a7 401.17 as an unintentional and temporary incident\nin which the pH value of discharge wastewater exceeds the range set forth in the applicable effluent\nlimitations guidelines.\nWhat is Significant Noncompliance (SNC) for pH for industrial users?\nAs previously discussed, any discharge of wastewater below pH 5.0 from an industrial user is prohibited, and a\nfederal violation, regardless of the volume and duration. Significant noncompliance (SNC) is an expression of\nthe frequency, duration, magnitude, and effect of that violation. Identifying a violation or series of violations\nas being SNC is not itself an enforcement response, but a characterization of the violation's status. EPA\nexpects that a user qualifying for pretreatment SNC will result in public notification and elevated enforcement\npursuant to the Control AuthoritVs authorized Enforcement Response Plan. The federal criteria qualifying an\nindustrial user for pretreatment SNC are specified in 40 CFR \u00a7 403.8(f)(2)(viii(A)\u2013 (H). Three of those criteria\nwarrant more detailed discussion with respect to PH:\n4",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9923664122137404,
+      "missing_critical": [
+        "403.8(f)(2)(viii)(a"
+      ],
+      "critical_count": 15,
+      "critical_hits": 14,
+      "cer": 0.010826210826210826,
+      "seconds": 2.731623500000751
+    },
+    {
+      "id": "v2-024",
+      "source": "real-document-derived",
+      "degradation": "low_contrast",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Enforcement Responses\nWhat should ERPs contain to address pH compliance and enforcement?\nAuthorized POTWs and states with approved pretreatment programs must develop and implement an ERP\nwhich details procedures for how the POTW will investigate and respond to instances of industrial user\nnoncompliance (40 CFR \u00a7\u00a7 403.8(f)(5) and 403.10(e)).\nAn ERP can define varying levels of response to pH violations, including isolated excursions below 5.0 where\npH is continuously monitored and the POTW system is designed to be acid tolerant. EPA advises POTWs to\nincorporate a preferred method of addressing all violations of local limits into their ERPs. EPA encourages\nControl Authorities to make their own decisions regarding the use of resources in response to low pH\ndischarges when developing an ERP. This flexibility may help reduce the burden on POTW programs (70 FR\n60186).\nEPA recommends that a Control Authority consider the following criteria in determining appropriate\nresponses to pH excursions: frequency, duration, magnitude, effect, and/or compliance (70 FR 60186). A\nControl Authority should study the collection system and treatment plant conditions of the POTW, as well as\nmaterials' capacity to withstand certain pH values over time, instead of arbitrarily selecting a pH range and\ncumulative time limit for excursions outside that range. The response criteria selected by a Control Authority\nshould result in preventing any acute or cumulative adverse impacts to the infrastructure and its proper\noperational processes, as well as ensure that violators return to compliance as quickly as possible, both\npreventing and deterring future noncompliance. To achieve these objectives, particularly when facing\npersistent pH noncompliance, a Control Authority should investigate if the industry has reviewed its\noperational and management practices and controls to prevent excursions; remedies may ultimately involve\nstructural (e.g., flow equalization to capture side stream flows) or technological (e.g., additional metering and\ndosing adjustment) actions.\nA Control Authority's ERP should define SNC for pH violations, as with other types of violations, including what\nconstitutes violations of the chronic SNC criterion when pH is monitored either intermittently or continuously.\nIf the POTW chooses to define chronic SNC based on the days of violation, the ERP must also define what\nconstitutes a violation day.\nPOTWs should refer to the Guidance for Developing Control Authority Enforcement Response Plans (EPA 1989)\nor a later updated version. See https://www.epa.gov/system/files/documents/2021-07/owm0015.pdf.\nMay Control Authorities consider 40 CFR \u00a7 401.17 for establishing enforcement responses to\npH violations?\nYes, as a framework. Because the reason behind establishing a pH requirement in 40 CFR \u00a7 401.17 is different\nthan that for the pretreatment program, it is EPA's view that it would be inappropriate to attempt to use it\ndirectly. However, POTWs may implement and enforce local pH limits in a manner that is more stringent than\nthe federal regulations. Refer to EPA's May 13, 1993, letter to Mary Jo M. Aiello of the New Jersey Department\nof Environmental Protection and Energy, for a discussion of an acceptable analogous application to the\npretreatment program. See Appendix H of USEPA (2017).\nShould Control Authorities codify pH excursion enforcement responses in their legal\nauthorities?\nEPA cautions against codifying specific enforcement responses and sequences in program legal authorities,\nsuch as Sewer Use Ordinances or State regulations, because the deliberative process for making changes to\n6",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 0.9943820224719101,
+      "missing_critical": [],
+      "critical_count": 13,
+      "critical_hits": 13,
+      "cer": 0.010365521003818877,
+      "seconds": 2.8728915000001507
+    },
+    {
+      "id": "v2-026",
+      "source": "real-document-derived",
+      "degradation": "perspective",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "USEPA. January 2017. Industrial User Inspection and Sampling Manual for POTWs. EPA831B17001.\nhttps://www.epa.gov/sites/default/files/2017-01/documents/iuinspect.pdf\nUSEPA. July 2021. Fact Sheet on Water Quality Parameters: pH. EPA841F21007C.\nhttps://www.epa.gov/system/files/documents/2021-07/parameter-factsheet_ph.pdf\nThis fact sheet provides information on federal requirements for pH pretreatment by industrial users, among\nother related matters. It does not impose legally binding requirements on EPA, states, Tribes, other regulatory\nauthorities, or the regulated community. This document does not confer legal rights or impose legal obligations\nupon any member of the public. This document does not constitute a regulation, nor does it change or\nsubstitute for any Clean Water Act provision or EPA regulation. EPA could update this document as new\ninformation becomes available.\n8",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 7,
+      "critical_hits": 7,
+      "cer": 0.012304250559284116,
+      "seconds": 0.9493404000004375
+    },
+    {
+      "id": "v2-028",
+      "source": "real-document-derived",
+      "degradation": "clean",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "7 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "FUEL CELL TECHNOLOGIES PROGRAM\nThe power produced by a fuel cell\nComparison of Fuel Cell\ndepends on several factors, including the\nTechnologies\nfuel cell type, size, temperature at which\nIn general, all fuel cells have the same\nit operates, and pressure at which gases\nbasic configuration \u2014 an electrolyte\nare supplied. A single fuel cell produces\nand two electrodes. But there are\nbarely enough voltage for even the small-\ndifferent types of fuel cells, classified\nest applications. To increase the voltage,\nprimarily by the kind of electrolyte\nindividual fuel cells are combined in\nused. The electrolyte determines the\nseries to form a stack. (The term \"fuel\nkind of chemical reactions that take\ncell\" is often used to refer to the entire\nplace in the fuel cell, the temperature\nstack, as well as to the individual cell.)\nrange of operation, and other factors that\nDepending on the application, a fuel cell\ndetermine its most suitable applications.\nstack may contain only a few or as many\nas hundreds of individual cells layered\ntogether. This \"scalability\" makes fuel\nChallenges and Research\ncells ideal for a wide variety of applica-\nDirections\ntions, from laptop computers (20-50 W)\nReducing cost and improving durability\nto homes (1-5 kW), vehicles (50-125\nare the two most significant challenges\nkW), and central power generation (l-\n200 MW or more).\n1 kW-2 MW\nto fuel cell commercialization. Fuel\ncell systems must be cost-competitive\nwith, and perform as well or better than,\ntraditional power technologies over the\nlife of the system. Ongoing research is\nfocused on identifying and developing\nnew materials that will reduce the cost\nand extend the life of fuel cell stack\ncomponents including membranes,\ncatalysts, bipolar plates, and membrane-\nelectrode assemblies. Low-cost, high-\nvolume manufacturing processes will\nalso help to make fuel cell systems cost\ncompetitive with traditional technologies.\nFor More Information\nMore information on the Fuel Cell\nTechnologies Program is available at\nhttp://www.hydrogenandfuelcells.energy.\ngov.\nComparison of Fuel Cell Technologies\nFuel Cell\nType\nPolymer\nElectrolyte\nMembrane\n(PEM)\u2022\nAlkaline\n(AFC)\nPhosphoric\nAcid\n(PAFC)\nMolten\nCarbonate\n(MCFC)\nSolid\nOxide\n(SOFC)\nCommon\nElectrolyte\nPerfluoro sulfonic\nacid\nAqueous solution\nof potassium\nhydroxide soaked\nin a matrix\nPhosphoric acid\nsoaked in a matrix\nSolution of\nlithium, sodium,\nand/or potassium\ncarbonates,\nsoaked in a matrix\nYttria stabilized\nnrcorma\nOperating Typical Stack\nTemperature\n50-100\u2103\n122-2120F\ntypically 800C\n90-100\u2103\n194-2120F\n150-2000C\n302-3920F\n600-7000C\n1112-12920F\n700-1000\u2103\n1202-1832\u2109\nEfficiency\nSize\ntransportation\n1 kW-100 kW\n10-100 kW\n400 kW\n100 kW module\n300 kW-3 MW\n300kW\nmodule\nstationary\n45-50%\nApplications\n\u2022 Backup power\n\u2022 Portable power\n\u2022 Distributed\ngeneration\n\u2022 Transportation\n\u2022 Specialty\nvehicles\n\u2022 Military\n\u2022 Space\n\u2022 Distributed\ngeneration\n\u2022 Electric utility\n\u2022 Distributed\ngeneration\n\u2022 Auxiliary power\n\u2022 Electric utility\n\u2022 Distributed\ngeneration\nAdvantages\n\u2022 Solid electrolyte\nreduces corrosion\n& electrolyte\nmanagement problems\n\u2022 Low temperature\n\u2022 Quick start-up\nCathode reaction\nfaster in alkaline\nelectrolyte, leads to\nhigh performance\n\u2022 Low cost components\nHigher temperature\nenables CHP\n\u2022 Increased tolerance to\nfuel impurities\nHigh efficiency\n\u2022 Fuel flexibility\n\u2022 Can use a variety of\ncatalysts\n\u2022 Suitable for CHP\nHigh efficiency\n\u2022 Fuel flexibility\n\u2022 Can use a variety of\ncatalysts\n\u2022 Solid electrolyte\n\u2022 Suitable for CHP &\nCHHP\n\u2022 Hybrid/GT cycle\nChallenges\nExpensive catalysts\n\u2022 Sensitive to fuel\nimpurities\n\u2022 Low temperature\nwaste heat\n\u2022 Sensitive to C02 in\nfuel and air\n\u2022 Electrolyte\nmanagement\n\u2022 Pt catalyst\nLong start up time\n\u2022 Low current and\npower\n\u2022 High temperature\ncorrosion and\nbreakdown of cell\ncomponents\nLong start up time\nLow power density\n\u2022 High temperature\ncorrosion and\nbreakdown of cell\ncomponents\nHigh temperature\noperation requires\nlong start up time\nand limits\n*Direct Methanol Fuel Cells (DMFC) are a subset of PEM typically used for small portable power applications with a size range of about a subwatt to 250 W and\noperating at 60-90C.\nU.S. DEPARTMENT OF\nENERGY\nEnergy Efficiency &\nRenewable Energy\nEERE Information Center\n1-877-EERE-INFO (1-877-337-3463)\nwww.eere.energy.gov/informationcenter\nNovember 2010\nPrinted with a renewable-source ink on paper containing at least 50% wastepaper, including 10% post consumer waste.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9534510433386838,
+      "missing_critical": [
+        "10\u2013100",
+        "1112-1292\u00b0f",
+        "122-212\u00b0f",
+        "150-200\u00b0c",
+        "194-212\u00b0f",
+        "302-392\u00b0f",
+        "35%",
+        "40%",
+        "60%",
+        "60-90\u00b0c",
+        "600-700\u00b0c",
+        "80\u00b0c",
+        "co2",
+        "kw\u2013100",
+        "kw\u20132",
+        "kw\u20133"
+      ],
+      "critical_count": 35,
+      "critical_hits": 19,
+      "cer": 0.6472014103129132,
+      "seconds": 4.528033100000357
+    },
+    {
+      "id": "v2-030",
+      "source": "real-document-derived",
+      "degradation": "rotation180",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 180,
+      "text": "Nutrients\nWhat affects nutrients?\nNutrients in surface water come from both point sources\n(specific discharge points) and nonpoint sources\n(pollution dispersed over general land area).\nPoint sources\nDischarges from wastewater treatment facilities\nand industrial discharges may be rich in both\nnitrogen and phosphorus.\nNonpoint sources\nFertilizers - Runoff from cropland contributes\nnitrogen and phosphorus from fertilizers to surface\nwaters (Figure 2).\nManure - Livestock operations produce large\namounts of manure, which contains nitrogen and\nphosphorus. If not managed properly, manure\ncan be carried in stormwater runoff to streams or\ncontaminate streams when animals have direct\ncontact with the waterbody.\nUrban runoff - Nitrogen and phosphorus sources\nin urban areas that can be carried in runoff include\nlawn fertilizer, pet waste, and wildlife droppings.\nAtmospheric deposition - Atmospheric deposition\noccurs naturally but can be contaminated by human\nactivities. It can be a significant source of nutrients,\nespecially nitrogen, in certain regions (for example,\ndownwind of urban and agricultural areas).\nNutrient concentrations in rivers can vary considerably\nfrom year to year, as shown by EPAS Report on the\nEnvironment for Nitrogen and Phosphorus Loads in\nLarge Rivers in the U.S. (2019) (Mississippi, Columbia, St.\nLawrence, and Susquehanna).\nNutrient concentrations can also fluctuate throughout\nthe year. Several seasonal trends affect nutrient\nconcentrations:\nSpring - Snowmelt and rain deliver nutrients from\nagricultural land into streams and groundwater. Some\nstudies, as summarized by EPA's report Monitoring and\nEvaluating Nonpoint Source Watershed Projects (2016),\nhave shown that in northern areas, the majority of the\nannual nutrient pollutant load can be delivered within a\nfew weeks. Nutrients in groundwater can mobilize and\nbe discharged into surface waters. Nutrient availability\nin lakes may increase during spring turnover due to\nrelease of nutrients from the sediment at the bottom\nof the lake.\nSummer - Warmer water temperatures and lower\nflows create preferred conditions for increased algal\ngrowth, especially during the summer growing season.\nFall - Nutrient availability in lakes may increase during\nfall turnover due to release of nutrients from the\nsediment at the bottom of the lake.\nWinter - As plants die and decompose in the late fall\nand winter, nutrients are released into water.\no\n100\n50\n20\n10\n5\n2\n0.5\n0.2\n0.1\n0.0\n0.02\n0.01\nMinimum Reporting Level (MRL)\nOpen symbol represents\nvalue less than the MRL\n50\n100\nPERCENTAGE OF DRAINAGE AREA\nIN AGRICULTURE\nFigure 2. Graph showing increasing nitrate concentration in\nstreams in proportion to the percentage of drainage area in\nagriculture in the Willamette Basin. Source: USGS (Nd)",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 0.9540816326530612,
+      "missing_critical": [],
+      "critical_count": 3,
+      "critical_hits": 3,
+      "cer": 0.08954100827689992,
+      "seconds": 3.772567199999685
+    },
+    {
+      "id": "v2-032",
+      "source": "real-document-derived",
+      "degradation": "skew8",
+      "engine": "windows.media.ocr",
+      "notes": [
+        "Deskewed -8.00 degrees."
+      ],
+      "rotation": 0,
+      "text": "Nutrients\nSample throughout the year (if feasible)\nto capture seasonal variability in nutrient\nconcentrations, sources, and changes in\nvertical variability (seasonal turnover in\nlakes may increase nutrient availability).\nA monitoring program must establish\nwhich forms of nitrogen and\nphosphorus to analyze. Both nitrogen\nand phosphorus have natural cycles in\nwhich they are converted into different\nforms (also called \"species\") by plants\nand microorganisms. Figure 3 shows an\nexample of a general nitrogen cycle.\nNitrogen and phosphorus exist in\nboth inorganic and organic forms, and\nthose forms can be either dissolved\nin the water or bound to particulates.\nParticulates may remain suspended in\nwater, or they can settle to the bottom\nof a waterbody and potentially release\nnutrients back into the water.\nTable 2 lists typical nitrogen and\nphosphorus forms for which samples\ncan be analyzed. Total nitrogen and\ntotal phosphorus provide an overall\nindication of the amounts of nutrients\nin a system. Additional analyses can\nbe done to determine the different\nforms of nitrogen and phosphorus.\nIf the samples are filtered to remove\nparticulates, then the dissolved fractions\ncan be measured (the particles retained\non the filters could also be analyzed).\nGeneral Nitrogen Cycle\nDenitrification\nby Bacteria\nAtmospheric\nNitrogen\nFertilizers, animal and\nhuman waste, wet and dry\natmospheric deposition\nNitrification\nby Bacteria\nNitrogen\nFixation by\nCyanobacteria\nAmmonia and\nAmmonium\n1\nDecomposers\nNitrite/Nitrate\nAquatic Plants\nand Algae\nFish and\nMacroinvertebrates\nDead Organic Matter\nFigure 3. Example of a general nitrogen cycle.\nTaken together, a suite of analyses can help in tracking sources of inputs and\nthe amounts of the most bioavailable forms of nitrogen and phosphorus.\nTable 2. Typical forms of nitrogen and phosphorus for which samples may be analyzed in the laboratory.\nForm\nTotal nitrogen,\nmixed forms\nNitrate + nitrite\nCommon\nUnits\nNames\nmg/L\nmg/L\nTN\nNitrite-\nnitrogen\n(NOx-N),\nNitrate-\nnitrogen\n(NOS-N)\nDescription\nCaptures all forms of nitrogen.\n(Commonly TKN + Nitrate + Nitrite)\nInorganic forms of nitrogen,\nbioavailable for aquatic plant and\nalgae growth. Main form in surface\nwaters with high N concentrations.\nNitrate is the more common form -\nnitrite is unstable in natural waters.\nWhy Sample?\nImportant overall parameter to understand\nnutrient levels in a waterbody.\nValuable for monitoring the impacts of\ninputs such as agricultural and urban runoff,\nwastewater treatment plants, leaking sewage\nsystems, industrial point sources. and other\nsources.\n4",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.978891820580475,
+      "missing_critical": [
+        "no2",
+        "no3"
+      ],
+      "critical_count": 5,
+      "critical_hits": 3,
+      "cer": 0.21669218989280245,
+      "seconds": 1.8803426000004038
+    },
+    {
+      "id": "v2-035",
+      "source": "real-document-derived",
+      "degradation": "noise",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "What affects levels of metals?\nMetals occur naturally and are released into waterbodies\nwhen flowing water erodes rocks, minerals, and soil\nparticles. Because different rock types contain different\nmetals, and because some rock types are more\nsusceptible to erosion and erode more quickly, the types\nand amounts of metals deposited in waterbodies depend\non the local geology.\nThere are also many human-caused sources of metals in\nwaterbodies:\nMines and smelters (see Figure 2)\nFiring ranges\nMunicipal wastewater treatment effluent\nIndustrial point sources (specific discharge points)\nUrban and agricultural runoff\nLandfills\nJunkyards\nDredging\nCoal-burning power plants and atmospheric\ndeposition\npH is a primary factor in determining how much of\na metal is dissolved in water. For example, arsenic,\ncopper, lead, and mercury are generally more soluble (or\n\"dissolvable\") at a lower PH.\nFigure 2. Abandoned mine site along Galena Creek in Barker\nMining District, Montana. Credit: Photo courtesy of USGS\nWhat are EPA's recommended water quality criteria for metals?\nEPA has two sets of nationally recommended criteria\nthat include metals. One set protects aquatic life and\nthe other protects human health. Generally, the metals\ncriteria to protect aquatic life are more stringent than\nthose to protect human health because aquatic life is\nmore sensitive to metals absorption.\nEPA's National Recommended Water Quality Criteria\n- Aquatic Life Criteria Table specifies the highest\nconcentration of metals that are unlikely to harm aquatic\nlife. Aquatic life criteria for most metals include both\nan acute criterion or Criterion Maximum Concentration\n(CMC) and a chronic criterion or Criterion Continuous\nConcentration (CCC). The CMC is used for acute\nexposure (short-term, 1-hour average) and the CCC is\nused for chronic exposure (long-term, 4-day average).\nEPA recommends expressing both the CMC and CCC\ncriteria as the micrograms of the dissolved metal per\nliter of water (pg/L) in the water column. The dissolved\nmetal concentration is generally a better approximation\nof the concentration that is bioavailable to aquatic\norganisms. (The total recoverable concentration,\nwhich is the dissolved plus particulate concentration,\naccounts for particulate metals that may dissolve later\ndownstream.)\n2",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 0.9896907216494846,
+      "missing_critical": [],
+      "critical_count": 3,
+      "critical_hits": 3,
+      "cer": 0.033783783783783786,
+      "seconds": 1.51750390000052
+    },
+    {
+      "id": "v2-037",
+      "source": "real-document-derived",
+      "degradation": "jpeg70",
+      "engine": "windows.media.ocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass."
+      ],
+      "rotation": 0,
+      "text": "Metals\nWhile sediment and tissue sampling can help identify\nrelative metal concentrations in aquatic systems, no\nmetals have corresponding nationally recommended\nsediment criteria, and few metals have corresponding\ntissue criteria. EPA has guidance on how to establish\nsediment criteria in Chapter 3 of EPA's Water Quality\nStandards Handbook.\nThe concentrations of metals in water, bottom\nsediment, and tissues can be compared to better\nunderstand how metals impact ecosystems. Metal\nconcentrations in tissue samples can reflect exposure\nto metals in water and in sediment. Even minimal\nconcentrations of certain metals, especially heavy\nmetals like mercury, in water and sediment can\nbioaccumulate in fish and shellfish tissue to levels that\nare toxic to both the wildlife and humans that consume\nthem, which can trigger consumption advisories.\nWhat are the challenges of using metals as a water quality parameter?\nBecause the types and concentrations of metals vary\nnaturally according to local geology, and because a\nvariety of human activities can cause metals to end\nup in a waterbody, it can be challenging to pinpoint the\nsources of elevated metal concentrations Monitoring\nwater chemistry throughout a watershed can help\nidentify the sources of elevated metal concentrations.\nThere are many different metals that can be analyzed in\na waterbody, which also presents challenges:\nEach type of metal has a unique level of toxicity.\nThere is no universal threshold for toxicity, so each\nmetal should be evaluated separately. However,\nevaluating metals separately ignores the effect of\naggregate (or cumulative) toxicity.\nThe toxicity of some metals varies with water\nchemistry. Thus, in addition to metals, DOC,\nhardness, PH, and temperature should also be\nassessed to understand the complete picture of\nmetal toxicity.\nBecause it can be expensive to analyze all types of\nmetals, it may be more cost-effective and strategic to\nidentify a smaller group of high-interest or high-risk\nmetals for analysis, or to ask the laboratory about their\npricing to analyze multiple metals per water sample.\nEPA 841 F21007J I December",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9876923076923076,
+      "missing_critical": [
+        "2021",
+        "841f21007j"
+      ],
+      "critical_count": 3,
+      "critical_hits": 1,
+      "cer": 0.02888583218707015,
+      "seconds": 0.9225915999995777
+    },
+    {
+      "id": "v2-039",
+      "source": "real-document-derived",
+      "degradation": "shadow",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "4 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "What affects PH?\npH in a lake or river often fluctuates daily, with a higher pH\n(more basic) during the daytime due to consumption of\nCO\u2082 by aquatic plants and algae during photosynthesis.\nAt night, aquatic plants and algae respire, giving off CO\u2082\nand lowering pH (more acidic). Therefore, pH tends to be\nhighest in late afternoon and lowest before sunrise. The pH\nof a well buffered pond may fluctuate between 7.0 and 8.4\n(Figure 3). Buffering capacity refers to the ability for water\nto neutralize acids and bases and maintain a fairly stable\npH level.\n9.0\n8.5\n8.0\n7.5\n7.0\n6.5\n6.0\nEarly Morning\nLate Afternoon\nEarly Morning\nFigure 3. Daily fluctuations in pH in a hypothetical well\nbuffered pond. Adapted from Wurts and Durborow (1992)\nThere are also seasonal changes in PH. Values are lower\nduring seasons with high rainfall and snowmelt. When\nexcess water runs directly into lakes or rivers without\npassing through soil, the slight acidity naturally present\nin precipitation does not get buffered. Additionally, pH in\nstreams or at the surface of lakes is higher during the\ngrowing season (spring and summer) when there is more\nphotosynthetic activity by aquatic plants.\npH can also vary with depth in the water column. Near the\nsurface of lakes, pH is higher because light is available\nfor algae to photosynthesize. In thermally stratified lakes,\npH in the deeper water is often lower due to the lack\nof photosynthesis as well as respiration by organisms\ndecomposing organic matter.\nBoth natural and human-induced factors can affect PH. For\nexample, pH near the surface of lakes can increase with\nnutrient inputs and the growth of algae during algal blooms\nwhich consume CO\u2082. In addition, pH at the bottom of lakes\nmay decrease due to decomposition of excess algae,\nplants, and other organic material.\npH can also decrease due to:\nAcid rain, which is typically caused by nitrogen oxides\nand sulfur dioxide from emissions of cars and coal-\nfired power plants. Regulations imposed in the last\nfew decades to control acid rain have resulted in lake\nrecovery in some heavily affected areas.\nAcid mine drainage from coal or sulfide mines, which\ncan reach streams.\nLocal geology helps control PH, with certain types of\nbedrock such as limestone buffering the water against acid\ninputs.\nWhat are EPA's recommended ambient water quality criteria for PH?\nIn EPA\u2019s Quality Criteria for Water (1986), the recommended\nwater criteria for pH ranges from 6.5 to 9.0 depending on\nwhat is protective of aquatic life and the particular system\n(fresh vs saltwater).\n2",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 0.9917743830787309,
+      "missing_critical": [],
+      "critical_count": 13,
+      "critical_hits": 13,
+      "cer": 0.33024691358024694,
+      "seconds": 2.383565699999963
+    },
+    {
+      "id": "v2-069",
+      "source": "synthetic",
+      "degradation": "clean",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "4 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 158\nStyle ST-7128 Lot TS-2024-1828\nComposition 69% cotton 31% polyester\nNominal weight 208gsm Tolerance 5.5%\nMass 178 g/m2 Net 5.75 kg\nHS reference 6110.48 Sample 2\nWidth 148.5 cm Length 118.25 cm\nTest ratio 4-5 Thickness 0.40 mm\nBatch count 1 Packs 60 Units 157\nDry clean only. Verify all printed measurements\nThese values describe the sample supplied for\ninspection.\nRefer to the original sheet before making a decision",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.006726457399103139,
+      "seconds": 0.9610995999992156
+    },
+    {
+      "id": "v2-070",
+      "source": "synthetic",
+      "degradation": "rotation90",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 270,
+      "text": "Supplier specification 159\nStyle ST-7129 Lot TS-2024-1829\nComposition 70% cotton 30% polyester\nNominal weight 209gsm Tolerance 7.5%\nMass 179 6.75 kg\nHS reference 6110.49 Sample 3\nWidth 149.5 cm Length 119.25 cm\nTest ratio 5-6 Thickness 0.41 mm\nBatch count 2 Packs 61 Units 158\nDIY clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet befor making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9571428571428572,
+      "missing_critical": [
+        "g/m2"
+      ],
+      "critical_count": 23,
+      "critical_hits": 22,
+      "cer": 0.02466367713004484,
+      "seconds": 1.4415087999996103
+    },
+    {
+      "id": "v2-071",
+      "source": "synthetic",
+      "degradation": "rotation180",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 180,
+      "text": "Supplier specification 160\nStyle ST-7130 Lot TS-2024-1830\nComposition 71% cotton 29% polyester\nNominal weight 210gsm Tolerance 7.5%\nMass 180 g/m2 Net 7.75 kg\nHS reference 6110.50 Sample 4\nWidth 150.5 cm Length 120.25 cm\nTest ratio 1-2 Thickness 0.42\nBatch count 3 Packs 62 Units 159\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 0.9929078014184397,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.006726457399103139,
+      "seconds": 1.5727143000003707
+    },
+    {
+      "id": "v2-072",
+      "source": "synthetic",
+      "degradation": "rotation270",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 90,
+      "text": "Supplier specification 161\nStyle ST-7131 Lot TS-2024-1831\nComposition 72% cotton 28%\npolyester\nNominal weight 211gsm Tolerance\n3.5%\nMass 181 g/m2 Net 8.75 kg\nHS reference 6110.51 Sample 5\nWidth 151.5 cm Length 121.25 cm\nTest ratio 2-3 Thickness 0.43 mm\nBatch count 4 Packs 63 Units 160\nDry clean only. Verify all\nprinted measurements.\nThese values describe the sample\nsupplied for inspection.\nRefer to the original sheet\nbefore making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.011210762331838564,
+      "seconds": 1.8840935000007448
+    },
+    {
+      "id": "v2-073",
+      "source": "synthetic",
+      "degradation": "skew8",
+      "engine": "windows.media.ocr",
+      "notes": [
+        "Deskewed -8.20 degrees."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 162\nstyle ST-7132 Lot TS-2024-1832\nComposition 73% cotton 27% polyester\nNominal weight 212gsm Tolerance 8.5%\nMass 182 g/m2 Net 1.75 kg\nHS reference 6110.52 Sample 6\nWidth 152.5 cm Length 122.25 cm\nTest ratio 3-4 Thickness 0.44 mm\nBatch count 5 Packs 64 Units 161\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.6540904000003138
+    },
+    {
+      "id": "v2-074",
+      "source": "synthetic",
+      "degradation": "skew-7",
+      "engine": "windows.media.ocr",
+      "notes": [
+        "Deskewed 7.50 degrees."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 163\nstyle ST-7133 Lot TS-2024-1833\nComposition 74% cotton 26% polyester\nNominal weight 213gsm Tolerance 7.5%\nMass 183 g/m2 Net 2.75 kg\nHS reference 6110.53 Sample 7\nWidth 153.5 cm Length 123.25 cm\nTest ratio 4-5 Thickness 0.45 mm\nBatch count 6 Packs 65 Units 162\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.4779067999998006
+    },
+    {
+      "id": "v2-075",
+      "source": "synthetic",
+      "degradation": "blur",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 164\nStyle ST-7134 Lot TS-2024-1834\nComposition 75% cotton 25%\npolyester\nNominal weight 214gsm Tolerance\n5.5%\nMass 184 g/m2 Net 3-75 kg\nHS reference 6110.54 Sample 8\nWidth 154.5 cm Length 124.25 cm\nTest ratio 5-6 Thickness 0.46 mm\nBatch count 7 Packs 66 Units 163\nDry clean only. Verify all printed\nmeasurements.\nThese values describe the sample\nsupplied for inspection.\nRefer to the original sheet before\nmaking a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9859154929577465,
+      "missing_critical": [
+        "3.75"
+      ],
+      "critical_count": 23,
+      "critical_hits": 22,
+      "cer": 0.013452914798206279,
+      "seconds": 1.0605006000005233
+    },
+    {
+      "id": "v2-076",
+      "source": "synthetic",
+      "degradation": "noise",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 165\nStyle ST-7135 Lot TS-2024-1835\nComposition 76% cotton 24% polyester\nNominal weight 215gsm Tolerance 5.5%\nMass 185 g/m2 Net 4.75 kg\nHS reference 6110.55 Sample 9\nWidth 155.5 cm Length 125.25 cm\nTest ratio 1-2 Thickness 0.47 mm\nBatch count 1 Packs 67 Units 164\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.275630799999817
+    },
+    {
+      "id": "v2-077",
+      "source": "synthetic",
+      "degradation": "jpeg30",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 166\nStyle ST-7136 Lot TS-2024-1836\nComposition 77% cotton 23% polyester\nNominal weight 216gsm Tolerance 7.5%\nMass 186 g/m2 Net 5.75 kg\nHS reference 6110.56 Sample 1\nWidth 156.5 cmLength 12625 cm\nTest ratio 2-3 Thickness 0.48 mm\nBatch count 2 Packs 68 Units 165\nDry clean only. Verl$' all printed measurements.\nThese values describe the sample supplied for Inspectiory\nRefer to the origmal sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9219858156028369,
+      "missing_critical": [
+        "126.25"
+      ],
+      "critical_count": 23,
+      "critical_hits": 22,
+      "cer": 0.020179372197309416,
+      "seconds": 1.128347500000018
+    },
+    {
+      "id": "v2-078",
+      "source": "synthetic",
+      "degradation": "jpeg70",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "2 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 167\nStyle ST-7137 Lot TS-2024-1837\nComposition 78% cotton 22% polyester\nNominal weight 217gsm Tolerance 8.5%\nMass 187 g/m2 Net 6.75 kg\nHS reference 6110.57 Sample 2\nWidth 157.5 cm Length 127.25 cm\nTest ratio 3-4 Thickness 0.49 mm\nBatch count 3 Packs 69 Units 166\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.0760955999994621
+    },
+    {
+      "id": "v2-079",
+      "source": "synthetic",
+      "degradation": "low_contrast",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 168\nStyle ST-7138 Lot TS-2024-1838\nComposition 79% cotton 21% polyester\nNominal weight 218gsm Tolerance 4.5%\nMass 188 g/m2 Net 7.75 kg\nHS reference 6110.58 Sample 3\nWidth 158.5 cm Length 128.25 cm\nTest ratio 4-5 Thickness 0.50 mm\nBatch count 4 Packs 70 Units 167\nDry clean only. Verify all printed rneasurernents.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 0.9859154929577465,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.008968609865470852,
+      "seconds": 1.170560800000203
+    },
+    {
+      "id": "v2-080",
+      "source": "synthetic",
+      "degradation": "shadow",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 169\nStyle ST-7139 Lot TS-2024-1839\nComposition 80% cotton 20% polyester\nNominal weight 219gsm Tolerance 7.5%\nMass 189 g/m2 Net 8.75 kg\nHS reference 6110.59 Sample 4\nWidth 159.5 cm Length 129.25 cm\nTest ratio 5-6 Thickness 0.51 mm\nBatch count 5 Packs 71 Units 168\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.2185646000007182
+    },
+    {
+      "id": "v2-081",
+      "source": "synthetic",
+      "degradation": "perspective",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 170\nStyle ST-7140 Lot TS-2024-1840\nComposition 61% cotton 39% polyester\nNominal weight 220gsm Tolerance 6.5%\nMass 190 g/m2 Net 1.75 kg\nHS reference 6110.60 Sample 5\nWidth 160.5 cm Length 130.25 cm\nTest ratio 1-2 Thickness 0.52 mm\nBatch count 6 Packs 72 Units 169\nDry' clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.002242152466367713,
+      "seconds": 1.0846301999999923
+    },
+    {
+      "id": "v2-082",
+      "source": "synthetic",
+      "degradation": "combined",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "2 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 171\nStyle ST-7141 Lot TS-2024-1841\nComposition 62% cotton 38% polyester\nNominal weight 221gsm Tolerance 5.5%\nMass 191 g/m2 Net 2.75 kg\nHS reference 6110.61 Sample 6\nWidth 161.5 cm Length 131.25 cm\nTest ratio 2-3 Thickness 0.53 mm\nBatch count 7 Packs 73 Units 170\nDry clean only. verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.081275900000037
+    },
+    {
+      "id": "v2-083",
+      "source": "synthetic",
+      "degradation": "clean",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "2 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 172\nStyle ST-7142 Lot TS-2024-1842\nComposition 63% cotton 37% polyester\nNominal weight 222gsm Tolerance 2.5%\nMass 192 g/m2 Net 3.75 kg\nHS reference 6110.62 Sample 7\nWidth 162.5 cm Length 132.25 cm\nTest ratio 3-4 Thickness 0.54 mm\nBatch count 1 Packs 74 Units 171\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 0.9763252000002467
+    },
+    {
+      "id": "v2-084",
+      "source": "synthetic",
+      "degradation": "rotation90",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "2 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 270,
+      "text": "Supplier specification 173\nStyle ST-7143 Lot TS-2024-1843\nComposition 64% cotton 36%\npolyester\nNominal weight 223gsm\nTolerance 6.5%\nMass 193 g/m2 Net 4.75 kg\nHS reference 6110.63 Sample 8\nWidth 163.5 cm Length 133.25\ncm\nTest ratio 4-5 Thickness 0.55\nBatch count 2 Packs 75 Units\n172\nDry clean only. Verify all\nprinted measurements.\nThese values describe the\nsample supplied for\ninspection.\nRefer to the original sheet\nbefore making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 0.9929078014184397,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.02466367713004484,
+      "seconds": 1.7941788999996788
+    },
+    {
+      "id": "v2-085",
+      "source": "synthetic",
+      "degradation": "rotation180",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 180,
+      "text": "Supplier specification 174\nstyle ST-7144 Lot TS-2024-1844\nComposition cotton polyester\nNominal weight 224gsm Tolerance 8.\nMass 194 g/m2 Net 5.75 kg\nHS reference 6110.64 Sample 9\nWidth 164.5 cm Length 134.25 cm\nTest ratio 5-6 Thickness 0.56 mm\nBatch count 3 Packs 76 Units 173\nDry clean only. Verify all printed measurements .\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9714285714285714,
+      "missing_critical": [
+        "35%",
+        "65%",
+        "8.5%"
+      ],
+      "critical_count": 23,
+      "critical_hits": 20,
+      "cer": 0.02466367713004484,
+      "seconds": 1.6270760999996128
+    },
+    {
+      "id": "v2-086",
+      "source": "synthetic",
+      "degradation": "rotation270",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 90,
+      "text": "Supplier specification 175\nStyle ST-7145 Lot TS-2024-1845\nComposition 66% cotton 34% polyester\nNominal weight 225gsm Tolerance 8.5%\nMass 195 g/m2 Net 6.75 kg\nHS reference 6110.65 Sample 1\nWidth 165.5 cm Length 135.25 cm\nTest ratio 1-2 Thickness 0.57 mm\nBatch count 4 Packs 77 Units 174\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.4479930000006789
+    },
+    {
+      "id": "v2-087",
+      "source": "synthetic",
+      "degradation": "skew8",
+      "engine": "windows.media.ocr",
+      "notes": [
+        "Deskewed -8.00 degrees."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 176\nstyle ST-7146 Lot TS-2024-1846\nComposition 67% cotton 33% polyester\nNominal weight 226gsm Tolerance 3.5%\nMass 196 g/m2 Net 7.75 kg\nHS reference 6110.66 Sample 2\nWidth 166.5 cm Length 136.25 cm\nTest ratio 2-3 Thickness 0.58 mm\nBatch count 5 Packs 78 Units 175\nDry clean only. Verify all printed\nmeasurements.\nThese values describe the sample\nsupplied for inspection.\nRefer to the original sheet before\nmaking a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.006726457399103139,
+      "seconds": 1.5827809000002162
+    },
+    {
+      "id": "v2-088",
+      "source": "synthetic",
+      "degradation": "skew-7",
+      "engine": "windows.media.ocr",
+      "notes": [
+        "Deskewed 7.20 degrees."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 177\nstyle ST-7147 Lot TS-2024-1847\nComposition 68% cotton 32% polyester\nNominal weight 227gsm Tolerance 5.5%\nMass 197 g/m2 Net 8.75 kg\nHS reference 6110.67 Sample 3\nWidth 167.5 cm Length 137.25 cm\nTest ratio 3-4 Thickness 0.59 mm\nBatch count 6 Packs 79 Units 176\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.6099382000002151
+    },
+    {
+      "id": "v2-089",
+      "source": "synthetic",
+      "degradation": "blur",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 178\nStyle ST-7148 Lot TS-2024-1848\nComposition 69% cotton 31% polyester\nNominal weight 228gsm Tolerance 3.5%\nMass 198 g/m2 Net 1.75 kg\nHS reference 6110.68 Sample 4\nWidth 168.5 cm Length 138.25 cm\nTest ratio 4-5 Thickness 0.60 mm\nBatch count 7 Packs 8o Units 177\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9859154929577465,
+      "missing_critical": [
+        "80"
+      ],
+      "critical_count": 23,
+      "critical_hits": 22,
+      "cer": 0.002242152466367713,
+      "seconds": 1.0171827999993184
+    },
+    {
+      "id": "v2-090",
+      "source": "synthetic",
+      "degradation": "noise",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 179\nStyle ST-7149 Lot TS-2024-1849\nComposition 70% cotton 30% polyester\nNominal weight 229gsm Tolerance 2.5%\nMass 199 gim2 Net 2.75 kg\nHS reference 6110.69 Sample 5\nWidth 169.5 cm Length 139.25 cm\nTest ratio 5-6 Thickness 0.61 mm\nBatch count 1 Packs 81 Units 178\nDry clean only. Verify all printed\nmeasurements.\nThese values describe the sample supplied for\ninspection.\nRefer to the original sheet before making a\ndecision.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9859154929577465,
+      "missing_critical": [
+        "g/m2"
+      ],
+      "critical_count": 23,
+      "critical_hits": 22,
+      "cer": 0.008968609865470852,
+      "seconds": 1.186992700000701
+    },
+    {
+      "id": "v2-091",
+      "source": "synthetic",
+      "degradation": "jpeg30",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 180\nStyle ST-7150 Lot TS-2024-1850\nComposition 71% cotton 29% polyester\nNominal weight 230gsm Tolerance 3.5%\nMass 200 kg\nHS reference 6110.70 Sample 6\nWidth 170.5 cm Length 140.25 cm\nTest ratio 1-2 Thickness 0.62 mm\nBatch count 2 Packs 82 Units 179\nDry clean only. Venfy all printed measurements.\nThese values describe the sample supplied for inspection,\nRefer to the origmal sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": false,
+      "f1": 0.9496402877697842,
+      "missing_critical": [
+        "3.75",
+        "g/m2"
+      ],
+      "critical_count": 23,
+      "critical_hits": 21,
+      "cer": 0.042600896860986545,
+      "seconds": 0.868547199999739
+    },
+    {
+      "id": "v2-092",
+      "source": "synthetic",
+      "degradation": "jpeg70",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 181\nStyle ST-7151 Lot TS-2024-1851\nComposition 72% cotton 28% polyester\nNominal weight 231gsm Tolerance 2.5%\nMass 201 g/m2 Net 4.75 kg\nHS reference 6110.71 Sample 7\nWidth 171.5 cm Length 141.25 cm\nTest ratio 2-3 Thickness 0.63 mm\nBatch count 3 Packs 83 Units 180\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.1398756999997204
+    },
+    {
+      "id": "v2-093",
+      "source": "synthetic",
+      "degradation": "low_contrast",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 182\nStyle ST-7152 Lot TS-2024-1852\nComposition 73% cotton 27% polyester\nNominal weight 232gsm Tolerance 6.5%\nMass 202 g/m2 Net 5.75 kg\nHS reference 6110.72 Sample 8\nWidth 172.5 cm Length 142.25 cm\nTest ratio 3-4 Thickness 0.64 mm\nBatch count 4 Packs 84 Units 181\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for\ninspection.\nRefer to the original sheet before making a\ndecision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.004484304932735426,
+      "seconds": 1.1874724999997852
+    },
+    {
+      "id": "v2-094",
+      "source": "synthetic",
+      "degradation": "shadow",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "Selected a sharpened, narrower glyph pass.",
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 183\nStyle ST-7153 Lot TS-2024-1853\nComposition 74% cotton 26% polyester\nNominal weight 233gsm Tolerance 3.5%\nMass 203 g/m2 Net 6.75 kg\nHS reference 6110.73 Sample 9\nWidth 173.5 cm Length 143.25 cm\nTest ratio 4-5 Thickness 0.65 mm\nBatch count 5 Packs 85 Units 182\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.0349877999997261
+    },
+    {
+      "id": "v2-095",
+      "source": "synthetic",
+      "degradation": "perspective",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "1 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 184\nStyle ST-7154 Lot TS-2024-1854\nComposition 75% cotton 25% polyester\nNominal weight 234gsm Tolerance 7.5%\nMass 204 g/m2 Net 7.75 kg\nHS reference 6110.74 Sample 1\nWidth 174.5 cm Length 144.25 cm\nTest ratio 5-6 Thickness 0.66 mm\nBatch count 6 Packs 86 Units 183\nDry clean only. Verify all printed measurements.\nThese values describe the sample supplied for inspection.\nRefer to the original sheet before making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 1.0,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.0,
+      "seconds": 1.3039448999998058
+    },
+    {
+      "id": "v2-096",
+      "source": "synthetic",
+      "degradation": "combined",
+      "engine": "windows.media.ocr+rapidocr",
+      "notes": [
+        "3 whole lines selected from RapidOCR PP-OCRv6 pixel rereads; other lines from Windows OCR."
+      ],
+      "rotation": 0,
+      "text": "Supplier specification 185\nStyle ST-7155 Lot\nTS-2024-1855\nComposition 76% cotton 24%\npolyester\nNominal weight 235gsm\nTolerance 5.5%\nMass 205 g/m2 Net 8.75 kg\nHS reference 6110.75 Sample 2\nWidth 175.5 cm Length 145.25\ncm\nTest ratio 1-2 Thickness 0.67\nBatch count 7 Packs 87 Units\n184\nDry clean only. Verify all\nprinted measurements.\nThese values describe the\nsample supplied for\ninspection.\nRefer to the original sheet\nbefore making a decision.",
+      "status": "ok",
+      "available": true,
+      "passed": true,
+      "f1": 0.9929078014184397,
+      "missing_critical": [],
+      "critical_count": 23,
+      "critical_hits": 23,
+      "cer": 0.026905829596412557,
+      "seconds": 1.1020366000002468
+    }
+  ]
+}

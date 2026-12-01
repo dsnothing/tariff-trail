@@ -88,7 +88,8 @@ def test_pdf_ocr(monkeypatch):
     with pytest.raises(IngestError) as e: ingest(pdf(31))
     assert e.value.status==413
 
-def test_photo_provenance():
+def test_photo_provenance(monkeypatch):
+    monkeypatch.setenv('TT_OCR_ENGINE','provider')
     doc=ingest(b'\x89PNG\r\n\x1a\n',client=Vision())
     assert doc.limitations
     def fact(index):
@@ -176,6 +177,7 @@ def test_legacy_case(tmp_path,monkeypatch):
 
 
 def test_real_extractor_photo_abstains(monkeypatch):
+    monkeypatch.setenv('TT_OCR_ENGINE','provider')
     import engine.extractor as extractor
     from engine.pipeline import classify_facts
     doc=ingest(b'\x89PNG\r\n\x1a\n',client=Vision())
@@ -271,7 +273,8 @@ def test_empty_ocr_limitation(monkeypatch):
     assert doc.limitations==['Page 2 appears blank or unreadable; OCR returned no text.']
 
 
-def test_mixed_photo_sources():
+def test_mixed_photo_sources(monkeypatch):
+    monkeypatch.setenv('TT_OCR_ENGINE','provider')
     doc=ingest(b'\x89PNG\r\n\x1a\n',client=Vision())
     spans=[SourceSpan(doc_id=doc.doc_id,start=s.start,end=s.end,quote=doc.text[s.start:s.end]) for s in (doc.segments[1],doc.segments[3])]
     fact=Fact(name='fibre_composition',value={'cotton':100},confidence=.99,method=Method.LLM,sources=spans)

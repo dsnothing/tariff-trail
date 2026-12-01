@@ -113,13 +113,27 @@ vision-provider transcription), or `off` (no OCR). Local PDF OCR never falls bac
 to the cloud. On non-Windows systems or when packages/language support are missing,
 text-layer PDFs still work; scanned pages report the missing support and how to
 fix it. Explicitly choose `provider` to use cloud OCR on those systems.
-Photos can still use an explicitly configured vision provider when local OCR is
-unavailable; they report the local limitation. With `off`, photo observations can
+Photos can still use an explicitly configured vision provider for visual
+observations when local OCR is unavailable; they report the local limitation
+and withhold provider-transcribed printed text in local mode. With `off`, photo observations can
 still use vision, but printed text is withheld.
 
 Local OCR processes images in memory, accepts at most 32 million decoded pixels,
-and bounds processing to 30 seconds per image. PDF pages render near 300 dpi,
-capped by image dimensions, and retain the five-page OCR limit. English printed
+and bounds processing to 30 seconds per image. Windows.Media.Ocr is the only
+recognizer; its text is never edited. (An offline RapidOCR line reread was
+evaluated and rejected: it helped on the builder dev set but not on the two
+independent benchmarks, see handoffs/LEAD-OCR-10-FINAL.md.)
+
+Measured accuracy is far below the 95% goal: 47.9% (v1, n=140) and 26.7%
+(v2, n=150) of in-scope images pass F1>=0.95 with every critical token exact.
+Treat local OCR text as a draft that needs checking against the original.
+
+PDF pages render near 300 dpi with bounded dimensions; local recognition uses
+at most a 6000-pixel long edge and retains the five-page OCR limit. A 90-second
+document OCR budget (local mode) includes page rendering. Pages omitted by the time or page
+limit receive an explicit limitation. Timed-out native operations retain their
+buffers until completion, release their caller's concurrency slot, and cause a
+clear engine error after three abandoned operations rather than unbounded work. English printed
 specs/labels are the supported target; handwriting and illegible or mixed-language
 inputs need human review. OCR can misread codes, percentages and units: verify the
 original before relying on them. Development measurements and the reproducible

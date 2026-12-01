@@ -1,4 +1,4 @@
-﻿"""Locked plan metric: bag-of-words F1 AND exact critical tokens AND usable read."""
+"""Locked plan metric: bag-of-words F1 AND exact critical tokens AND usable read."""
 from collections import Counter
 import math
 import re
@@ -21,13 +21,26 @@ def tokens(text):
 
 
 def edit_distance(a, b):
-    previous = list(range(len(b) + 1))
-    for i, x in enumerate(a, 1):
-        current = [i]
-        for j, y in enumerate(b, 1):
-            current.append(min(current[-1] + 1, previous[j] + 1, previous[j-1] + (x != y)))
-        previous = current
-    return previous[-1]
+    # Myers bit-vector Levenshtein: exact distance, fast enough for full pages.
+    if not a: return len(b)
+    masks = {}
+    for i, char in enumerate(a):
+        masks[char] = masks.get(char, 0) | (1 << i)
+    mask = (1 << len(a)) - 1
+    high = 1 << (len(a) - 1)
+    positive, negative, distance = mask, 0, len(a)
+    for char in b:
+        equal = masks.get(char, 0)
+        vertical = equal | negative
+        horizontal = (((equal & positive) + positive) ^ positive) | equal
+        plus = negative | ~(horizontal | positive)
+        minus = positive & horizontal
+        distance += bool(plus & high) - bool(minus & high)
+        plus = (plus << 1) | 1
+        minus <<= 1
+        positive = (minus | ~(vertical | plus)) & mask
+        negative = plus & vertical
+    return distance
 
 
 def score(truth, output, status='ok'):

@@ -1,0 +1,6 @@
+{
+  "manifest_sha256": "6076ccb7a693b3a8c0d7f23020353140ebd7230649b27ef5c3ebb176e08c9660",
+  "reason": "Corrected table separators which crossed the next row; truth and splits unchanged, held-out split never scored",
+  "held_out": "test",
+  "frozen_before_test": true
+}

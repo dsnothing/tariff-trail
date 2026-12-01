@@ -4,7 +4,7 @@ Preserve Windows' line order and its text within each line verbatim.
 Preprocessing changes pixels only, never the recognized characters.
 """
 from dataclasses import dataclass
-from importlib.metadata import version
+from importlib.metadata import version, PackageNotFoundError
 from io import BytesIO
 import math
 import queue
@@ -19,6 +19,11 @@ ENGINE = 'windows.media.ocr'
 MAX_PIXELS = 32_000_000
 # A timed-out native call may take a little longer to cancel. Bound outstanding work.
 _slots = threading.BoundedSemaphore(2)
+_state_lock = threading.Lock()
+_workers = {}
+_native_orphans = {}
+_MAX_ORPHANS = 3
+_CANCEL_GRACE_S = 5.0
 _FIX_LANGUAGE = ('Install the English OCR language in Settings > Time & language > Language, '
                  'or run Add-WindowsCapability -Online -Name Language.OCR~~~en-US~0.0.1.0 as administrator.')
 _MESSAGES = {
@@ -68,8 +73,21 @@ def _api():
 
 
 def _version():
-    build = sys.getwindowsversion()
-    return f'Windows {build.major}.{build.minor}.{build.build}; winrt-runtime {version("winrt-runtime")}; OCR {version("winrt-Windows.Media.Ocr")}'
+    try:
+        build = sys.getwindowsversion()
+        return f'Windows {build.major}.{build.minor}.{build.build}; winrt-runtime {version("winrt-runtime")}; OCR {version("winrt-Windows.Media.Ocr")}'
+    except PackageNotFoundError:
+        raise OcrUnavailable('missing_package') from None
+
+
+def _language(OcrEngine, Language, requested):
+    if OcrEngine.is_language_supported(Language(requested)):
+        return requested
+    if requested.lower().startswith('en-'):
+        for installed in OcrEngine.available_recognizer_languages:
+            if installed.language_tag.lower().startswith('en-'):
+                return installed.language_tag
+    raise OcrUnavailable('missing_language')
 
 
 def status() -> dict:
@@ -78,8 +96,7 @@ def status() -> dict:
         OcrEngine, Language, *_ = _api()
         result['engine_version'] = _version()
         result['languages'] = [v.language_tag for v in OcrEngine.available_recognizer_languages]
-        if not OcrEngine.is_language_supported(Language('en-US')):
-            raise OcrUnavailable('missing_language')
+        _language(OcrEngine, Language, 'en-US')
         result['ok'] = True
     except OcrUnavailable as exc:
         result['reason'] = exc.reason
@@ -143,7 +160,7 @@ def _prepare(data, max_dimension):
 
 def _recognize(data, language, deadline):
     OcrEngine, Language, SoftwareBitmap, PixelFormat, DataWriter = _api()
-    engine = OcrEngine.try_create_from_language(Language(language))
+    engine = OcrEngine.try_create_from_language(Language(_language(OcrEngine, Language, language)))
     if engine is None:
         raise OcrUnavailable('missing_language')
     image = _prepare(data, OcrEngine.max_image_dimension)
@@ -151,12 +168,15 @@ def _recognize(data, language, deadline):
         return '', 0, engine.recognizer_language.language_tag, ('No readable printed text.',)
 
     def read(pixels):
+        if time.monotonic() >= deadline:
+            raise OcrUnavailable('timeout')
         scale = min(1., OcrEngine.max_image_dimension / max(pixels.size),
                     math.sqrt(MAX_PIXELS / (pixels.width * pixels.height)))
         if scale < 1:
             pixels = pixels.resize((max(1, int(pixels.width * scale)), max(1, int(pixels.height * scale))), Image.Resampling.LANCZOS)
         writer = DataWriter()
         bitmap = None
+        retained = False
         try:
             writer.write_bytes(pixels.convert('RGBA').tobytes('raw', 'BGRA'))
             bitmap = SoftwareBitmap.create_copy_from_buffer(writer.detach_buffer(), PixelFormat.BGRA8, pixels.width, pixels.height)
@@ -164,22 +184,40 @@ def _recognize(data, language, deadline):
             # Windows asyncio builds its wake-up socketpair over TCP loopback.
             # OCR itself needs no sockets at all.
             done = threading.Event()
+            if time.monotonic() >= deadline:
+                raise OcrUnavailable('timeout')
             operation = engine.recognize_async(bitmap)
-            operation.completed = lambda *_: done.set()
+            key = object()
+            def completed(*_):
+                with _state_lock:
+                    done.set()
+                    resources = _native_orphans.pop(key, None)
+                if resources is not None:
+                    try:
+                        resources[1].close()
+                    finally:
+                        resources[2].close()
+            operation.completed = completed
             if not done.wait(max(0., deadline - time.monotonic())):
-                operation.cancel()
-                # The caller has its own hard deadline. Keep the bitmap alive
-                # until native cancellation completes; at most two workers exist.
-                done.wait()
+                try:
+                    operation.cancel()
+                finally:
+                    if not done.wait(_CANCEL_GRACE_S):
+                        # Retain native buffers until completion, without pinning slots.
+                        with _state_lock:
+                            if not done.is_set():
+                                _native_orphans[key] = (operation, bitmap, writer)
+                                retained = True
                 raise OcrUnavailable('timeout')
             result = operation.get_results()
             text = '\n'.join(line.text for line in result.lines)
             angle = result.text_angle
             return text, angle.value if hasattr(angle, 'value') else angle
         finally:
-            if bitmap is not None:
-                bitmap.close()
-            writer.close()
+            if not retained:
+                if bitmap is not None:
+                    bitmap.close()
+                writer.close()
 
     best = ('', 0, 0., None, image)
     for rotation in (0, 90, 180, 270):
@@ -223,6 +261,10 @@ def ocr_image(data: bytes, *, language: str = 'en-US', timeout_s: float = 30.0) 
     if not math.isfinite(timeout_s) or timeout_s <= 0:
         raise OcrUnavailable('timeout')
     _api()  # Fail clearly before launching a worker on unsupported hosts.
+    engine_version = _version()
+    with _state_lock:
+        if sum(_workers.values()) + len(_native_orphans) >= _MAX_ORPHANS:
+            raise OcrUnavailable('engine_error')
     if not _slots.acquire(timeout=timeout_s):
         raise OcrUnavailable('timeout')
     remaining = timeout_s - (time.monotonic() - start)
@@ -230,6 +272,12 @@ def ocr_image(data: bytes, *, language: str = 'en-US', timeout_s: float = 30.0) 
         _slots.release()
         raise OcrUnavailable('timeout')
     output = queue.Queue(maxsize=1)
+    token = object()
+    with _state_lock:
+        if sum(_workers.values()) + len(_native_orphans) >= _MAX_ORPHANS:
+            _slots.release()
+            raise OcrUnavailable('engine_error')
+        _workers[token] = False
 
     def worker():
         try:
@@ -238,13 +286,24 @@ def ocr_image(data: bytes, *, language: str = 'en-US', timeout_s: float = 30.0) 
         except BaseException as exc:
             output.put(exc)
         finally:
-            _slots.release()
+            with _state_lock:
+                _workers.pop(token, None)
 
-    threading.Thread(target=worker, name='windows-ocr', daemon=True).start()
     try:
+        try:
+            threading.Thread(target=worker, name='windows-ocr', daemon=True).start()
+        except RuntimeError:
+            with _state_lock:
+                _workers.pop(token, None)
+            raise OcrUnavailable('engine_error') from None
         result = output.get(timeout=remaining)
     except queue.Empty:
+        with _state_lock:
+            if token in _workers:
+                _workers[token] = True
         raise OcrUnavailable('timeout') from None
+    finally:
+        _slots.release()
     if isinstance(result, OcrUnavailable):
         raise result
     if isinstance(result, TimeoutError):
@@ -252,5 +311,5 @@ def ocr_image(data: bytes, *, language: str = 'en-US', timeout_s: float = 30.0) 
     if isinstance(result, BaseException):
         raise OcrUnavailable('engine_error') from None
     text, rotation, actual_language, notes = result
-    return OcrResult(text, 'ok' if text else 'unreadable', ENGINE, _version(), actual_language,
+    return OcrResult(text, 'ok' if text else 'unreadable', ENGINE, engine_version, actual_language,
                      True, time.monotonic() - start, rotation, notes)
