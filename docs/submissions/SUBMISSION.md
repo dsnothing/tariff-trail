@@ -29,8 +29,10 @@ the fibre content, which legal note decided the heading, or who approved it.
 
 ## What it does
 
-1. An analyst gives it a source it has never seen: pasted text, a text file, a PDF (including a
-   scanned one), a product photo, or a public product URL.
+1. An analyst gives it a source it has never seen: pasted text, a text file, a PDF with a text
+   layer, a product photo, or a public product URL. Scanned pages are an **experimental,
+   optional** path (local Windows OCR); if it fails or reads poorly, the analyst pastes the
+   text instead, and OCR-read facts always need a person's review.
 2. An LLM reads the source into typed facts (construction, fibre percentages, garment type,
    wearer, size, closures, value, origin). Each fact must quote its exact span.
 3. Fixed rules, built from the tariff's legal notes and the official tariff table, walk a
@@ -64,7 +66,7 @@ See `docs/submissions/TEST-CASES.md` (generated from `evidence/submission/cases/
 ## A recorded incorrect decision and how it was handled
 
 Video: `evidence/submission/video/tariff-trail-workflow.webm` (2:13, 1280x800; index in
-`evidence/submission/video/README.md`). Every step is done in the real web UI against the real
+`evidence/submission/video/README.md`). **This is a simulation run:** every step is done in the real web UI against the real
 API; only the LLM reading step is a recorded response, and a SIMULATED EXTRACTION caption says
 so on every frame.
 
@@ -88,7 +90,8 @@ so on every frame.
 
 Python 3.14, FastAPI, Pydantic v2, SQLite, pytest; React 19, TypeScript, Vite, Playwright;
 LLM adapter for Google Gemini, OpenAI or Anthropic chosen by environment variable (live-tested
-with Google Gemini only); pypdf for PDF text layers, pypdfium2 to render scanned pages for provider OCR, Pillow for images;
+with Google Gemini only); pypdf for PDF text layers, pypdfium2 to render scanned pages, Windows.Media.Ocr for the
+experimental local OCR path (optional; provider OCR or manual paste otherwise), Pillow for images;
 official USITC HTSUS export for Chapters 61, 62 and 64; US Customs (CBP) CROSS rulings for the
 development dataset.
 
@@ -101,6 +104,19 @@ development dataset.
 - Four held-out cases cannot support an accuracy claim, so **we make none**.
 - Woven garments currently fail safe: the woven pack holds instead of proposing a code on the
   development sample. Footwear is not implemented.
+- **Scanned-document OCR is experimental and we make no OCR accuracy claim.** We set a 95%
+  target, benchmarked local OCR on two frozen sets (the second was later also used to choose
+  between OCR variants, so it is no longer a clean held-out set), did not reach it, and stopped
+  measuring. The benchmark records and failures are kept unedited in `eval/ocr_bench/`,
+  `eval/ocr_bench_v2/` and `handoffs/LEAD-OCR-10-FINAL.md`. OCR is optional: text layers,
+  pasted text and URLs do not depend on it, and OCR-read facts are capped at confidence 0.75
+  so a person must review them.
+- Automated tests: **529 passed** on 30 Nov (`handoffs/LEAD-OCR-10-FINAL.md`), including the
+  OCR reliability fixes (bounded cancellation, deadlines, a 90 s PDF budget, and keeping local
+  photo text separate from provider text).
+- Live provider status: see `docs/submissions/TEST-CASES.md`. A final capped live run on fresh
+  inputs is in progress (`evidence/submission/live-final/`); until its handoff lands, the only
+  successful live calls are the two photo readings of 29 Nov.
 
 ## Source code and access
 
@@ -119,7 +135,7 @@ the agents.
 set of AI coding agents under human direction: Claude Code (planning, specifications, contracts,
 review), OpenAI Codex (data pipeline, tariff rule packs, evaluation, ingestion), and Google
 Antigravity/Gemini (web interface, browser QA, recording). Each piece of work ended with a
-written handoff and an independent review by a different agent (for example an independent security
+written handoff, and major waves were reviewed by a different agent (for example an independent security
 review of URL and file ingestion found one blocker and six should-fix items, all fixed and
 rechecked before acceptance; brief `briefs/sonnet-08-review.md`, outcome in `HANDOFF.md`).
 Contracts were locked before parallel work started; the human team set scope, supplied the API

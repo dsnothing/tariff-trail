@@ -24,15 +24,29 @@ test.describe('Ingestion modes and provenance viewer (demo mode)', () => {
     await page.keyboard.press('ArrowRight');
     await expect(fileTab).toBeFocused();
     await expect(fileTab).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByTestId('file-mode-helper')).toContainText(
+    const fileHelper = page.getByTestId('file-mode-helper');
+    await expect(fileHelper).toContainText('PDFs with a selectable text layer are supported.');
+    await expect(fileHelper).toContainText('Scanned PDF OCR is experimental and optional, and may fail or miss text.');
+    await expect(fileHelper).toContainText(
       'Fibre content, weight, value and origin cannot be read from a photo'
     );
+    await expect(fileHelper).not.toContainText('95%');
 
-    // PDF upload in demo mode returns honest refusal
+    // Inline Paste text fallback button switches to Paste text tab
+    await page.getByTestId('fallback-paste-text-button').click();
+    await expect(pasteTab).toHaveAttribute('aria-selected', 'true');
+    await fileTab.click();
+    await expect(fileTab).toHaveAttribute('aria-selected', 'true');
+
+    // PDF upload in demo mode returns honest refusal and offers Paste text fallback
     await page.locator('#case-file').setInputFiles(PDF_FIXTURE);
     await expect(page.getByTestId('selected-file-summary')).toContainText('sample-cotton-tee.pdf');
     await page.getByRole('button', { name: 'Classify', exact: true }).click();
     await expect(page.getByTestId('new-case-error')).toContainText(DEMO_UNSUPPORTED_MSG);
+    await expect(page.getByTestId('error-fallback-paste-text')).toBeVisible();
+    await page.getByTestId('error-fallback-paste-text').click();
+    await expect(pasteTab).toHaveAttribute('aria-selected', 'true');
+    await fileTab.click();
 
     // Photo upload in demo mode returns honest refusal
     const tinyPng = Buffer.from(
@@ -113,6 +127,20 @@ test.describe('Ingestion modes and provenance viewer (demo mode)', () => {
             'Fibre percentages, fabric weight, and customs value cannot be read from a photo.',
           ],
         },
+        {
+          doc_id: 'doc_ocr_1',
+          kind: 'pdf',
+          filename: 'scanned_spec.pdf',
+          sha256: 'def456',
+          received_at: '2026-11-29T12:05:00Z',
+          text: 'Scanned page text sample.',
+          trusted: false,
+          origin: 'pdf',
+          page_count: 1,
+          media_type: 'application/pdf',
+          has_original: false,
+          segments: [{ start: 0, end: 'Scanned page text sample.'.length, kind: 'ocr', page: 1 }],
+        },
       ];
       bundle.facts.facts = {
         garment_category: {
@@ -135,7 +163,7 @@ test.describe('Ingestion modes and provenance viewer (demo mode)', () => {
 
     await page.getByTestId('role-broker').click();
     await page.getByTestId('nav-case').click();
-    await expect(page.getByTestId('doc-origin-label')).toContainText(
+    await expect(page.getByTestId('doc-origin-label').first()).toContainText(
       'Product photo — described by gemini-2.5-flash'
     );
     await expect(page.getByTestId('segment-badge-observation')).toContainText(
@@ -149,6 +177,10 @@ test.describe('Ingestion modes and provenance viewer (demo mode)', () => {
       'Fibre percentages, fabric weight, and customs value cannot be read from a photo.'
     );
     await expect(page.getByTestId('view-original-button')).toBeVisible();
+    await expect(page.getByTestId('segment-badge-ocr')).toContainText('Experimental OCR, page 1');
+    await expect(page.getByTestId('ocr-experimental-notice')).toContainText(
+      'Text from scanned PDF pages is optional and may be incomplete or inaccurate.'
+    );
 
     // Verify fact highlight sits at exact character offset inside observation segment
     const highlight = page.locator('[data-fact-names*="garment_category"]');

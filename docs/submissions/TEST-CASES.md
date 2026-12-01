@@ -65,10 +65,25 @@ twice end to end with Gemini (3.5 Flash and 3.8 Flash), keeping visual observati
 printed text and refusing to infer fibre from a photo. **Live text extraction and OCR have not
 yet succeeded**; we do not claim them.
 
+**Final live run (pending, 1 Dec):** a capped run (at most 6 calls) on fresh inputs is being
+recorded in `evidence/submission/live-final/` with its `HANDOFF.md`. Until that file exists, the
+statement above stands. Results will be copied here only from that file.
+
+## Scanned-document OCR (experimental, no accuracy claim)
+
+Local Windows OCR is an optional path for scanned pages. We benchmarked it against a 95% target
+on two frozen sets (the second was later also used to choose between OCR variants), missed
+the target, and stopped measuring; we therefore make no
+OCR accuracy claim. Records and failures are kept as they were: `eval/ocr_bench/results/`,
+`eval/ocr_bench_v2/results/`, `handoffs/LEAD-OCR-10-FINAL.md`. Known weak spots: dense small
+tables, regulation pages, some large images time out at 30 s; Windows only. When OCR fails or is
+unavailable the system says so, and the analyst pastes the text instead.
+
 ## Automated tests
 
-- Python: `.venv/Scripts/python.exe -m pytest tests -q` gives **494 passed** (30 Nov,
-  includes provider-diagnostic, instruction-detector and case-pack tests; the case-pack test
-  runs with network sockets blocked).
+- Python: `.venv/Scripts/python.exe -m pytest tests -q` gives **529 passed** (30 Nov,
+  after the local-OCR reliability and safety fixes; `handoffs/LEAD-OCR-10-FINAL.md`). Includes
+  provider-diagnostic, instruction-detector, OCR-recovery and case-pack tests; the case-pack test
+  runs with network sockets blocked.
 - Browser end-to-end: mocked-UI and real-API suites (see `handoffs/ANTIGRAVITY-09.md` for the
   latest run).

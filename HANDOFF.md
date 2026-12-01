@@ -8,3 +8,9 @@
 - Configure: TT_LLM_PROVIDER, TT_LLM_MODEL, provider key env var, optional TT_VISION_MODEL, TT_LLM_TIMEOUT_S (vision can take 45-75 s).
 - Unchanged limits: 4 held-out cases only; woven samples all abstain; footwear absent. No deployment or submission.
 - Details: briefs/ingestion-08-plan.md, handoffs/{CODEX-08,ANTIGRAVITY-08,LIVE-SMOKE-08}.md, prior history in handoffs/CODEX-EXECUTION.md.
+
+# Submission docs refresh — 2026-12-01 (Overseer Claude Opus 5.5)
+- Per user steering, OCR pursuit stopped: no more OCR benchmarks; submission docs make no OCR accuracy claim and describe scanned OCR as experimental/optional with manual paste fallback. Benchmark records/failures kept untouched.
+- Updated docs/submissions/{SUBMISSION,TEST-CASES,ACCOUNTABILITY}.md and evidence/submission/README.md: 529 tests, local Windows OCR + safety fixes, video labelled simulation, live-final run marked pending (Codex, evidence/submission/live-final/HANDOFF.md).
+- Unchanged limits: 4 held-out cases, woven abstains, no footwear, team/repo URL [USER], no deployment or submission.
+- Independent Sonnet rubric re-review: handoffs/RUBRIC-GATE-12-01.md.

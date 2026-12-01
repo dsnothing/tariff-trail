@@ -172,7 +172,7 @@ function formatOriginLabel(doc: SourceDocument): string {
 function segmentBadgeFor(seg: ResolvedSegment): { label: string; tone: string; testId: string } | null {
   if (seg.kind === 'ocr') {
     return {
-      label: seg.page != null ? `OCR, page ${seg.page}` : 'OCR',
+      label: seg.page != null ? `Experimental OCR, page ${seg.page}` : 'Experimental OCR',
       tone: 'warn',
       testId: 'segment-badge-ocr',
     };
@@ -314,6 +314,7 @@ export function SourceDocumentViewer({
       {documents.map((doc) => {
         const docSegments = resolveDocumentSegments(doc);
         const hasStructuredSegments = (doc.segments?.length ?? 0) > 0;
+        const hasOcrSegments = docSegments.some((s) => s.kind === 'ocr');
         const docSuspiciousCount = suspiciousSpans.filter((s) => s.doc_id === doc.doc_id).length;
         const originLabel = formatOriginLabel(doc);
         const limitations = doc.limitations ?? [];
@@ -380,6 +381,18 @@ export function SourceDocumentViewer({
                 {docSuspiciousCount === 1
                   ? '1 passage looked like an instruction to the system and was ignored.'
                   : `${docSuspiciousCount} passages looked like instructions to the system and were ignored.`}
+              </div>
+            )}
+
+            {hasOcrSegments && (
+              <div
+                className="alert alert-warn"
+                style={{ marginTop: 0, marginBottom: '10px' }}
+                data-testid="ocr-experimental-notice"
+              >
+                <strong>Experimental OCR:</strong> Text from scanned PDF pages is optional and may
+                be incomplete or inaccurate. Verify against the original file or paste and edit the
+                text in a new case.
               </div>
             )}
 

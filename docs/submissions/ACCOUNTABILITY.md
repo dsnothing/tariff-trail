@@ -10,7 +10,9 @@ a mistake undone. Every answer points to code or evidence you can open.
   came from. A fact whose span does not exist in the document, or does not support the value,
   is dropped (`engine/pipeline.py:56-73`).
 - Supported inputs: pasted text, uploaded UTF-8 text, PDF (text layer per page), scanned PDF
-  pages (OCR by the configured provider, up to five pages), product photos (provider vision),
+  pages (experimental, optional OCR: local Windows OCR by default or the configured provider,
+  up to five pages; no accuracy claim, manual paste is the fallback), product photos (provider
+  vision),
   and public product URLs.
 - Each part of a document is labelled by how it was obtained: `text`, `ocr`, `visible_text`,
   `observation` or `limitation`. Photo observations can support only visible facts such as

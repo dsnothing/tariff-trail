@@ -340,9 +340,9 @@ export function NewCaseScreen({ onClassify, isSubmitting, error }: NewCaseScreen
                 onChange={handleFileChange}
               />
               <span className="field-hint">
-                Accepted: UTF-8 <code>.txt</code>, <code>.pdf</code> (up to 30 pages), and product
-                photos (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.webp</code>
-                ) up to 8 MB.
+                Accepted: UTF-8 <code>.txt</code>, text-layer <code>.pdf</code> (up to 30 pages),
+                and product photos (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>,{' '}
+                <code>.webp</code>) up to 8 MB.
               </span>
             </div>
 
@@ -355,9 +355,31 @@ export function NewCaseScreen({ onClassify, isSubmitting, error }: NewCaseScreen
 
             <div className="mode-helper" data-testid="file-mode-helper">
               <p style={{ margin: 0 }}>
-                <strong>About product photos and scanned PDFs:</strong> A vision model describes
-                what is visible. Fibre content, weight, value and origin cannot be read from a photo
-                and will be requested from the supplier.
+                <strong>PDFs and scanned OCR:</strong> PDFs with a selectable text layer are
+                supported. Scanned PDF OCR is experimental and optional, and may fail or miss text.
+                If a scan does not extract cleanly, switch to{' '}
+                <button
+                  type="button"
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    color: 'inherit',
+                    textDecoration: 'underline',
+                    font: 'inherit',
+                    cursor: 'pointer',
+                  }}
+                  onClick={() => switchMode('text')}
+                  data-testid="fallback-paste-text-button"
+                >
+                  Paste text
+                </button>{' '}
+                to paste or edit the specification directly.
+              </p>
+              <p style={{ margin: '6px 0 0' }}>
+                <strong>Product photos:</strong> A vision model describes what is visible. Fibre
+                content, weight, value and origin cannot be read from a photo and will be requested
+                from the supplier.
               </p>
               {selectedFile && looksLikePhoto(selectedFile.name, selectedFile.type) && (
                 <p style={{ margin: '6px 0 0' }}>
@@ -419,7 +441,19 @@ export function NewCaseScreen({ onClassify, isSubmitting, error }: NewCaseScreen
 
         {displayedError && (
           <div className="alert alert-danger" role="alert" data-testid="new-case-error">
-            {displayedError}
+            <span>{displayedError}</span>
+            {mode === 'file' && (
+              <div style={{ marginTop: '6px' }}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  data-testid="error-fallback-paste-text"
+                  onClick={() => switchMode('text')}
+                >
+                  Switch to Paste text fallback
+                </button>
+              </div>
+            )}
           </div>
         )}
 
