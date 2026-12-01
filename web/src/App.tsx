@@ -203,9 +203,9 @@ export function App() {
       {IS_DEMO_MODE && (
         <div className="demo-ribbon" data-testid="demo-mode-banner">
           <span>
-            <strong>Demo mode (mock fixtures):</strong> No backend server configured (
-            <code className="mono">VITE_API_BASE</code> is empty). Using canonical contract fixtures
-            in browser memory. Demo corrections are not validated against the server's fact rules.
+            <strong>Demo mode (mock fixtures):</strong> Simulated extraction. Use the four examples
+            to explore the workflow; this hosted version cannot classify arbitrary products.
+            Changes stay in browser memory. Demo corrections are not validated against the server's fact rules.
           </span>
           <span><a href="/judge-guide.html">Judge guide &amp; recorded demo</a> · No account or API key needed. Reload to reset your session.</span>
         </div>
