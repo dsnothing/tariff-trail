@@ -63,7 +63,7 @@ See `docs/submissions/TEST-CASES.md` (generated from `evidence/submission/cases/
   simulated extraction response are labelled **SIMULATED EXTRACTION**; only rows marked
   **LIVE** came from a real provider call.
 
-## A recorded incorrect decision and how it was handled
+## A scripted incorrect decision and how it was handled
 
 Video: `evidence/submission/video/tariff-trail-workflow.webm` (2:13, 1280x800; index in
 `evidence/submission/video/README.md`). **This is a simulation run:** every step is done in the real web UI against the real
@@ -113,10 +113,14 @@ development dataset.
   so a person must review them.
 - Automated tests: **529 passed** on 30 Nov (`handoffs/LEAD-OCR-10-FINAL.md`), including the
   OCR reliability fixes (bounded cancellation, deadlines, a 90 s PDF budget, and keeping local
-  photo text separate from provider text).
-- Live provider status: see `docs/submissions/TEST-CASES.md`. A final capped live run on fresh
-  inputs is in progress (`evidence/submission/live-final/`); until its handoff lands, the only
-  successful live calls are the two photo readings of 29 Nov.
+  photo text separate from provider text). On 1 Dec, **10 scoped live-runner and adapter tests passed** (`evidence/submission/live-final/tests.log`).
+- Final live run (1 Dec): five bounded Google calls used a fresh AS Colour excerpt.
+  One extraction completed on `gemini-3.5-flash` with low thinking, accepting one fact
+  and rejecting five assertions. The real pipeline returned `needs_broker_review` with
+  no HTS code. The other four calls ended in two HTTP 503 responses, one timeout, and
+  one `MAX_TOKENS` result. This demonstrates live execution and a broker hold.
+  Classification accuracy remains unverified. See `evidence/submission/live-final/RESULT.md`
+  and `docs/submissions/TEST-CASES.md`.
 
 ## Source code and access
 
